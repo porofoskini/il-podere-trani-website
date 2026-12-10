@@ -1,0 +1,10 @@
+/* Sezione Dove siamo + contatti. Colori ereditati dal tema. */
+.where{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:stretch;margin-top:2rem}
+.where-map{width:100%;min-height:380px;height:100%;border:0;border-radius:var(--where-r,6px);background:#0001}
+.where-info{display:grid;gap:1rem;align-content:start}
+.where-info div{padding:1rem 1.2rem;border-radius:var(--where-r,6px);background:var(--where-bg,#0000000d);border:1px solid var(--where-bd,#0001)}
+.where-info b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-weight:600;margin-bottom:.2rem}
+.where-info a{color:inherit}
+.where-info .wa-btn{margin-top:.3rem}
+.where-route{display:inline-block;margin-top:.4rem;font-weight:600}
+@media(max-width:800px){.where{grid-template-columns:1fr}.where-map{min-height:300px}}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Podere · B&B a Trani — Proposta D</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Il Podere: villa storica con piscina, uliveti, vigneti e colazione a buffet a 3 minuti dal centro di Trani. Camere, calendario con prezzi e contatti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/calendar.css">
+<link rel="stylesheet" href="../shared/widgets.css">
+<link rel="stylesheet" href="../shared/where.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<link rel="stylesheet" href="../shared/extra.css">
+<style>
+/*
+ CONCEPT D «MAIOLICA» — cartolina mediterranea: bianco calce, blu cobalto delle piastrelle, giallo limone.
+ Tipografia: Bowlby One (insegne dipinte) + Hanken Grotesk. Layout: finestre ad arco, ritagli a pillola,
+ motivo a piastrella, striscia scorrevole, schede-biglietto per le camere.
+*/
+:root{--cob:#1d3bbd;--cob-d:#0e2185;--lem:#ffd23f;--sky:#e3eaff;--ink:#0c1646;--tom:#e5432d;--white:#fff;
+--cal-free:#1d3bbd;--cal-busy:#5b6280;--wa-bg:#137a3a;--badge-a:#ffd23f;--badge-b:#fff;--badge-ink:#0c1646;--nav-bg:#fff;--nav-fg:#0c1646;--osp-acc:#ffd23f;--where-r:20px;--where-bg:#e3eaff;--where-bd:#1d3bbd33}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.05rem;line-height:1.6;color:var(--ink);background:#fff;overflow-x:hidden}
+::selection{background:var(--lem);color:var(--ink)}
+h1,h2,h3{font-family:'Bowlby One','Hanken Grotesk',sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+a{color:inherit}
+img{display:block;max-width:100%}
+:where(a,button,summary):focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.on-cob :where(a,button):focus-visible,.on-ink :where(a,button):focus-visible{outline-color:var(--lem)}
+
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 5vw;background:#fff;border-bottom:3px solid var(--cob)}
+.logo{font-family:'Bowlby One',sans-serif;font-size:1.35rem;text-decoration:none;color:var(--cob);display:flex;align-items:center;min-height:2.75rem}
+nav{display:flex;align-items:center;gap:.3rem}
+nav a{text-decoration:none;font-weight:700;font-size:.95rem;padding:.65rem 1rem;border-radius:99px;min-height:2.75rem;display:inline-flex;align-items:center}
+nav a:hover{background:var(--sky)}
+nav a.cta{background:var(--cob);color:#fff}
+nav a.cta:hover{background:var(--cob-d)}
+@media(max-width:800px){nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.8rem 1.6rem;border-radius:99px;background:var(--lem);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{transform:translateY(-3px);background:#fff}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:#fff;color:var(--cob)}
+
+/* HERO */
+.hero{position:relative;color:#fff;background-color:var(--cob);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='2'%3E%3Ccircle cx='44' cy='44' r='16'/%3E%3Cpath d='M44 0v16M44 72v16M0 44h16M72 44h16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='88' cy='0' r='16'/%3E%3Ccircle cx='0' cy='88' r='16'/%3E%3Ccircle cx='88' cy='88' r='16'/%3E%3C/g%3E%3C/svg%3E");padding:clamp(2.5rem,6vw,5rem) 5vw clamp(3rem,7vw,6rem);overflow:hidden}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3.4rem,10.5vw,6rem);text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--lem)}
+.hero h1 em{font-style:normal;display:block;font-size:.42em;letter-spacing:.02em;margin-bottom:.15em}
+.hero-lead{max-width:30rem;font-size:1.2rem;margin:1.4rem 0 1.8rem}
+.hero .ratings{margin:2rem 0 0}.hero .rating{color:#fff}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-art{position:relative;justify-self:center;width:min(100%,430px)}
+.arch{width:100%;aspect-ratio:4/5.4;object-fit:cover;object-position:50% 40%;border-radius:999px 999px 24px 24px;border:6px solid #fff;background:var(--cob-d)}
+.hero-art .disc{position:absolute;left:-12%;bottom:6%;width:38%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--lem)}
+.stamp{position:absolute;right:-6%;top:-5%;width:clamp(6.5rem,16vw,9rem);aspect-ratio:1;background:var(--lem);color:var(--ink);border-radius:50%;display:grid;place-items:center;font-family:'Bowlby One';font-size:1.3rem;text-align:center;line-height:1}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
+.stamp text{font:700 10.5px 'Hanken Grotesk';letter-spacing:.17em;fill:var(--ink);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.hero-in{grid-template-columns:1fr}.hero-art{width:min(86%,360px);margin-top:1rem}.stamp{right:-4%}}
+
+/* STRISCIA */
+.strip{background:var(--lem);color:var(--ink);border-block:3px solid var(--ink);overflow:hidden;font-family:'Bowlby One';text-transform:uppercase;font-size:clamp(1.1rem,2.4vw,1.6rem)}
+.strip-track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.strip-track span{padding:.8rem 0;white-space:nowrap}
+.strip-track span::after{content:"";display:inline-block;width:.6em;height:.6em;margin:0 1.4rem;border-radius:50%;background:var(--cob);box-shadow:0 0 0 .14em var(--lem),0 0 0 .22em var(--cob)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:clamp(3.5rem,8vw,7rem) 5vw}
+.wrap{max-width:1240px;margin:auto}
+h2{font-size:clamp(2.1rem,5.2vw,3.8rem);margin-bottom:1.2rem;color:var(--cob)}
+.on-cob h2,.on-ink h2{color:var(--lem)}
+.lead{font-size:1.15rem;max-width:36rem}
+
+/* STORIA */
+.story-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.story-img{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end}
+.story-img img{width:100%;object-fit:cover;border:4px solid var(--cob)}
+.story-img .a{aspect-ratio:3/5;border-radius:999px 999px 20px 20px}
+.story-img .b{aspect-ratio:3/4;border-radius:20px 20px 999px 999px;margin-bottom:2.5rem;object-position:30% 50%}
+.story p+p{margin-top:1rem}
+.dist{list-style:none;padding:0;margin-top:2rem;border-top:3px solid var(--cob)}
+.dist li{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid #1d3bbd44;align-items:baseline}
+.dist b{font-family:'Bowlby One';font-weight:400;color:var(--cob);font-size:1.05rem}
+@media(max-width:800px){.story-in{grid-template-columns:1fr}.dist li{grid-template-columns:1fr;gap:.1rem}}
+
+/* SERVIZI */
+.serv{background:var(--sky)}
+.serv ul{list-style:none;padding:0;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,5rem)}
+.serv li{padding:1.1rem 0 1.1rem 3.4rem;border-top:2px solid var(--cob);position:relative;font-size:1rem}
+.serv li b{display:block;font-family:'Bowlby One';font-weight:400;color:var(--cob);font-size:1.2rem;line-height:1.15;margin-bottom:.2rem}
+.serv li::before{content:"";position:absolute;left:0;top:1.25rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--lem);border:2px solid var(--cob)}
+.serv li:nth-child(4n+2)::before{border-radius:999px 999px 0 0}
+.serv li:nth-child(4n+3)::before{border-radius:4px;transform:rotate(45deg) scale(.8)}
+.serv li:nth-child(4n)::before{background:var(--cob);border-color:var(--cob);box-shadow:inset 0 0 0 5px var(--lem)}
+@media(max-width:700px){.serv ul{grid-template-columns:1fr}}
+
+/* CAMERE */
+.rooms{display:grid;gap:2rem;margin-top:2.5rem}
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.2rem,3vw,2.5rem);padding:clamp(1rem,2.5vw,1.6rem);border:3px solid var(--cob);border-radius:36px;background:#fff;box-shadow:0 18px 40px -22px #0e218566}
+.room-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px;align-self:start;position:sticky;top:5.5rem}
+.room:nth-child(2) .room-img{object-position:60% 50%}
+.room-body{padding:.6rem .4rem}
+.room h3{font-size:clamp(1.7rem,3.4vw,2.5rem);color:var(--cob)}
+.room-meta{display:inline-block;margin:.7rem 0;padding:.25rem .9rem;border-radius:99px;background:var(--sky);font-weight:700;font-size:.9rem}
+.room-from{margin:1rem 0}.room-from strong{font-family:'Bowlby One';font-weight:400;font-size:1.9rem;color:var(--cob)}
+.room-toggle{font:inherit;font-weight:700;background:var(--cob);color:#fff;border:2px solid var(--cob);padding:.8rem 1.5rem;border-radius:99px;cursor:pointer}
+.room-toggle:hover{background:var(--cob-d)}
+.room-wa{border:2px solid var(--wa-bg)}
+.room-cal{margin-top:1rem;padding:1rem;border-radius:22px;background:var(--sky)}
+.room-cal[hidden]{display:none}
+.cal-dow{color:#3a4170;opacity:1}
+.cal-cell.free{background:#fff;border-color:#1d3bbd55}
+.cal-cell.past{opacity:.45}
+.cal-nav{border-width:2px;background:#fff}
+.cal-legend{opacity:1;color:#2d3566}
+@media(max-width:800px){.room{grid-template-columns:1fr;border-radius:28px}.room-img{position:static;aspect-ratio:4/3;border-radius:20px}}
+
+/* RECENSIONI */
+.on-cob{background:var(--cob);color:#fff}
+.on-cob .osp-score strong{font-family:'Bowlby One';font-weight:400}
+.on-cob .osp-temi h3{font-family:'Hanken Grotesk';font-weight:700}
+
+/* GALLERIA */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,19vw,250px);gap:1rem;margin-top:2rem}
+.gal img{width:100%;height:100%;object-fit:cover;border:4px solid var(--cob);border-radius:22px;background:var(--sky)}
+.gal .g1{grid-column:1/3;grid-row:1/3;border-radius:999px 999px 22px 22px;object-position:50% 70%}
+.gal .g3{grid-column:4;grid-row:1/3;border-radius:999px;object-position:10% 50%}
+.gal .g5{grid-column:1/5;object-position:50% 60%}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:.6rem}.gal .g1{grid-column:1/3;grid-row:span 2}.gal .g3{grid-column:2;grid-row:span 2}.gal .g5{grid-column:1/3}}
+
+/* DOVE + CONTATTI */
+.where-map{border:4px solid var(--cob)}
+.where-info div{border-width:2px}
+.contact{background:var(--lem);text-align:center}
+.contact h2{color:var(--ink);font-size:clamp(2.4rem,7vw,5rem)}
+.contact .lead{margin:0 auto 1.5rem}
+.contact .contact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:60rem;margin:2.2rem auto 0;text-align:left}
+.contact-list div{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:1.1rem 1.3rem}
+.contact-list b{display:block;font-size:.85rem;margin-bottom:.2rem;color:var(--cob)}
+.contact-list a{font-weight:700;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.tassa{margin-top:2rem;font-size:.95rem}
+footer{background:var(--cob-d);color:#fff;text-align:center;padding:1.8rem 5vw 5.5rem;font-size:.92rem}
+footer a{font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp svg,.strip-track{animation:none}.btn{transition:none}.strip{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"><span class="logo-txt">Il Podere</span></a><nav aria-label="Principale"><a href="#storia">La villa</a><a href="#servizi">Servizi</a><a href="#camere">Camere</a><a href="#galleria">Galleria</a><a href="#dove">Dove siamo</a><a class="cta" href="#contatti">Contatti</a></nav></header>
+<main id="top">
+<div class="hero on-cob"><div class="hero-in">
+ <div>
+  <h1><em>Bed &amp; Breakfast a Trani</em>Il <span>Podere</span></h1>
+  <p class="hero-lead">Una villa storica tra uliveti e vigneti, con piscina e colazione a buffet, a pochi minuti dal mare e dal centro di Trani.</p>
+  <div class="hero-cta"><a class="btn" href="#camere">Scegli la camera</a><a class="btn ghost" href="#contatti">Scrivici</a></div>
+  <div class="ratings"></div>
+ </div>
+ <div class="hero-art">
+  <img class="arch" src="../shared/img/foto2.jpg" alt="La villa illuminata al crepuscolo, riflessa nell'acqua della piscina">
+  <img class="disc" src="../shared/img/foto5.jpg" alt="Letto con asciugamani a forma di cigno, davanti a una parete di pietra" style="object-position:50% 45%">
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#c">Trani · Puglia · Trani · Puglia ·</textPath></text></svg><span>3<br>min</span></div>
+ </div>
+</div></div>
+<div class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></div>
+
+<section id="storia" class="story"><div class="wrap story-in">
+ <div class="story-img"><img class="a" src="../shared/img/foto1.jpg" alt="La villa illuminata di sera accanto alla piscina" style="object-position:62% 50%"><img class="b" src="../shared/img/foto3.jpg" alt="Camera matrimoniale con parete in pietra a vista e porta-finestra sul giardino"></div>
+ <div>
+  <h2>Una villa d'epoca in mezzo alla campagna</h2>
+  <p class="lead">Il Podere sorge in una tenuta agricola accanto a una villa storica, tra uliveti, vigneti e frutteti.</p>
+  <p>Ci si sveglia con una colazione a buffet di prodotti freschi e locali, si passa la giornata in piscina o in bicicletta, e la sera si torna a un giardino con amaca e barbecue. Un posto dove sentirsi a casa, senza rinunciare alla vicinanza con il mare e con il centro storico.</p>
+  <ul class="dist" id="arrivo"></ul>
+ </div>
+</div></section>
+
+<section id="servizi" class="serv"><div class="wrap"><h2>Cosa trovate al Podere</h2><p class="lead">Tutto ciò che serve per stare bene, in camera e fuori.</p><ul data-servizi="li"></ul></div></section>
+
+<section id="camere"><div class="wrap"><h2>Le camere</h2><p class="lead">Apri il calendario di ogni camera per vedere prezzo e disponibilità giorno per giorno. Non si prenota sul sito: scrivici su WhatsApp o per email e ti rispondiamo in giornata.</p><div class="rooms" id="rooms"></div></div></section>
+
+<section id="ospiti" class="on-cob"><div class="wrap"><h2>Parlano gli ospiti</h2><p class="lead">Le recensioni su Airbnb, con le categorie valutate e i temi più citati.</p><div class="osp" id="ospiti-box"></div></div></section>
+
+<section id="galleria"><div class="wrap"><h2>Uno sguardo al Podere</h2>
+<div class="gal">
+<img class="g1" src="../shared/img/foto2.jpg" alt="Villa e piscina al crepuscolo, con il riflesso nell'acqua">
+<img class="g2" src="../shared/img/foto5.jpg" alt="Letto matrimoniale con cigno di asciugamani" style="object-position:50% 50%">
+<img class="g3" src="../shared/img/foto3.jpg" alt="Porta-finestra della camera aperta sul giardino con le palme">
+<img class="g4" src="../shared/img/foto1.jpg" alt="Piscina illuminata di notte davanti alla villa" style="object-position:70% 70%">
+<img class="g5" src="../shared/img/foto4.jpg" alt="Camera ampia con soffitto in legno, letto singolo e accesso al patio">
+</div></div></section>
+
+<section id="dove" class="serv"><div class="wrap"><h2>Dove siamo</h2><p class="lead">Una tenuta agricola a pochi minuti dal centro storico e dal mare di Trani.</p><div class="where" id="dove-box"></div></div></section>
+
+<section class="contact" id="contatti"><div class="wrap"><h2>Scrivici per prenotare</h2><p class="lead">Niente moduli: raccontaci le date e quante persone siete, ti rispondiamo noi.</p><a class="btn wa-btn" data-wa style="background:var(--wa-bg);color:#fff;border-color:var(--ink)"></a>
+<div class="contact-list"></div>
+<p class="tassa" id="tassa"></p></div></section>
+</main>
+<footer><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380">© Il Podere · Proposta D<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></footer>
+<script src="../shared/data.js"></script><script src="../shared/calendar.js"></script>
+<script>
+const D=window.PODERE;
+renderCamere(document.getElementById('rooms'));
+const words=D.servizi.map(s=>s.t).concat(["Uliveti","Vigneti","Frutteti"]);
+const one=words.map(w=>`<span>${w}</span>`).join("");
+document.getElementById('strip').innerHTML=one+one;
+document.getElementById('arrivo').innerHTML=D.arrivo.map(a=>`<li><b>${a.titolo}</b><span>${a.testo}</span></li>`).join("");
+document.getElementById('tassa').innerHTML="<strong>Tassa di soggiorno:</strong> "+D.tassaSoggiorno+".";
+</script>
+<script src="../shared/widgets.js"></script>
+<script src="../shared/where.js"></script>
+<script src="../shared/extra.js"></script>
+<script src="../shared/nav.js"></script>
+</body></html>

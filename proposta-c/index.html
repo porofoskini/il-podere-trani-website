@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Podere · B&B a Trani — Proposta C</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Il Podere: boutique B&B a Trani con piscina, villa illuminata e camere in pietra e cotto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/calendar.css">
+<link rel="stylesheet" href="../shared/widgets.css">
+<link rel="stylesheet" href="../shared/where.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<link rel="stylesheet" href="../shared/extra.css">
+<style>
+:root{--bg:#09131c;--bg2:#0f2030;--aqua:#4fd8de;--gold:#e8b86a;--tx:#e8eef2;--cal-free:#4fd8de;--cal-busy:#6b7a86;--wa-bg:#157a40;--badge-a:#4fd8de;--badge-b:#e8b86a;--badge-ink:#09131c;--nav-bg:#09131cf5;--nav-fg:#e8eef2;--osp-acc:#4fd8de;--where-r:4px;--where-bg:#ffffff08;--where-bd:#ffffff18}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--bg);color:var(--tx);line-height:1.7;font-size:1.05rem}
+h1,h2,h3{font-family:Syne,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;backdrop-filter:blur(10px);background:#09131c99}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.logo-txt span{color:var(--aqua)}
+nav a{margin-left:1.8rem;text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+nav a:hover{color:var(--aqua)}
+.hero{min-height:100svh;background:linear-gradient(90deg,#09131ccc 20%,#09131c22),url(../shared/img/foto1.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 8vh}
+.hero h1{font-size:clamp(3.2rem,10vw,8.5rem);max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--aqua)}
+.hero p{max-width:30rem;margin:1.2rem 0 2rem;font-size:1.15rem}
+.btn{align-self:flex-start;background:var(--aqua);color:var(--bg);font-weight:500;padding:.95rem 2rem;text-decoration:none;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}
+section{padding:6rem 6vw}.wrap{max-width:1150px;margin:auto}
+.tag{color:var(--gold);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase}
+h2{font-size:clamp(2rem,5vw,3.6rem);margin:.5rem 0 1.4rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.split img{width:100%;border-radius:4px;aspect-ratio:1.2;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.chips span{border:1px solid #4fd8de55;color:var(--aqua);padding:.35rem .9rem;border-radius:99px;font-size:.85rem}
+.rooms-s{background:var(--bg2)}
+.rooms{display:grid;gap:1.6rem;margin-top:2.5rem}
+.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--bg);border:1px solid #ffffff14;border-radius:6px;overflow:hidden}
+.room-img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.room-body{padding:2rem}
+.room h3{font-size:1.8rem}
+.room-meta{color:var(--gold);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:.4rem 0 .8rem}
+.room-from{margin:.8rem 0}.room-from strong{font-family:Syne,sans-serif;font-size:1.7rem;color:var(--aqua)}
+.room-toggle{font:inherit;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--aqua);border:1px solid var(--aqua);padding:.7rem 1.4rem;cursor:pointer;border-radius:2px}
+.room-toggle:hover{background:var(--aqua);color:var(--bg)}
+.cal-cell{border-radius:3px}
+.cal-cell.free{background:#4fd8de12}
+.band{height:46vh;background:url(../shared/img/foto2.jpg) center/cover fixed}
+.contact{text-align:center;background:var(--bg2)}.contact .where-info{--where-bg:#ffffff0a}
+.gal6{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2rem}.gal6 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.gal6 img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+@media(max-width:560px){.room-body{padding:1.2rem}.gal6{grid-template-columns:1fr 1fr}.gal6 img:first-child{grid-column:span 2;aspect-ratio:4/3;height:auto}}.contact .where-info a{font-size:1.05rem;text-decoration:none;color:var(--aqua)}.where-map{filter:invert(.9) hue-rotate(180deg) saturate(.7)}
+.contact a.mail{font-family:Syne,sans-serif;font-size:clamp(1.3rem,4vw,2.4rem);color:var(--aqua);text-decoration:none;word-break:break-all}
+footer{border-top:1px solid #ffffff14;text-align:center;padding:1.5rem;font-size:.85rem;color:#a9b6c0}
+@media(max-width:800px){nav{display:none}.split,.room{grid-template-columns:1fr}section{padding:4rem 6vw}.band{background-attachment:scroll}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"><span class="logo-txt">Il <span>Podere</span></span></a><nav><a href="#luogo">Il luogo</a><a href="#camere">Camere</a><a href="#galleria">Galleria</a><a href="#dove">Dove siamo</a><a href="#contatti">Contatti</a></nav></header>
+<main id="top">
+<div class="hero"><h1>Una villa. Una piscina. <em>Trani.</em></h1><p>Boutique B&amp;B tra uliveti e vigneti: camere in pietra e cotto, colazione a buffet, centro storico a 3 minuti.</p><div class="ratings"></div><a class="btn" href="#camere">Calendario e prezzi</a></div>
+
+<section id="luogo"><div class="wrap split"><div><span class="tag">Il luogo</span><h2>Dove la Puglia rallenta</h2><p>Una villa d'epoca in una tenuta agricola. Di giorno piscina, bici e giardino; la sera luci calde, barbecue e silenzio. Parcheggio gratuito, Wi-Fi e bagno privato in camera.</p><div class="chips" data-servizi="span"></div></div><img src="../shared/img/foto3.jpg" alt="Camera con pietra a vista e porta-finestra"></div></section>
+
+<div class="band" role="img" aria-label="La villa riflessa nella piscina al crepuscolo"></div>
+
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="tag">Recensioni</span><h2>Cosa dicono i nostri ospiti</h2><div class="osp" id="ospiti-box"></div></div></section>
+
+<section class="rooms-s" id="camere"><div class="wrap"><span class="tag">Camere</span><h2>Prezzi giorno per giorno</h2><p>Apri una camera per consultare il calendario. Per prenotare scrivici direttamente.</p><div class="rooms" id="rooms"></div></div></section>
+
+<section id="galleria"><div class="wrap"><span class="tag">Galleria</span><h2>La villa, le camere, la piscina</h2><div class="gal6"><img src="../shared/img/foto2.jpg" alt="Villa riflessa nella piscina al crepuscolo"><img src="../shared/img/foto1.jpg" alt="Piscina illuminata di notte"><img src="../shared/img/foto3.jpg" alt="Camera con pietra a vista"><img src="../shared/img/foto4.jpg" alt="Camera ampia con patio"><img src="../shared/img/foto5.jpg" alt="Letto matrimoniale"></div></div></section>
+
+<section id="dove"><div class="wrap"><span class="tag">Dove siamo</span><h2>Tra uliveti e centro storico</h2><p>Una tenuta agricola a pochi minuti dal centro storico e dal mare di Trani.</p><div class="where" id="dove-box"></div></div></section>
+
+<section class="contact" id="contatti"><div class="wrap"><span class="tag">Contatti</span><h2>Scrivici per prenotare</h2><p style="margin-top:1.6rem"><a class="wa-btn" data-wa></a></p><div class="where-info contact-list" style="max-width:34rem;margin:2rem auto 0;text-align:left"></div></div></section>
+</main>
+<footer><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380">© Il Podere · Tassa di soggiorno € 1,50 a notte per ospite oltre i 16 anni · Proposta C<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></footer>
+<script src="../shared/data.js"></script><script src="../shared/calendar.js"></script>
+<script>renderCamere(document.getElementById('rooms'))</script>
+<script src="../shared/widgets.js"></script>
+<script src="../shared/where.js"></script>
+<script src="../shared/extra.js"></script>
+<script src="../shared/nav.js"></script>
+</body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Podere · B&B a Trani — Proposta B</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Il Podere: agriturismo a Trani tra ulivi e vigneti, con piscina, colazione a buffet e biciclette.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/calendar.css">
+<link rel="stylesheet" href="../shared/widgets.css">
+<link rel="stylesheet" href="../shared/where.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<link rel="stylesheet" href="../shared/extra.css">
+<style>
+:root{--olive:#4a5a2a;--olive-d:#2f3a19;--ochre:#d9a441;--paper:#fbf6ea;--clay:#b0502b;--ink:#2b2a1d;--cal-free:#4a5a2a;--cal-busy:#9a8f7a;--wa-bg:#2f7d3a;--badge-a:#d9a441;--badge-b:#f0d9a0;--badge-ink:#2f3a19;--nav-bg:#fbf6ea;--nav-fg:#2b2a1d;--osp-acc:#4a5a2a;--where-r:20px;--where-bg:#fff;--where-bd:#4a5a2a55}
+.hero-t .rating{color:var(--paper)}.hero-t .ratings-note{opacity:.9}.cal-cell.free{background:color-mix(in srgb,var(--olive) 20%,transparent)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.05rem}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:700;line-height:1.1}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:.9rem 5vw;border-bottom:2px solid var(--olive)}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.6rem;color:var(--olive);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo::before{content:"";width:1.6rem;height:1.6rem;border-radius:60% 0 60% 0;background:var(--olive);display:inline-block}
+nav a{margin-left:1.4rem;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a.cta{background:var(--clay);color:#fff;padding:.5rem 1.1rem;border-radius:99px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:82vh}
+.hero-t{background:var(--olive);color:var(--paper);padding:6vw;display:flex;flex-direction:column;justify-content:center}
+.pill{align-self:flex-start;background:var(--ochre);color:var(--ink);font-weight:700;padding:.3rem .9rem;border-radius:99px;font-size:.85rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.6rem)}
+.hero p{margin:1.2rem 0 2rem;max-width:30rem;font-size:1.15rem}
+.btn{align-self:flex-start;background:var(--ochre);color:var(--ink);padding:.9rem 1.8rem;border-radius:99px;font-weight:700;text-decoration:none}
+.hero-i{background:url(../shared/img/foto4.jpg) center/cover;border-bottom-left-radius:120px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;padding:2.5rem 6vw;background:var(--ochre)}
+.stats div{text-align:center}.stats b{display:block;font-family:Fraunces,serif;font-size:2.2rem}
+section{padding:5rem 6vw}.wrap{max-width:1100px;margin:auto}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--olive);margin-bottom:1rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2rem}
+.feat div{background:#fff;border:2px solid var(--olive);border-radius:22px;padding:1.4rem}
+.feat div:nth-child(2n){border-radius:22px 60px 22px 22px}
+.feat b{font-family:Fraunces,serif;font-size:1.25rem;color:var(--clay);display:block}
+.rooms-bg{background:#efe6cf}
+.rooms{display:grid;gap:2rem;margin-top:2rem}
+.room{background:var(--paper);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);box-shadow:0 6px 0 var(--olive)}
+.room-img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.room-body{padding:1.8rem}
+.room h3{font-size:1.9rem;color:var(--olive)}
+.room-meta{font-weight:700;color:var(--clay);margin:.2rem 0 .6rem}
+.room-from{margin:.8rem 0}.room-from strong{font-family:Fraunces,serif;font-size:1.6rem}
+.room-toggle{font:inherit;font-weight:700;background:var(--olive);color:#fff;border:0;padding:.7rem 1.4rem;border-radius:99px;cursor:pointer}
+.cal-cell{border-radius:10px}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:90px 90px 16px 16px}
+.photos img:nth-child(even){margin-top:2rem;border-radius:16px 16px 90px 90px}
+.contact{background:var(--olive-d);color:var(--paper);text-align:center}.contact h2{color:var(--ochre)}
+.contact a{font-family:Fraunces,serif;font-size:1.5rem;color:var(--ochre)}.contact .where-info{--where-bg:#ffffff12;--where-bd:#ffffff30}.contact .where-info a{font-size:1.1rem;font-family:Nunito,sans-serif;color:var(--paper)}.contact .wa-btn{color:#fff;font-family:Nunito,sans-serif;font-size:.95rem}
+footer{background:#1d2410;color:#b8b59c;text-align:center;padding:1.4rem;font-size:.82rem}
+@media(max-width:560px){.room-body{padding:1.2rem}}
+@media(max-width:800px){nav{display:none}.hero,.room{grid-template-columns:1fr}.hero-i{min-height:280px;border-radius:0 0 80px 0}.photos{grid-template-columns:1fr 1fr}section{padding:3.5rem 6vw}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"><span class="logo-txt">Il Podere</span></a><nav><a href="#vivere">La tenuta</a><a href="#camere">Camere</a><a href="#foto">Foto</a><a href="#dove">Dove siamo</a><a class="cta" href="#contatti">Contattaci</a></nav></header>
+<main id="top">
+<div class="hero"><div class="hero-t"><span class="pill">Agriturismo · Trani, Puglia</span><h1>Dormi tra gli ulivi, a due passi dal mare</h1><p>Camere con pietra a vista, piscina, colazione con prodotti locali e il centro di Trani a 3 minuti d'auto.</p><div class="ratings"></div><a class="btn" href="#camere">Vedi camere e prezzi</a></div><div class="hero-i" role="img" aria-label="Camera con porta-finestra sul giardino"></div></div>
+<div class="stats"><div><b>4,85★</b>Airbnb · 121 recensioni</div><div><b>9,0</b>Booking.com · 4 recensioni</div><div><b>3 min</b>dal centro in auto</div><div><b>Gratis</b>parcheggio e Wi-Fi</div></div>
+
+<section id="vivere"><div class="wrap"><h2>La vita in tenuta</h2><p style="max-width:44rem">Una villa storica immersa in uliveti, vigneti e frutteti. Qui si mangia la frutta dell'orto, si fa il bagno in piscina e si pedala fino alla città.</p>
+<div class="feat" data-servizi="div"></div></div></section>
+
+<section class="ospiti" id="ospiti"><div class="wrap"><h2>Cosa dicono i nostri ospiti</h2><div class="osp" id="ospiti-box"></div></div></section>
+
+<section class="rooms-bg" id="camere"><div class="wrap"><h2>Le nostre camere</h2><p>Tocca «Calendario e prezzi» per vedere cosa è libero giorno per giorno. Per prenotare scrivici: niente commissioni.</p><div class="rooms" id="rooms"></div></div></section>
+
+<section id="foto"><div class="wrap"><h2>Uno sguardo alla tenuta</h2><div class="photos"><img src="../shared/img/foto2.jpg" alt="Villa al tramonto"><img src="../shared/img/foto3.jpg" alt="Camera matrimoniale"><img src="../shared/img/foto1.jpg" alt="Piscina di notte"><img src="../shared/img/foto5.jpg" alt="Letto con asciugamani"></div></div></section>
+
+<section id="dove"><div class="wrap"><h2>Dove siamo</h2><p>Una tenuta agricola a pochi minuti dal centro storico e dal mare di Trani.</p><div class="where" id="dove-box"></div></div></section>
+
+<section class="contact" id="contatti"><div class="wrap"><h2>Vieni a trovarci</h2><p style="margin-top:1.6rem"><a class="wa-btn" data-wa></a></p><div class="where-info contact-list" style="max-width:34rem;margin:2rem auto 0;text-align:left"></div></div></section>
+</main>
+<footer><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380">© Il Podere · Tassa di soggiorno € 1,50 a notte per ospite oltre i 16 anni · Proposta B<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></footer>
+<script src="../shared/data.js"></script><script src="../shared/calendar.js"></script>
+<script>renderCamere(document.getElementById('rooms'));document.querySelectorAll('.room-toggle').forEach(b=>b.textContent='Calendario e prezzi')</script>
+<script src="../shared/widgets.js"></script>
+<script src="../shared/where.js"></script>
+<script src="../shared/extra.js"></script>
+<script src="../shared/nav.js"></script>
+</body></html>

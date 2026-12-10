@@ -1,0 +1,82 @@
+/* Calendario prezzi per camera + render card camere. Nessuna dipendenza. */
+(function () {
+  const MESI = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+  const GG = ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+  const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+  function prezzoGiorno(p, data, dow) {
+    if (p.occupate.includes(data)) return null;
+    if (p.speciali && p.speciali[data] != null) return p.speciali[data];
+    let v = p.base;
+    for (const s of p.stagioni) if (data >= s.dal && data <= s.al) v = s.prezzo;
+    if (p.weekend && (dow === 4 || dow === 5)) v += p.weekend;
+    return v;
+  }
+
+  function calendario(el, camera) {
+    const oggi = new Date();
+    const stato = { y: oggi.getFullYear(), m: oggi.getMonth() };
+    const limite = 18; // mesi navigabili
+    let offset = 0;
+    el.classList.add("cal");
+    function draw() {
+      const y = stato.y, m = stato.m;
+      const primo = new Date(y, m, 1);
+      const start = (primo.getDay() + 6) % 7;
+      const giorni = new Date(y, m + 1, 0).getDate();
+      const oggiIso = iso(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
+      let h = `<div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Mese precedente" ${offset === 0 ? "disabled" : ""}>‹</button>
+        <strong>${MESI[m]} ${y}</strong>
+        <button type="button" class="cal-nav" data-d="1" aria-label="Mese successivo" ${offset >= limite ? "disabled" : ""}>›</button></div>
+        <div class="cal-grid">${GG.map(g => `<span class="cal-dow">${g}</span>`).join("")}`;
+      for (let i = 0; i < start; i++) h += `<span class="cal-cell empty"></span>`;
+      for (let d = 1; d <= giorni; d++) {
+        const data = iso(y, m, d);
+        const dow = (new Date(y, m, d).getDay() + 6) % 7;
+        const passato = data < oggiIso;
+        const pr = passato ? null : prezzoGiorno(camera.prezzi, data, dow);
+        const cls = passato ? "past" : pr === null ? "busy" : "free";
+        h += `<span class="cal-cell ${cls}"${cls === "busy" ? ` title="Occupato" aria-label="${d} ${MESI[m]}: occupato"` : ""}><i>${d}</i><b>${pr === null ? (passato ? "" : "×") : "€" + pr}</b></span>`;
+      }
+      h += `</div><p class="cal-legend"><span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato (×) · prezzo a notte</p>`;
+      el.innerHTML = h;
+      el.querySelectorAll(".cal-nav").forEach(b => b.onclick = () => {
+        const d = +b.dataset.d; offset += d;
+        const nd = new Date(oggi.getFullYear(), oggi.getMonth() + offset, 1);
+        stato.y = nd.getFullYear(); stato.m = nd.getMonth(); draw();
+      });
+    }
+    draw();
+  }
+
+  function minPrezzo(p) {
+    return Math.min(p.base, ...p.stagioni.map(s => s.prezzo));
+  }
+
+  /* Renderizza le card camere nel contenitore. */
+  window.renderCamere = function (container) {
+    const D = window.PODERE;
+    container.innerHTML = D.camere.map(c => `
+      <article class="room" id="room-${c.id}">
+        <img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy">
+        <div class="room-body">
+          <h3>${c.nome}</h3>
+          <p class="room-meta">${c.ospiti} ospiti · ${c.letti}</p>
+          <p>${c.descrizione}</p>
+          <p class="room-from">da <strong>€${minPrezzo(c.prezzi)}</strong> a notte</p>
+          <button type="button" class="room-toggle" aria-expanded="false">Vedi calendario e prezzi</button>
+          <div class="room-cal" hidden></div>
+        </div>
+      </article>`).join("");
+    container.querySelectorAll(".room").forEach((art, i) => {
+      const btn = art.querySelector(".room-toggle"), box = art.querySelector(".room-cal");
+      btn.onclick = () => {
+        const open = box.hidden;
+        box.hidden = !open;
+        btn.setAttribute("aria-expanded", open);
+        btn.textContent = open ? "Nascondi calendario" : "Vedi calendario e prezzi";
+        if (open && !box.dataset.ready) { calendario(box, D.camere[i]); box.dataset.ready = 1; }
+      };
+    });
+  };
+})();

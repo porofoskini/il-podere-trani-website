@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Podere · B&B a Trani — Proposta E</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Il Podere: una giornata in villa a Trani, dall'alba alla notte. Piscina, uliveti, colazione a buffet, camere con calendario e prezzi, a 3 minuti dal centro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/calendar.css">
+<link rel="stylesheet" href="../shared/widgets.css">
+<link rel="stylesheet" href="../shared/where.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<link rel="stylesheet" href="../shared/extra.css">
+<style>
+/*
+ CONCEPT E «GIORNATA» — il sito segue il sole: ogni sezione è una scena di una giornata al Podere
+ (alba, mattino, giorno, tramonto, sera, notte, di nuovo alba) con il proprio colore.
+ Palette: rosa alba, verde acqua del mattino, bianco, albicocca del tramonto, prugna, notte.
+ Tipografia: Rozha One (didone pesante) + Albert Sans. Layout: scene a tutta larghezza, foto a filo bordo,
+ sipario sticky sull'hero, galleria a scorrimento orizzontale, indicatore dell'ora.
+*/
+:root{--alba:#f7c9c2;--mat:#d3ecdf;--apr:#f4944f;--plum:#3a1236;--night:#1d0b20;--ink:#2a0d2b;--rose:#ffb9b0;
+--cal-free:#3a1236;--cal-busy:#6e5470;--wa-bg:#137a3a;--badge-a:#3a1236;--badge-b:#3a1236;--badge-ink:#f7c9c2;--nav-bg:#f7c9c2;--nav-fg:#2a0d2b;--osp-acc:#f4944f;--where-r:0;--where-bg:#ffffff12;--where-bd:#ffffff33}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font-family:'Albert Sans',system-ui,sans-serif;font-size:1.06rem;line-height:1.65;color:var(--ink);background:var(--night);overflow-x:hidden}
+::selection{background:var(--plum);color:var(--alba)}
+h1,h2,h3{font-family:'Rozha One',serif;font-weight:400;line-height:1.02;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%}
+:where(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.8rem 1.7rem;background:var(--plum);color:var(--alba);text-decoration:none;font-weight:700;transition:background .25s,color .25s,letter-spacing .25s}
+.btn:hover{background:var(--ink);letter-spacing:.02em}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.line:hover{background:var(--plum);color:var(--alba)}
+
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:.6rem 5vw;color:var(--ink);background:var(--alba);transition:background .3s,color .3s,box-shadow .3s}
+header.solid{background:var(--nav-bg);box-shadow:0 1px 0 #2a0d2b33}
+.logo{font-family:'Rozha One';font-size:1.5rem;text-decoration:none;min-height:2.75rem;display:flex;align-items:center}
+nav{display:flex;gap:.2rem}
+nav a{text-decoration:none;font-weight:500;padding:.7rem .9rem;min-height:2.75rem;display:inline-flex;align-items:center;background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-position:.9rem calc(100% - .55rem);background-repeat:no-repeat;transition:background-size .25s}
+nav a:hover{background-size:calc(100% - 1.8rem) 2px}
+@media(max-width:800px){nav{display:none}}
+
+section,.hero{position:relative;z-index:2}
+.pad{padding:clamp(4rem,9vw,8rem) 5vw}
+.wrap{max-width:1240px;margin:auto}
+h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:1.4rem}
+.lead{font-size:1.2rem;max-width:34rem}
+
+/* ALBA */
+.hero{z-index:1;background:var(--alba);min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch}
+.hero-t{padding:7rem 5vw 3.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font-size:clamp(3.6rem,11vw,6rem);color:var(--plum);margin-bottom:1.4rem}
+.hero h1 small{display:block;font-family:'Albert Sans';font-weight:500;font-size:1.15rem;line-height:1.4;margin-top:1.2rem;color:var(--ink);max-width:28rem}
+.hero .ratings{margin:2rem 0 2rem}.hero .rating{color:var(--ink)}
+.hero-c{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-p{position:relative;min-height:22rem;overflow:hidden}
+.hero-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:0}.hero-t{padding:6rem 6vw 2.5rem}.hero-p{min-height:0;aspect-ratio:4/3}}
+@media(min-width:900px) and (min-height:640px){.hero{position:sticky;top:0;height:100svh}}
+.hero + section{box-shadow:0 -24px 40px -20px #2a0d2b55}
+
+/* MATTINO */
+.mat{background:var(--mat)}
+.mat-in{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.mat-img{width:calc(100% + 5vw);margin-left:-5vw;aspect-ratio:4/5;object-fit:cover;object-position:8% 25%}
+.mat p+p{margin-top:1rem}
+.arrivo{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.2rem;border-top:2px solid var(--plum);padding-top:1.2rem;list-style:none;padding-left:0}
+.arrivo b{display:block;font-family:'Rozha One';font-weight:400;font-size:1.3rem;line-height:1.1;margin-bottom:.3rem}
+.arrivo li{font-size:.98rem;line-height:1.45}
+h2.p{color:var(--plum)}
+@media(max-width:900px){.mat-in{grid-template-columns:1fr}.mat-img{width:calc(100% + 12vw);margin-left:-6vw;aspect-ratio:16/10;object-position:8% 30%}.arrivo{grid-template-columns:1fr}}
+
+/* GIORNO */
+.day{background:#fff}
+.day-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:end;margin-bottom:3rem}
+.day-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 60%}
+.serv{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(2rem,6vw,6rem)}
+.serv li{padding:1.3rem 0;border-top:1px solid #3a123666}
+.serv li b{display:block;font-family:'Rozha One';font-weight:400;font-size:1.6rem;line-height:1.1;color:var(--plum);margin-bottom:.25rem}
+@media(max-width:800px){.day-top,.serv{grid-template-columns:1fr}}
+
+/* TRAMONTO / CAMERE */
+.sun{background:var(--apr)}
+.rooms{display:grid;gap:2.2rem;margin-top:2.5rem}
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff;color:var(--ink)}
+.room-img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.room:nth-child(odd) .room-img{object-position:30% 50%}
+.room-body{padding:clamp(1.3rem,3vw,2.4rem)}
+.room h3{font-size:clamp(1.9rem,3.6vw,2.8rem);color:var(--plum)}
+.room-meta{margin:.5rem 0 .8rem;font-weight:700;font-size:.95rem;color:#6a3a14;text-transform:none}
+.room-from{margin:1rem 0}.room-from strong{font-family:'Rozha One';font-weight:400;font-size:2rem;color:var(--plum)}
+.room-toggle{font:inherit;font-weight:700;background:var(--plum);color:var(--alba);border:0;padding:.8rem 1.5rem;cursor:pointer}
+.room-toggle:hover{background:var(--ink)}
+.room-wa{border-radius:0}
+.room-cal{margin-top:1rem;padding-top:.6rem;border-top:2px solid var(--plum)}
+.room-cal[hidden]{display:none}
+.cal-nav{border-radius:0;border-width:2px}
+.cal-cell{border-radius:0}
+.cal-cell.free{background:#fbefe6;border-color:#3a123655}
+.cal-dow{opacity:1;color:#5a3d5c}.cal-legend{opacity:1;color:#4a2f4c}.cal-cell.past{opacity:.45}
+@media(max-width:800px){.room{grid-template-columns:1fr}.room-img{min-height:0;height:auto;aspect-ratio:16/10}}
+
+/* SERA / RECENSIONI */
+.eve{background:var(--plum);color:var(--alba)}
+.eve h2{color:var(--rose)}
+.eve .osp-score strong{font-family:'Rozha One';font-weight:400;color:var(--apr)}
+
+/* NOTTE / GALLERIA */
+.night{background:var(--night);color:var(--alba);padding:clamp(4rem,9vw,8rem) 0 clamp(3rem,6vw,5rem)}
+.night h2{color:var(--rose);padding:0 5vw;max-width:1240px;margin:0 auto 1.6rem}
+.night .lead{padding:0 5vw;max-width:calc(34rem + 10vw);margin:0 auto 2.4rem 0}
+@media(min-width:1340px){.night .lead,.night h2{margin-left:calc((100vw - 1240px)/2);padding-left:0}}
+.gal{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5vw 1.4rem;scrollbar-color:var(--apr) transparent}
+.gal:focus-visible{outline-offset:-3px}
+.gal img{flex:none;height:clamp(260px,62vh,540px);width:auto;max-width:86vw;object-fit:cover;scroll-snap-align:center;background:var(--plum)}
+.gal img.w{width:clamp(280px,56vw,780px)}
+.gal-hint{padding:0 5vw;font-size:.9rem;opacity:.8}
+.where-sec{background:var(--night);color:var(--alba);padding-top:clamp(2rem,4vw,3rem)}
+.where-sec h2{color:var(--rose)}
+.where-map{filter:saturate(.8)}
+.where-info div{border-radius:0}
+
+/* ALBA DI NUOVO / CONTATTI */
+.dawn{background:var(--alba);color:var(--ink)}
+.dawn h2{color:var(--plum);font-size:clamp(2.8rem,8vw,6rem)}
+.dawn .contact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;margin-top:2.5rem;border-top:2px solid var(--plum);padding-top:1.4rem}
+.contact-list b{display:block;font-size:.85rem;color:#5a2255;margin-bottom:.2rem}
+.contact-list a{font-family:'Rozha One';font-size:1.45rem;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.contact-list div{overflow-wrap:anywhere}
+.tassa{margin-top:2rem;max-width:36rem}
+footer{position:relative;z-index:2;background:var(--plum);color:var(--alba);text-align:center;padding:1.8rem 5vw 5.5rem;font-size:.92rem}
+footer a{font-weight:700}
+
+/* orologio */
+.sun-clock{position:fixed;left:1.2rem;bottom:1.2rem;z-index:40;display:none;align-items:center;gap:.7rem;padding:.55rem 1rem .55rem .6rem;background:var(--plum);color:var(--alba);border-radius:99px;font-weight:500;font-size:.9rem;box-shadow:0 6px 18px #0004;pointer-events:none}
+.sun-clock i{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--apr);box-shadow:0 0 0 4px #f4944f44;transition:background .5s,box-shadow .5s}
+.sun-clock b{font-family:'Rozha One';font-weight:400;font-size:1.1rem}
+@media(min-width:900px){.sun-clock{display:flex}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"><span class="logo-txt">Il Podere</span></a><nav aria-label="Principale"><a href="#mattino">La villa</a><a href="#giorno">Servizi</a><a href="#camere">Camere</a><a href="#ospiti">Recensioni</a><a href="#galleria">Galleria</a><a href="#dove">Dove siamo</a><a href="#contatti">Contatti</a></nav></header>
+<div class="sun-clock" aria-hidden="true"><i></i><span><b id="ck-t">06:30</b> · <span id="ck-n">Alba</span></span></div>
+<main id="top">
+<div class="hero" data-ora="06:30" data-scena="Alba" data-sole="#f4944f">
+ <div class="hero-t">
+  <h1>Il Podere<small>Bed &amp; Breakfast a Trani. Una villa storica tra uliveti e vigneti, a pochi minuti dal mare e dal centro.</small></h1>
+  <div class="hero-c"><a class="btn" href="#camere">Vedi le camere</a><a class="btn line" href="#contatti">Scrivici</a></div>
+  <div class="ratings"></div>
+ </div>
+ <div class="hero-p"><img src="../shared/img/foto2.jpg" alt="La villa illuminata al crepuscolo, riflessa nella piscina" fetchpriority="high"></div>
+</div>
+
+<section id="mattino" class="mat pad" data-ora="08:00" data-scena="Mattino" data-sole="#ffd23f"><div class="wrap mat-in">
+ <img class="mat-img" src="../shared/img/foto3.jpg" alt="La porta-finestra della camera aperta sul giardino con le palme, e la parete in pietra a vista">
+ <div>
+  <h2 class="p">Il mattino comincia sotto gli ulivi</h2>
+  <p class="lead">Il Podere sorge in una tenuta agricola accanto a una villa storica, tra uliveti, vigneti e frutteti.</p>
+  <p>Ci si sveglia con una colazione a buffet di prodotti freschi e locali. Poi si decide: una giornata in piscina, un giro in bicicletta verso il centro, oppure niente, in amaca. La sera si torna a un giardino con barbecue.</p>
+  <ul class="arrivo" id="arrivo"></ul>
+ </div>
+</div></section>
+
+<section id="giorno" class="day pad" data-ora="13:00" data-scena="Giorno" data-sole="#ffffff"><div class="wrap">
+ <div class="day-top"><div><h2 class="p">Il giorno è tutto vostro</h2><p class="lead">Piscina, biciclette, orto e patio: ecco cosa trovate.</p></div>
+ <img class="day-img" src="../shared/img/foto4.jpg" alt="Camera ampia con soffitto in legno e letto singolo, con accesso diretto al patio"></div>
+ <ul class="serv" data-servizi="li"></ul>
+</div></section>
+
+<section id="camere" class="sun pad" data-ora="18:30" data-scena="Tramonto" data-sole="#ff6a3d"><div class="wrap">
+ <h2 style="color:var(--plum)">Al tramonto, la vostra camera</h2>
+ <p class="lead">Apri il calendario di ogni camera per vedere prezzo e disponibilità giorno per giorno. Non si prenota sul sito: scrivici su WhatsApp o per email.</p>
+ <div class="rooms" id="rooms"></div>
+</div></section>
+
+<section id="ospiti" class="eve pad" data-ora="21:00" data-scena="Sera" data-sole="#c26bd0"><div class="wrap">
+ <h2>La sera, le parole degli ospiti</h2><p class="lead">Le recensioni su Airbnb: categorie valutate e temi più citati.</p><div class="osp" id="ospiti-box"></div>
+</div></section>
+
+<section id="galleria" class="night" data-ora="23:30" data-scena="Notte" data-sole="#4fd8de"><h2>Di notte la villa si accende</h2><p class="lead">Scorri le foto, tocca per ingrandire.</p>
+ <div class="gal" tabindex="0" role="region" aria-label="Galleria fotografica, scorri in orizzontale">
+  <img class="w" src="../shared/img/foto1.jpg" alt="La villa illuminata di notte dietro la piscina accesa">
+  <img src="../shared/img/foto5.jpg" alt="Letto con asciugamani a forma di cigno davanti alla parete di pietra" style="width:clamp(240px,44vw,600px)">
+  <img class="w" src="../shared/img/foto2.jpg" alt="La villa riflessa nella piscina al crepuscolo">
+  <img src="../shared/img/foto3.jpg" alt="Camera matrimoniale con pietra a vista e porta-finestra" style="width:clamp(260px,50vw,700px)">
+  <img src="../shared/img/foto4.jpg" alt="Camera ampia con letto singolo e patio" style="width:clamp(260px,50vw,700px)">
+ </div></section>
+
+<section id="dove" class="where-sec pad" data-ora="23:30" data-scena="Notte" data-sole="#4fd8de"><div class="wrap"><h2>Dove siamo</h2><p class="lead">Una tenuta agricola a pochi minuti dal centro storico e dal mare di Trani.</p><div class="where" id="dove-box"></div></div></section>
+
+<section id="contatti" class="dawn pad" data-ora="06:30" data-scena="Domani, di nuovo alba" data-sole="#f4944f"><div class="wrap"><h2>Domani all'alba, a casa vostra</h2><p class="lead">Scriveteci le date e quanti siete: vi rispondiamo noi, senza moduli.</p><p style="margin-top:1.6rem"><a class="btn wa-btn" data-wa style="background:var(--wa-bg);color:#fff"></a></p><div class="contact-list"></div><p class="tassa" id="tassa"></p></div></section>
+</main>
+<footer><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380">© Il Podere · Proposta E<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></footer>
+<script src="../shared/data.js"></script><script src="../shared/calendar.js"></script>
+<script>
+const D=window.PODERE;
+renderCamere(document.getElementById('rooms'));
+document.getElementById('arrivo').innerHTML=D.arrivo.map(a=>`<li><b>${a.titolo}</b>${a.testo}</li>`).join("");
+document.getElementById('tassa').innerHTML="<strong>Tassa di soggiorno:</strong> "+D.tassaSoggiorno+".";
+/* indicatore dell'ora: segue la scena in vista */
+(function(){
+ const t=document.getElementById('ck-t'),n=document.getElementById('ck-n'),dot=document.querySelector('.sun-clock i');
+ const els=[...document.querySelectorAll('[data-ora]')];
+ const set=e=>{t.textContent=e.dataset.ora;n.textContent=e.dataset.scena;dot.style.background=e.dataset.sole;dot.style.boxShadow='0 0 0 4px '+e.dataset.sole+'55'};
+ const upd=()=>{const y=innerHeight*.45;let cur=els[0];els.forEach(e=>{if(e.getBoundingClientRect().top<=y)cur=e});set(cur)};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+<script src="../shared/widgets.js"></script>
+<script src="../shared/where.js"></script>
+<script src="../shared/extra.js"></script>
+<script src="../shared/nav.js"></script>
+
+</body></html>

@@ -1,0 +1,20 @@
+/* Stile base calendario: ogni tema imposta --cal-* */
+.cal{--c-free:var(--cal-free,#2f6b3a);--c-busy:var(--cal-busy,#b5b5b5);margin-top:1rem}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.cal-nav{border:1px solid currentColor;background:transparent;color:inherit;width:2.75rem;height:2.75rem;border-radius:50%;font-size:1.2rem;cursor:pointer;line-height:1}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;text-align:center;opacity:.85;padding:.2rem 0}
+.cal-cell{min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.4rem;border-radius:6px;font-size:.8rem;padding:2px}
+.cal-cell i{font-style:normal;font-size:.74rem;opacity:.85}
+.cal-cell b{font-weight:600;font-size:.82rem}
+.cal-cell.free{background:color-mix(in srgb,var(--c-free) 14%,transparent);border:1px solid color-mix(in srgb,var(--c-free) 35%,transparent)}
+.cal-cell.free b{color:var(--c-free)}
+.cal-cell.busy{background:color-mix(in srgb,var(--c-busy) 22%,transparent);text-decoration:line-through;opacity:.65}
+.cal-cell.busy b{font-size:1rem;font-weight:400;text-decoration:none}
+.cal-cell.past{opacity:.3}
+.cal-legend{font-size:.78rem;opacity:.75;margin-top:.7rem}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin:0 .3rem 0 .6rem;vertical-align:middle}
+.dot:first-child{margin-left:0}
+.dot.free{background:var(--c-free)}.dot.busy{background:var(--c-busy)}
+@media(max-width:480px){.cal-cell{min-height:2.9rem}.cal-cell b{font-size:.76rem}.cal-grid{gap:2px}}

@@ -1,0 +1,28 @@
+/* Menu mobile (hamburger) + focus + lightbox. Colori dal tema: --nav-bg, --nav-fg */
+.nav-toggle{display:none;width:2.75rem;height:2.75rem;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.nav-toggle span{display:block;width:1.2rem;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+header.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open .nav-toggle span:nth-child(2){opacity:0}
+header.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1040px){
+  header nav{display:none}
+  .nav-toggle{display:inline-flex}
+  header.open{background:var(--nav-bg,#111)!important;color:var(--nav-fg,#fff)!important}
+  header.open nav{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg,#111);color:var(--nav-fg,#fff);padding:.5rem 6vw 1.2rem;box-shadow:0 14px 30px #0004}
+  header.open nav a{display:block!important;margin:0!important;padding:.95rem 0;min-height:48px;border-bottom:1px solid #8884;background:none;border-radius:0;color:inherit!important}
+  header.open nav a.cta{margin-top:.8rem!important;text-align:center;background:var(--nav-fg);color:var(--nav-bg)!important;border-radius:99px;border:0}
+}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:#000d;display:flex;align-items:center;justify-content:center;padding:3vw;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lb button{position:absolute;top:1rem;right:1rem;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.4rem;cursor:pointer}
+.back-link{display:inline-block;margin-top:.6rem;color:inherit;opacity:.8}
+
+/* logo del cliente: solo il disegno della villa */
+a.logo{display:flex;align-items:center;gap:.65rem;min-height:2.75rem;white-space:nowrap}
+a.logo::before{content:none}
+a.logo .logo-img{display:block;width:60px;height:auto;flex:none;margin:0;border-radius:0;box-shadow:none}
+footer img.logo-foot{display:block;width:150px;height:auto;margin:0 auto 1rem;border-radius:0;box-shadow:none}
+footer .cols img.logo-foot{margin:0 0 1rem}
+@media(max-width:800px){a.logo .logo-img{width:50px}}

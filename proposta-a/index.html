@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Podere · B&B a Trani — Proposta A</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Il Podere: villa storica con piscina, uliveti e colazione a buffet a 3 minuti dal centro di Trani.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/calendar.css">
+<link rel="stylesheet" href="../shared/widgets.css">
+<link rel="stylesheet" href="../shared/where.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<link rel="stylesheet" href="../shared/extra.css">
+<style>
+:root{--cream:#f6efe4;--sand:#ebdfcc;--terra:#a8472a;--ink:#2a1f1a;--cal-free:#8f3a20;--cal-busy:#8a7f74;--wa-bg:#177a3d;--badge-a:#e6b98f;--badge-b:#f6efe4;--badge-ink:#2a1f1a;--nav-bg:#f6efe4;--nav-fg:#2a1f1a;--osp-acc:#a8472a;--where-r:0;--where-bg:#2a1f1a0a;--where-bd:#2a1f1a22}
+.hero .ratings{justify-content:center}.hero .rating{color:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;font-weight:300;background:var(--cream);color:var(--ink);line-height:1.7;font-size:1.05rem}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1}
+a{color:inherit}
+header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5vw;color:#fff;background:linear-gradient(#0008,transparent)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;letter-spacing:.04em;text-decoration:none}
+nav a{margin-left:1.6rem;text-decoration:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+header{transition:background .3s,color .3s}
+header.solid{background:var(--cream);color:var(--ink);box-shadow:0 1px 0 #2a1f1a22}
+.hero{height:100svh;min-height:560px;background:linear-gradient(#0007,#000b),url(../shared/img/foto2.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6vw}
+.hero small{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+.hero h1{font-size:clamp(3rem,9vw,7rem);margin:.4em 0;font-style:italic}
+.hero p{max-width:34rem;font-size:1.15rem}
+.btn{display:inline-block;margin-top:2rem;padding:.9rem 2.2rem;border:1px solid currentColor;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;transition:.25s}
+.btn:hover{background:#fff;color:var(--ink)}
+section{padding:6rem 6vw}
+.wrap{max-width:1100px;margin:auto}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--terra)}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.4rem 0 1.5rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.serv{background:var(--sand)}
+.serv ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem 2.5rem;margin-top:2rem}
+.serv li{border-top:1px solid #2a1f1a40;padding-top:.8rem}
+.serv li b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500}
+.rooms{display:grid;gap:3rem}
+.room{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.room:nth-child(even) .room-img{order:2}
+.room-img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.room h3{font-size:2.2rem}
+.room-meta{color:var(--terra);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin:.3rem 0 .8rem}
+.room-from{margin:.8rem 0}.room-from strong{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600}
+.room-toggle{font:inherit;background:var(--terra);color:#fff;border:0;padding:.8rem 1.6rem;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;padding:0 6vw 6rem}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover}
+.gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+.contact{background:var(--ink);color:var(--cream);text-align:center}
+.contact h2{color:var(--cream)}.contact .kicker{color:#e0a07f}
+.contact a{font-size:1.4rem;font-family:'Cormorant Garamond',serif}.contact .where-info{--where-bg:#ffffff10;--where-bd:#ffffff25}.contact .where-info a{font-size:1.1rem}.contact .wa-btn{font-family:Jost,sans-serif;font-size:.9rem}
+footer{background:#1a120e;color:#cfc4b6;text-align:center;padding:1.5rem;font-size:.85rem}.contact-list a{font-variant-numeric:lining-nums}.cal-dow{color:#5c5047}.gal{padding-bottom:4rem}.gal-h{padding-bottom:2rem}
+@media(max-width:800px){nav{display:none}.about,.room{grid-template-columns:1fr}.room:nth-child(even) .room-img{order:0}section{padding:4rem 6vw}.gal{grid-template-columns:1fr 1fr}.gal img:first-child{grid-column:span 2;aspect-ratio:4/3;height:auto}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"><span class="logo-txt">Il Podere</span></a><nav><a href="#storia">La villa</a><a href="#camere">Camere</a><a href="#galleria">Galleria</a><a href="#dove">Dove siamo</a><a href="#contatti">Contatti</a></nav></header>
+<main id="top">
+<div class="hero"><small>Bed &amp; Breakfast · Trani, Puglia</small><h1>Il Podere</h1><p>Una villa storica tra uliveti e vigneti, a pochi minuti dal mare e dal centro di Trani.</p><div class="ratings"></div><a class="btn" href="#camere">Scopri le camere</a></div>
+
+<section id="storia"><div class="wrap about">
+<div><span class="kicker">La villa</span><h2>Dimora d'epoca, ospitalità di famiglia</h2>
+<p>Il Podere sorge in una tenuta agricola accanto a una villa storica, tra ulivi, vigneti e frutteti. Ci si sveglia con una colazione a buffet di prodotti freschi e locali, si passa la giornata in piscina o in bicicletta, e la sera si torna a un giardino con amaca e barbecue.</p>
+<p style="margin-top:1rem">Il centro di Trani è a 3 minuti in auto, 8–10 in bicicletta. Il parcheggio è gratuito.</p></div>
+<img src="../shared/img/foto1.jpg" alt="La villa illuminata di sera accanto alla piscina"></div></section>
+
+<section class="serv"><div class="wrap"><span class="kicker">Servizi</span><h2>Tutto ciò che serve, niente di superfluo</h2>
+<ul data-servizi="li"></ul></div></section>
+
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="kicker">Recensioni</span><h2>Cosa dicono i nostri ospiti</h2><div class="osp" id="ospiti-box"></div></div></section>
+
+<section id="camere"><div class="wrap"><span class="kicker">Camere</span><h2>Scegli la tua camera</h2>
+<p style="margin-bottom:3rem">Apri il calendario di ogni camera per vedere prezzo e disponibilità giorno per giorno. Per prenotare, scrivici: ti rispondiamo in giornata.</p>
+<div class="rooms" id="rooms"></div></div></section>
+
+<section class="gal-h" id="galleria"><div class="wrap"><span class="kicker">Galleria</span><h2>Uno sguardo alla villa</h2></div></section>
+<div class="gal"><img src="../shared/img/foto2.jpg" alt="Villa e piscina al tramonto"><img src="../shared/img/foto3.jpg" alt="Camera con pietra a vista"><img src="../shared/img/foto5.jpg" alt="Letto matrimoniale"><img src="../shared/img/foto4.jpg" alt="Camera ampia con patio"><img src="../shared/img/foto1.jpg" alt="Piscina di notte"></div>
+
+<section id="dove"><div class="wrap"><span class="kicker">Dove siamo</span><h2>A tre minuti da Trani</h2><p>Una tenuta agricola a pochi minuti dal centro storico e dal mare di Trani.</p><div class="where" id="dove-box"></div></div></section>
+
+<section class="contact" id="contatti"><div class="wrap"><span class="kicker">Contatti</span><h2>Scrivici per prenotare</h2><p style="margin-top:1.6rem"><a class="wa-btn" data-wa style="font-size:.9rem"></a></p><div class="where-info contact-list" style="max-width:34rem;margin:2rem auto 0;text-align:left"></div></div></section>
+</main>
+<footer><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380">© Il Podere · Tassa di soggiorno: € 1,50 a notte per ospite oltre i 16 anni · Proposta A<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></footer>
+<script src="../shared/data.js"></script><script src="../shared/calendar.js"></script>
+<script>renderCamere(document.getElementById('rooms'))</script>
+<script src="../shared/widgets.js"></script>
+<script src="../shared/where.js"></script>
+<script src="../shared/extra.js"></script>
+<script src="../shared/nav.js"></script>
+</body></html>
