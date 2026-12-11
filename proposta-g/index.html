@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Podere · B&B a Trani — Proposta G</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Il Podere, B&B in campagna a Trani: piscina, colazione con prodotti locali, tre camere con bagno privato, a 3 minuti dal centro. Prezzi giorno per giorno e contatto WhatsApp.">
+<link rel="preload" href="../shared/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/calendar.css">
+<link rel="stylesheet" href="../shared/widgets.css">
+<link rel="stylesheet" href="../shared/where.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<link rel="stylesheet" href="../shared/extra.css">
+<style>
+@font-face{font-family:Onest;font-style:normal;font-weight:100 900;font-display:swap;src:url("../shared/fonts/onest-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Onest;font-style:normal;font-weight:100 900;font-display:swap;src:url("../shared/fonts/onest-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#1d201e;--mute:#5b625d;--line:#e3e5e1;--soft:#f5f6f3;--pine:#1f4d3a;--pine-d:#163a2b;--r:16px;
+--cal-free:#1f4d3a;--cal-busy:#9aa09b;--wa-bg:#1f4d3a;--nav-bg:#fff;--nav-fg:#1d201e;--osp-acc:#1d201e;--where-r:12px;--where-bg:#f5f6f3;--where-bd:#e3e5e1}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{font-family:Onest,system-ui,sans-serif;font-size:1rem;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+::selection{background:#cfe0d6;color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img{display:block;max-width:100%}
+h1,h2,h3{line-height:1.2;text-wrap:balance;font-weight:650;letter-spacing:-.015em}
+h2{font-size:1.45rem;margin-bottom:1.1rem}
+h3{font-size:1.1rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.ico{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.star{width:.9em;height:.9em;fill:currentColor;flex:none;transform:translateY(.06em)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.5rem;padding:0 max(clamp(1.1rem,4vw,2.5rem),calc((100% - 1180px)/2 + 2.5rem));background:#fff;color:var(--ink);transition:box-shadow .25s}
+header.solid{box-shadow:0 1px 0 var(--line)}
+header .logo{text-decoration:none;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+header a.logo .logo-img{width:64px}
+@media(min-width:1041px){header nav{display:flex;align-items:center;gap:.2rem}}
+header nav a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--mute);padding:.55rem .8rem;border-radius:99px;transition:background .2s,color .2s}
+header nav a:hover{background:var(--soft);color:var(--ink)}
+header nav a.cta{margin-left:.5rem;background:var(--pine);color:#fff;padding:.6rem 1.1rem}
+header nav a.cta:hover{background:var(--pine-d);color:#fff}
+header .nav-toggle{border-color:var(--line)}
+
+/* titolo */
+.title{padding-top:1.2rem;padding-bottom:1.3rem}
+.title h1{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem;margin-top:.45rem;font-size:.98rem;color:var(--ink)}
+.meta b{font-weight:650;display:inline-flex;align-items:center;gap:.3rem}
+.meta .sep{color:var(--mute)}
+.meta a{font-weight:500}
+
+/* foto */
+.photos{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:clamp(320px,44vw,500px);border-radius:var(--r);overflow:hidden}
+.photos img{width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.photos img:hover{filter:brightness(.9)}
+.photos img:first-child{grid-row:span 2}
+.all-photos{position:absolute;right:1rem;bottom:1rem;display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:600;font-size:.9rem;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:10px;padding:.55rem .9rem;cursor:pointer}
+.all-photos:hover{background:var(--soft)}
+.all-photos .ico{width:1.1rem;height:1.1rem}
+.ph-count{display:none}
+
+/* corpo + box prezzi */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(2.5rem,6vw,5.5rem);padding-top:2.4rem;padding-bottom:4rem}
+.blk{padding:2.4rem 0;border-top:1px solid var(--line)}
+.blk:first-child{padding-top:0;border-top:0}
+.intro h2{font-size:1.5rem;margin-bottom:.25rem}
+.intro .sub{color:var(--mute)}
+.host{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.host img{width:64px;height:auto}
+.host b{display:block;font-weight:650}
+.host span{color:var(--mute);font-size:.95rem}
+.why{list-style:none;padding:0;display:grid;gap:1.5rem}
+.why li{display:grid;grid-template-columns:1.9rem 1fr;gap:1rem}
+.why .ico{width:1.75rem;height:1.75rem;margin-top:.15rem}
+.why b{display:block;font-weight:650}
+.why span{color:var(--mute)}
+.desc p{max-width:65ch}
+.desc p+p{margin-top:.9rem}
+
+/* camere */
+.rooms{display:grid;gap:1.4rem}
+.room{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.room:last-child{border-bottom:0;padding-bottom:0}
+.room-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.room h3{font-size:1.15rem}
+.room-meta{color:var(--mute);font-size:.93rem;margin:.1rem 0 .5rem}
+.room-body>p:not([class]){font-size:.97rem;max-width:60ch}
+.room-from{margin:.7rem 0 .9rem}
+.room-from strong{font-size:1.1rem;font-weight:700}
+.room-toggle{font:inherit;font-weight:600;font-size:.92rem;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:10px;padding:.6rem 1rem;cursor:pointer}
+.room-toggle:hover{background:var(--soft)}
+.room-toggle[aria-expanded="true"]{background:var(--ink);color:#fff}
+.room .room-toggle{margin:0 .5rem .5rem 0;vertical-align:top}
+.room .room-wa{border-radius:10px;font-size:.92rem;margin:0 0 .5rem;vertical-align:top}
+@media(max-width:560px){.room .room-toggle{margin-right:0}}
+.room-cal{margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:12px}
+.room-cal[hidden]{display:none}
+.cal-head strong{font-weight:650}
+.cal-nav{border-color:var(--line)}
+.cal-nav:not(:disabled):hover{background:var(--soft)}
+.cal-cell{border-radius:8px}
+.cal-cell.free{background:#eef4f0;border-color:#cfe0d6}
+.cal-dow{color:var(--mute);opacity:1}
+.cal-legend{color:var(--mute);opacity:1}
+
+/* servizi */
+.serv{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2rem}
+.serv li{display:grid;grid-template-columns:1.6rem 1fr;gap:.9rem;align-items:start}
+.serv b{display:block;font-weight:600}
+.serv span{display:block;color:var(--mute);font-size:.93rem;line-height:1.5}
+
+/* recensioni */
+.rev-head{display:flex;align-items:center;gap:.6rem;font-size:1.45rem;font-weight:650;margin-bottom:1.4rem;letter-spacing:-.015em}
+.osp{margin-top:0;grid-template-columns:1fr 1fr;gap:2rem 3.5rem}
+.osp-score{display:none}
+.osp-cat>div,.osp-temi>div{grid-template-columns:7.5rem 1fr 2.2rem;font-size:.93rem}
+.osp-cat i,.osp-temi i{height:4px;background:var(--line)}
+.osp-temi h3{font-size:1rem;font-weight:650}
+.osp-temi small{color:var(--mute);opacity:1}
+.plat{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.plat a{display:flex;align-items:center;gap:.8rem;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;transition:border-color .2s}
+.plat a:hover{border-color:var(--ink)}
+.plat strong{font-size:1.25rem;font-weight:700}
+.plat span{font-size:.88rem;color:var(--mute);line-height:1.35}
+.plat span b{display:block;color:var(--ink);font-weight:600}
+.note{font-size:.82rem;color:var(--mute);margin-top:.8rem}
+
+/* dove + da sapere */
+.where{grid-template-columns:1fr;gap:1rem;margin-top:0}
+.where-map{min-height:340px}
+.where-info{grid-template-columns:repeat(2,minmax(0,1fr))}
+.where-info{gap:0 2rem;--where-bg:transparent;--where-bd:transparent}
+.where-info div{padding:.9rem 0;border:0;border-top:1px solid var(--line);border-radius:0}
+.where-info div:last-child:nth-child(odd){grid-column:1/-1}
+.close .contact-list div:last-child{display:none}
+.where-info b{letter-spacing:0;text-transform:none;font-size:.85rem;opacity:1;color:var(--mute);font-weight:500}
+
+/* box prenotazione */
+.book{position:sticky;top:6rem;align-self:start;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;box-shadow:0 6px 24px #1d201e14}
+.book-price{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.book-price strong{font-size:1.5rem;font-weight:700}
+.book-price span{color:var(--mute)}
+.book-price a{font-size:.9rem;font-weight:500;display:inline-flex;align-items:center;gap:.3rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;margin-top:1.2rem;border:1px solid #b9bfba;border-radius:12px}
+.fields label{display:block;padding:.55rem .8rem;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;min-width:0}
+.fields label+label{border-left:1px solid #b9bfba}
+.fields label.full{grid-column:1/-1;border-left:0;border-top:1px solid #b9bfba}
+.fields select,.fields input{display:block;width:100%;font:inherit;font-size:.95rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);border:0;background:transparent;padding:.15rem 0;min-height:1.9rem;accent-color:var(--pine)}
+.fields input::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
+.calc,.cal,.osp,.book-price,.room-from,.plat strong{font-variant-numeric:tabular-nums}
+.calc{margin-top:1.1rem;min-height:1.5rem;font-size:.95rem}
+.calc[data-state="ok"]{animation:in .45s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.calc .row{display:flex;justify-content:space-between;gap:1rem;color:var(--mute)}
+.calc .row+.row{margin-top:.3rem}
+.calc .tot{color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:.7rem;margin-top:.7rem}
+.calc .warn{color:#8a2c1b;font-weight:500}
+.calc .hint{color:var(--mute)}
+.book .go{display:flex;justify-content:center;align-items:center;gap:.55rem;width:100%;margin-top:1.1rem;min-height:3.2rem;border-radius:12px;font-size:1rem;font-weight:650;background:var(--pine);color:#fff;text-decoration:none;transition:background .2s}
+.book .go:hover{background:var(--pine-d)}
+.book .go svg{width:1.3rem;height:1.3rem;fill:#fff}
+.book small{display:block;text-align:center;color:var(--mute);font-size:.85rem;margin-top:.8rem;line-height:1.45}
+
+/* chiusura */
+.close{background:var(--soft);padding:clamp(3rem,7vw,5rem) 0}
+.close-in{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.close h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:.6rem}
+.close p{color:var(--mute);max-width:46ch}
+.close .wa-btn{margin-top:1.4rem;border-radius:12px;font-size:1rem;min-height:3.2rem;padding:.9rem 1.4rem}
+.contact-list{display:grid;gap:1rem}
+.contact-list div{border-bottom:1px solid var(--line);padding-bottom:1rem}
+.contact-list b{display:block;font-size:.85rem;font-weight:500;color:var(--mute)}
+.contact-list a{font-weight:600;font-size:1.1rem;padding:.2rem 0}
+footer{text-align:center;padding:2.5rem 1rem;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line)}
+footer img.logo-foot{width:110px}
+
+/* galleria completa */
+dialog.album{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:#fff}
+dialog.album::backdrop{background:#fff}
+.album-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,2.5rem);background:#fff;border-bottom:1px solid var(--line)}
+.album-bar button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:99px;padding:.5rem 1rem;cursor:pointer;min-height:2.75rem}
+.album-grid{max-width:820px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.album-grid img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.album-grid img:nth-child(3n+1){grid-column:1/-1}
+
+/* barra mobile */
+.mbar{display:none}
+.wa-float{display:none!important}
+
+@media(max-width:1040px){
+  .layout{grid-template-columns:minmax(0,1fr) 340px;gap:2.5rem}
+}
+@media(max-width:860px){
+  .title{padding-top:.6rem}
+  .photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:auto;margin:0 calc(-1 * clamp(1.1rem,4vw,2.5rem));border-radius:0;gap:0;scrollbar-width:none}
+  .photos::-webkit-scrollbar{display:none}
+  .photos img{flex:0 0 100%;aspect-ratio:4/3;height:auto;scroll-snap-align:start}
+  .ph-wrap{position:relative}
+  .ph-count{display:block;position:absolute;right:.8rem;bottom:.8rem;background:#1d201ecc;color:#fff;font-size:.8rem;font-weight:600;padding:.25rem .65rem;border-radius:99px;pointer-events:none}
+  .all-photos{display:none}
+  .layout{grid-template-columns:1fr;padding-top:1.6rem;padding-bottom:2rem}
+  .book{position:static;box-shadow:none;scroll-margin-top:5.5rem}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.1rem calc(.75rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .mbar>span{font-size:.92rem;color:var(--mute);line-height:1.3}
+  .mbar strong{display:block;color:var(--ink);font-size:1.05rem}
+  .mbar a{white-space:nowrap;background:var(--pine);color:#fff;text-decoration:none;font-weight:650;border-radius:12px;padding:.8rem 1.2rem;min-height:2.9rem;display:inline-flex;align-items:center}
+  .mbar{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .mbar.off{transform:translateY(110%)}
+  footer{padding-bottom:6.5rem!important}
+  .close-in{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .room{grid-template-columns:1fr;gap:.9rem}
+  .serv,.where-info,.osp{grid-template-columns:1fr}
+  .osp{gap:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5-4.8-4.5 6.5-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-olive" viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z"/><circle cx="12" cy="10.3" r="2.4"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 17c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1M3 21c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 8h8M8 11.5h8"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.5a2.5 2.5 0 0 1 0 5H16.5M8 2.5c-.8 1 .8 2 0 3.5M12 2.5c-.8 1 .8 2 0 3.5"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5L9 9h6l3.5 7.5M12 16.5L9 9M15 9l-1.5-3H11"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.6 3-5.6 3.8-9 1.7 1.2 2.4 2.9 2.4 4.4 1-.6 1.7-1.7 1.8-2.9 2.6 2 5 4.5 5 7.5 0 3.4-2.6 6-6.5 6z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16V12l2-5h12l2 5v4M4 16h16v3h-3v-3M7 16v3H4v-3M4 12h16"/><circle cx="7.5" cy="13.8" r=".4"/><circle cx="16.5" cy="13.8" r=".4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 15.8a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M6.5 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10.5h10M4 13.5h10"/></symbol>
+</svg>
+
+<header><a class="logo" href="#top" aria-label="Il Podere, torna in alto"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"></a>
+<nav aria-label="Principale"><a href="#foto">Foto</a><a href="#camere">Camere</a><a href="#servizi">Servizi</a><a href="#recensioni">Recensioni</a><a href="#dove">Dove siamo</a><a class="cta" href="#prenota">Prezzi e date</a></nav></header>
+
+<main id="top">
+<div class="wrap title">
+  <h1>Il Podere · B&amp;B in campagna con piscina a Trani</h1>
+  <div class="meta">
+    <b><svg class="star" aria-hidden="true"><use href="#i-star"/></svg><span data-voto></span></b>
+    <span class="sep">·</span><a href="#recensioni" data-nrec></a>
+    <span class="sep">·</span><span>Trani, Puglia</span>
+    <span class="sep">·</span><a href="#dove">3 minuti dal centro</a>
+  </div>
+</div>
+
+<div class="wrap" id="foto">
+  <div class="ph-wrap">
+    <div class="photos" tabindex="0" aria-label="Foto del Podere">
+      <img src="../shared/img/foto2.jpg" alt="La villa e la piscina al tramonto" width="1440" height="1048" fetchpriority="high">
+      <img src="../shared/img/foto1.jpg" alt="La piscina illuminata di sera, con la villa alle spalle" width="1440" height="960">
+      <img src="../shared/img/foto3.jpg" alt="Camera Doppia con pietra a vista e soffitto in legno" width="1440" height="1080">
+      <img src="../shared/img/foto4.jpg" alt="Camera Tripla con ventilatore a pale e accesso al patio" width="1440" height="1080">
+      <img src="../shared/img/foto5.jpg" alt="Camera Quadrupla con letto matrimoniale" width="1440" height="1080">
+      <button type="button" class="all-photos"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Mostra tutte le foto</button>
+    </div>
+    <span class="ph-count" aria-hidden="true">1 / 5</span>
+  </div>
+</div>
+
+<div class="wrap layout">
+<div class="content">
+
+  <section class="blk intro">
+    <h2>Villa in campagna tra ulivi, orto e frutteto</h2>
+    <p class="sub"><span data-ncamere></span> camere con bagno privato · da 2 a 4 ospiti · colazione inclusa</p>
+    <div class="host">
+      <img src="../shared/img/logo.png" alt="" width="480" height="380">
+      <div><b>Vi accoglie la famiglia del Podere</b><span>Rispondiamo noi, su WhatsApp o per email.</span></div>
+    </div>
+  </section>
+
+  <section class="blk" aria-label="Perché gli ospiti scelgono Il Podere">
+    <ul class="why">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><div><b>Un'accoglienza di casa</b><span data-tema="Ospitalità"></span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-olive"/></svg><div><b>Campagna, ma vicino al centro</b><span>3 minuti in auto dal centro storico e dal porto di Trani, 8–10 in bicicletta.</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg><div><b>Piscina e colazione fatta con prodotti locali</b><span data-tema2></span></div></li>
+    </ul>
+  </section>
+
+  <section class="blk desc">
+    <p>Il Podere è una tenuta agricola accanto a una villa storica, tra ulivi, orto e frutteto. La mattina c'è la colazione a buffet con cornetti, focaccia pugliese, frutta e caffè; durante il giorno la piscina con lettini e ombrelloni, oppure le biciclette per andare in centro.</p>
+    <p>La sera si torna al giardino, con l'amaca e il barbecue. Il parcheggio è gratuito, dentro la struttura.</p>
+  </section>
+
+  <section class="blk" id="camere">
+    <h2>Le camere</h2>
+    <div class="rooms" id="rooms"></div>
+  </section>
+
+  <section class="blk" id="servizi">
+    <h2>Cosa troverai</h2>
+    <ul class="serv" id="serv"></ul>
+  </section>
+
+  <section class="blk" id="recensioni">
+    <div class="rev-head"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg><span data-voto></span> · <span data-nrec></span></div>
+    <div class="osp" id="ospiti-box"></div>
+    <div class="plat" id="plat"></div>
+    <p class="note">Voti delle piattaforme aggiornati a <span data-agg></span>.</p>
+  </section>
+
+  <section class="blk" id="dove">
+    <h2>Dove siamo</h2>
+    <div class="where" id="dove-box"></div>
+  </section>
+
+
+</div>
+
+<aside class="book" id="prenota" aria-labelledby="book-t">
+  <h2 id="book-t" class="book-price"><span><strong data-min></strong> <span>/ notte</span></span><a href="#recensioni"><svg class="star" aria-hidden="true"><use href="#i-star"/></svg><span data-voto></span> · <span data-nrec></span></a></h2>
+  <form class="fields" id="bf" novalidate>
+    <label>Arrivo<input type="date" name="a" required></label>
+    <label>Partenza<input type="date" name="p" required></label>
+    <label class="full">Camera<select name="c"></select></label>
+  </form>
+  <div class="calc" id="calc" aria-live="polite"></div>
+  <a class="go" id="go" target="_blank" rel="noopener"></a>
+  <small>Nessun pagamento online. Ti rispondiamo noi per confermare.<br>Prezzi indicativi, tassa di soggiorno esclusa.</small>
+</aside>
+</div>
+
+<section class="close" id="contatti">
+  <div class="wrap close-in">
+    <div><h2>Scrivici per le tue date</h2><p>Dicci quando arrivi e in quanti siete: ti confermiamo camera e prezzo. Per prenotare, scrivici: ti rispondiamo in giornata.</p><a class="wa-btn" data-wa></a></div>
+    <div class="contact-list"></div>
+  </div>
+</section>
+</main>
+
+<footer><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380">© Il Podere · Trani · Proposta G<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></footer>
+
+<div class="mbar"><span><strong><span data-min></span> / notte</strong>colazione inclusa</span><a href="#prenota">Verifica le date</a></div>
+
+<dialog class="album" id="album" aria-label="Tutte le foto">
+  <div class="album-bar"><b>Foto del Podere</b><button type="button" id="album-x">Chiudi</button></div>
+  <div class="album-grid" id="album-grid"></div>
+</dialog>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/calendar.js"></script>
+<script>
+(function () {
+  const D = window.PODERE;
+  const eur = n => "€ " + n.toLocaleString("it-IT");
+  const minP = c => Math.min(c.prezzi.base, ...c.prezzi.stagioni.map(s => s.prezzo));
+  const tema = n => (D.ospiti.temi.find(t => t.n === n) || {}).c;
+  const fill = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
+
+  renderCamere(document.getElementById("rooms"));
+
+  fill("[data-voto]", D.ospiti.voto);
+  fill("[data-nrec]", D.ospiti.recensioni + " recensioni");
+  fill("[data-ncamere]", ["Una", "Due", "Tre", "Quattro", "Cinque"][D.camere.length - 1] || D.camere.length);
+  fill("[data-min]", "da " + eur(Math.min(...D.camere.map(minP))));
+  fill("[data-agg]", D.votiAggiornati);
+  fill("[data-tema=\"Ospitalità\"]", `L'ospitalità è citata in ${tema("Ospitalità")} recensioni su ${D.ospiti.recensioni}.`);
+  fill("[data-tema2]", `Le due cose più citate dopo l'accoglienza: la piscina in ${tema("Piscina")} recensioni, la colazione in ${tema("Colazione")}.`);
+
+  /* servizi con icone */
+  const IC = [["Piscina","pool"],["Colazione","cup"],["Bicic","bike"],["Barbecue","fire"],["Parcheggio","car"],["Wi-Fi","wifi"],["In camera","bed"],["Patio","sun"]];
+  document.getElementById("serv").innerHTML = D.servizi.map(s => {
+    const k = (IC.find(([w]) => s.t.startsWith(w)) || [0, "sun"])[1];
+    return `<li><svg class="ico" aria-hidden="true"><use href="#i-${k}"/></svg><div><b>${s.t}</b><span>${s.d}</span></div></li>`;
+  }).join("");
+
+  /* piattaforme */
+  document.getElementById("plat").innerHTML = D.voti.map(v =>
+    `<a href="${v.url}" target="_blank" rel="noopener"><strong>${v.voto}</strong><span><b>${v.piattaforma}</b>su ${v.su} · ${v.recensioni} recensioni</span></a>`).join("");
+
+  /* box prezzi: stesso calcolo del calendario */
+  const iso = d => d.toISOString().slice(0, 10);
+  const prezzo = (p, data, dow) => {
+    if (p.occupate.includes(data)) return null;
+    if (p.speciali && p.speciali[data] != null) return p.speciali[data];
+    let v = p.base;
+    for (const s of p.stagioni) if (data >= s.dal && data <= s.al) v = s.prezzo;
+    if (p.weekend && (dow === 4 || dow === 5)) v += p.weekend;
+    return v;
+  };
+  const f = document.getElementById("bf"), calc = document.getElementById("calc"), go = document.getElementById("go");
+  const WA = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.600c-2 0-3.900-.5-5.500-1.500l-.4-.2-4 1.100 1.100-3.900-.3-.4A10.600 10.600 0 1 1 16 26.600zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.200-1.200 2.900 1.200 3.300 1.400 3.500 2.400 3.700 5.800 5.100c2.100.9 2.900 1 4 .8.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.3z"/></svg>';
+  f.c.innerHTML = D.camere.map(c => `<option value="${c.id}">${c.nome} · ${c.ospiti} ospiti</option>`).join("");
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  f.a.min = iso(today);
+  const fmt = s => new Date(s + "T12:00").toLocaleDateString("it-IT", { day: "numeric", month: "long" });
+  function upd() {
+    const c = D.camere.find(x => x.id === f.c.value);
+    const a = f.a.value, p = f.p.value;
+    if (a) { const n = new Date(a + "T12:00"); n.setDate(n.getDate() + 1); f.p.min = iso(n); }
+    let msg = `Buongiorno, vorrei informazioni sulla ${c.nome} a Il Podere.`;
+    let label = "Chiedi su WhatsApp";
+    if (!a || !p) {
+      calc.dataset.state = "hint";
+      calc.innerHTML = `<p class="hint">Scegli arrivo e partenza per vedere il prezzo delle tue notti.</p>`;
+    } else if (p <= a) {
+      calc.dataset.state = "warn";
+      calc.innerHTML = `<p class="warn">La partenza deve essere dopo l'arrivo.</p>`;
+    } else {
+      const nights = []; const d = new Date(a + "T12:00"), end = new Date(p + "T12:00");
+      while (d < end) { nights.push([iso(d), prezzo(c.prezzi, iso(d), (d.getDay() + 6) % 7)]); d.setDate(d.getDate() + 1); }
+      const busy = nights.filter(n => n[1] === null);
+      if (busy.length) {
+        calc.dataset.state = "warn";
+        calc.innerHTML = `<p class="warn">La ${c.nome} è già occupata la notte del ${busy.map(b => fmt(b[0])).join(", ")}. Prova altre date o un'altra camera.</p>`;
+        msg = `Buongiorno, cerco una camera a Il Podere dal ${fmt(a)} al ${fmt(p)}. Avete disponibilità?`;
+      } else {
+        const tot = nights.reduce((s, n) => s + n[1], 0), uni = nights.every(n => n[1] === nights[0][1]);
+        calc.dataset.state = "ok"; calc.innerHTML = "";
+        void calc.offsetWidth;
+        calc.innerHTML = `<div class="row"><span>${uni ? eur(nights[0][1]) + " × " : ""}${nights.length} ${nights.length === 1 ? "notte" : "notti"}</span><span>${eur(tot)}</span></div>
+          <div class="row tot"><span>Totale indicativo</span><span>${eur(tot)}</span></div>`;
+        msg = `Buongiorno, vorrei la ${c.nome} a Il Podere dal ${fmt(a)} al ${fmt(p)} (${nights.length} ${nights.length === 1 ? "notte" : "notti"}, ${eur(tot)} indicativi dal sito). È disponibile?`;
+        label = "Chiedi queste date su WhatsApp";
+      }
+    }
+    go.href = waUrl(msg);
+    go.innerHTML = WA + label;
+  }
+  f.addEventListener("input", upd); f.addEventListener("change", upd);
+  window.addEventListener("DOMContentLoaded", upd);
+  window.__upd = upd;
+
+  /* conteggio foto su mobile */
+  const ph = document.querySelector(".photos"), cnt = document.querySelector(".ph-count");
+  ph.addEventListener("scroll", () => { cnt.textContent = (Math.round(ph.scrollLeft / ph.clientWidth) + 1) + " / 5"; }, { passive: true });
+
+  /* album */
+  const dlg = document.getElementById("album"), grid = document.getElementById("album-grid");
+  grid.innerHTML = [...ph.querySelectorAll("img")].map(i => `<img src="${i.src}" alt="${i.alt}" loading="lazy">`).join("");
+  document.querySelector(".all-photos").onclick = () => dlg.showModal();
+  document.getElementById("album-x").onclick = () => dlg.close();
+
+  /* barra mobile: nascosta quando il box prezzi o i contatti sono visibili */
+  const mb = document.querySelector(".mbar"), vis = new Set();
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); mb.classList.toggle("off", vis.size > 0); });
+    ["prenota", "contatti"].forEach(id => io.observe(document.getElementById(id)));
+  }
+})();
+</script>
+<script src="../shared/widgets.js"></script>
+<script>window.__upd && window.__upd()</script>
+<script src="../shared/where.js"></script>
+<script>(function(){const w=document.querySelector("#dove-box .where-info");if(w)w.insertAdjacentHTML("beforeend",`<div><b>Tassa di soggiorno</b>${PODERE.tassaSoggiorno}</div>`)})()</script>
+<script src="../shared/extra.js"></script>
+<script src="../shared/nav.js"></script>
+</body>
+</html>
