@@ -95,14 +95,6 @@ header a.logo{gap:0}header a.logo .logo-img{width:80px;margin-bottom:.2rem}
 .villa figcaption{position:absolute;left:-2rem;bottom:2rem;background:var(--paper);padding:1rem 1.4rem;box-shadow:0 10px 26px #0002;font:500 1.35rem/1.2 'Cormorant Garamond',serif}
 .villa figcaption small{display:block;font:300 .8rem Jost,sans-serif;color:var(--mute);margin-top:.2rem}
 
-/* fascia punti forti */
-.strip{background:var(--sand);padding:2.2rem 6vw}
-.strip ul{list-style:none;padding:0;max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem}
-.strip li{display:flex;gap:.8rem;align-items:center;line-height:1.3}
-.strip svg{width:2.4rem;height:2.4rem;flex:none;stroke:var(--green);fill:none;stroke-width:1.4;padding:.45rem;border:1px solid #1d3b3340;border-radius:50%}
-.strip b{display:block;font:500 1.2rem 'Cormorant Garamond',serif}
-.strip span{font-size:.8rem;color:var(--mute)}
-
 /* 02 servizi (F) */
 .serv .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
 .serv .head p{color:var(--mute);max-width:28rem;justify-self:end}
@@ -127,21 +119,6 @@ header a.logo{gap:0}header a.logo .logo-img{width:80px;margin-bottom:.2rem}
 .room-toggle:hover{background:var(--green-d)}
 .cal-dow{color:#5c5047}
 
-/* 04 ritmo (Railway, fondo verde) */
-.rit{background:var(--green);color:#ece6d9}
-.rit .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center}
-.rit .kick{color:var(--terra-l)}
-.rit h2 em{color:var(--terra-l)}
-.rit p{color:#d7d1c4;max-width:28rem}
-.rit ol{list-style:none;padding:0;margin-top:2.2rem;display:grid;gap:1.2rem}
-.rit li{display:grid;grid-template-columns:3rem 1fr;border-top:1px solid #ffffff26;padding-top:1rem}
-.rit li i{font:italic 500 1.5rem 'Cormorant Garamond',serif;color:var(--terra-l)}
-.rit li b{display:block;font:500 1.45rem 'Cormorant Garamond',serif;color:#fff}
-.rit li span{font-size:.93rem;color:#d7d1c4}
-.rit .pics{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:.8rem;height:520px}
-.rit .pics img{width:100%;height:100%;object-fit:cover}
-.rit .pics img:first-child{grid-row:span 2;border-radius:200px 200px 0 0}
-
 /* 05 recensioni */
 .ospiti{background:var(--cream)}
 
@@ -154,14 +131,11 @@ header a.logo{gap:0}header a.logo .logo-img{width:80px;margin-bottom:.2rem}
 .gal img:first-child{grid-column:span 2;grid-row:span 2}
 .gal img.w{grid-column:span 2;aspect-ratio:auto;height:0;min-height:100%}
 
-/* 07 Trani e dove siamo */
-.trani .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
-.trani figure img{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:0 0 0 220px;display:block}
-.trani figcaption{font-size:.72rem;color:var(--mute);margin-top:.5rem}
-.trani ul{list-style:none;padding:0;margin:1.6rem 0 2rem}
-.trani li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.9rem 0;font:500 1.3rem 'Cormorant Garamond',serif}
-.trani li span{font:300 .85rem Jost,sans-serif;color:var(--mute);text-align:right}
-.dove{padding-top:0}
+/* Trani e dove siamo */
+.trani .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
+.trani .head p{color:var(--mute);max-width:28rem;justify-self:end}
+.gal-more{text-align:center;margin-top:2rem}
+.gal img[hidden]{display:none}
 
 /* 08 contatti (Railway) */
 .contact{background:var(--sand)}
@@ -175,7 +149,7 @@ header a.logo{gap:0}header a.logo .logo-img{width:80px;margin-bottom:.2rem}
 
 /* footer scuro (F) */
 footer{background:var(--green-d);color:#cfc8ba;padding:4.5rem 6vw 6rem}
-footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:3rem;max-width:1160px;margin:auto}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;max-width:1160px;margin:auto}
 footer h3{font-size:1.5rem;color:#fff;margin-bottom:1rem}
 footer a{color:#f1ebdf}
 footer ul{list-style:none;padding:0}
@@ -197,29 +171,28 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
  header.open nav a{display:block!important;margin:0!important;padding:.95rem 0;min-height:48px;border-bottom:1px solid #8884;text-align:left}
  header.open nav a.cta{margin-top:.8rem!important;text-align:center;background:var(--green)!important;color:#fff!important;border:0}
  .askcard{grid-template-columns:1fr}
- .strip ul{grid-template-columns:repeat(3,1fr)}
  .serv ul{grid-template-columns:repeat(2,1fr)}
  .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
  section{padding:4.2rem 6vw}
  .hero{padding-top:3rem}
- .hero .wrap,.villa .wrap,.rit .wrap,.trani .wrap,.contact .wrap,.serv .head,.gal-s .head,footer .cols{grid-template-columns:1fr;gap:2.5rem}
- .serv .head p,.gal-s .head p{justify-self:start}
+ .hero .wrap,.villa .wrap,.contact .wrap,.serv .head,.gal-s .head,.trani .head,footer .cols{grid-template-columns:1fr;gap:2.5rem}
+ .serv .head p,.gal-s .head p,.trani .head p{justify-self:start}
  .arch{aspect-ratio:4/4.2}
  .stamp{right:.4rem;top:1rem;width:92px;height:92px;font-size:.92rem}
  .form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1;justify-content:center}
  .villa figcaption{left:1rem}
- .strip ul{grid-template-columns:1fr 1fr}
- .rit .pics{height:380px}
  .gal{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
  .top span:first-child{display:none}.top{justify-content:center}
- .rooms,.serv ul{grid-template-columns:1fr}
+ .rooms{grid-template-columns:1fr}
+ .serv li{padding:1.1rem 1rem}
  .askcard{padding:1.4rem 1.2rem}
  .ccard{padding:1.6rem}
 }
+@media(max-width:420px){.serv ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -228,7 +201,7 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <header>
 <a class="logo" href="#top"><img class="logo-img" src="../shared/img/logo.png" alt="" width="480" height="380"><span style="display:flex;flex-direction:column;align-items:center"><b>Il Podere</b><small>Trani · Puglia</small></span><span class="sr">Il Podere, torna all'inizio</span></a>
 <nav aria-label="Principale">
-<a href="#villa">La villa</a><a href="#camere">Camere</a><a href="#esperienze">Esperienze</a>
+<a href="#villa">La villa</a><a href="#camere">Camere</a><a href="#ospiti">Recensioni</a>
 <span class="gap" aria-hidden="true"></span>
 <a href="#galleria">Foto</a><a href="#trani">Trani</a><a class="cta" href="#richiesta">Chiedi disponibilità</a>
 </nav>
@@ -271,18 +244,10 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <section class="villa" id="villa"><div class="wrap">
 <div><span class="kick"><i>01 /</i> L'essenza</span><h2>Un posto dove<br><em>tornare a sé.</em></h2>
 <p>Ci sono luoghi che si ricordano per quello che fanno sentire. Il Podere sorge in una tenuta agricola accanto a una villa storica, tra ulivi, vigneti, frutteti e viali di oleandri: un'ospitalità di famiglia per chi cerca tranquillità e un punto di partenza speciale per scoprire la Puglia.</p>
-<p>Una colazione con prodotti freschi e locali, una giornata a bordo piscina, una passeggiata in giardino, poi il tramonto sul porto. Il centro di Trani è a 3 minuti in auto, 8–10 in bicicletta. Il ritmo lo scegli tu.</p>
+<p>Una colazione con prodotti freschi e locali, una giornata a bordo piscina, una passeggiata in giardino, poi il tramonto sul porto. La sera si torna al giardino, tra barbecue, forno a legna, amaca e una partita a calcio balilla. Il ritmo lo scegli tu.</p>
 <p class="sign">Semplicemente, Puglia.</p></div>
 <figure><img src="../shared/img/hp/hp05.webp" alt="Il viale d'ingresso al Podere tra gli oleandri in fiore, con la villa sullo sfondo" width="700" height="500" loading="lazy"><figcaption>Il piacere di rallentare<small>Tra la campagna e il mare</small></figcaption></figure>
 </div></section>
-
-<div class="strip"><ul>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 15V5a2 2 0 0 1 4 0M13 15V5a2 2 0 0 1 4 0M7 9h6M7 12h6"/></svg><span><b>Piscina</b>Per i momenti di relax</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 11c0-3 2-6 6-6 0 4-2 6-6 6z"/></svg><span><b>Giardino</b>Spazio e quiete all'aperto</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14M5 11l1.5-5h11L19 11M5 11v6h14v-6M7 17v2M17 17v2"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg><span><b>Parcheggio</b>Gratuito, in struttura</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg><span><b>Colazione</b>Con prodotti locali</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/></svg><span><b>Wi-Fi</b>Connessi, quando serve</span></li>
-</ul></div>
 
 <section class="serv" id="servizi"><div class="wrap">
 <div class="head"><div><span class="kick"><i>02 /</i> Servizi</span><h2>Tutto ciò che serve,<br><em>niente di superfluo.</em></h2></div><p>Soluzioni per coppie, famiglie e piccoli gruppi, con la libertà di vivere Trani e i suoi dintorni.</p></div>
@@ -295,22 +260,11 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <div class="rooms" id="rooms"></div>
 </div></section>
 
-<section class="rit" id="esperienze"><div class="wrap">
-<div><span class="kick"><i>04 /</i> Il tuo ritmo</span><h2>Fai spazio<br>alle cose <em>vere.</em></h2>
-<p>Ci sono giornate da riempire di scoperte e giornate da lasciare libere. Qui puoi scegliere entrambe.</p>
-<ol>
-<li><i>01</i><div><b>Rallenta</b><span>Il relax della piscina, l'amaca e il verde del giardino.</span></div></li>
-<li><i>02</i><div><b>Esplora</b><span>In bicicletta fino al porto, alle strade e alla Cattedrale di Trani.</span></div></li>
-<li><i>03</i><div><b>Ritorna</b><span>Una sera tranquilla tra barbecue, forno a legna e calcio balilla.</span></div></li>
-</ol></div>
-<div class="pics"><img src="../shared/img/hp/hp07.webp" alt="Il porticato con la poltrona a dondolo affacciato sul giardino" width="700" height="500" loading="lazy"><img src="../shared/img/hp/hp11.webp" alt="Angolo del giardino con sedie in ferro battuto tra i fiori viola" width="700" height="500" loading="lazy"><img src="../shared/img/hp/hp15.webp" alt="Il forno a legna acceso con la griglia per il barbecue" width="700" height="500" loading="lazy"></div>
-</div></section>
-
-<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick"><i>05 /</i> Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div></div></section>
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick"><i>04 /</i> Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div></div></section>
 
 <section class="gal-s" id="galleria"><div class="wrap">
-<div class="head"><div><span class="kick"><i>06 /</i> Galleria fotografica</span><h2>Il Podere, <em>dal vivo.</em></h2></div><p>Uno sguardo alla struttura: le camere, gli spazi all'aperto e l'atmosfera di una vacanza a Trani. Tocca una foto per ingrandirla.</p></div>
-<div class="gal">
+<div class="head"><div><span class="kick"><i>05 /</i> Galleria fotografica</span><h2>Il Podere, <em>dal vivo.</em></h2></div><p>Uno sguardo alla struttura: le camere, gli spazi all'aperto e l'atmosfera di una vacanza a Trani. Tocca una foto per ingrandirla.</p></div>
+<div class="gal" id="gal">
 <img src="../shared/img/hp/hp01.webp" alt="La villa illuminata di sera e la piscina" width="700" height="500" loading="lazy">
 <img src="../shared/img/hp/hp03.webp" alt="La facciata rosa della villa tra gli oleandri" width="700" height="500" loading="lazy">
 <img src="../shared/img/hp/hp02.webp" alt="Il prato del giardino e il porticato" width="700" height="500" loading="lazy">
@@ -319,27 +273,24 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <img src="../shared/img/hp/hp06.webp" alt="Camera matrimoniale con soffitto in legno e ventilatore" width="700" height="500" loading="lazy">
 <img src="../shared/img/hp/hp08.webp" alt="Camera con più letti e scrivania" width="700" height="500" loading="lazy">
 <img class="w" src="../shared/img/hp/hp04.webp" alt="Il portico in pietra con panca e gerani" width="700" height="500" loading="lazy">
-<img src="../shared/img/hp/hp05.webp" alt="Il viale tra gli oleandri" width="700" height="500" loading="lazy">
-<img src="../shared/img/hp/hp07.webp" alt="Il porticato con poltrona a dondolo" width="700" height="500" loading="lazy">
-<img src="../shared/img/hp/hp10.webp" alt="Sedie in ferro battuto nel cortile fiorito" width="700" height="500" loading="lazy">
-<img src="../shared/img/hp/hp11.webp" alt="Angolo del giardino tra i fiori viola" width="700" height="500" loading="lazy">
-<img src="../shared/img/hp/hp12.webp" alt="Piante grasse in vaso nel giardino" width="700" height="500" loading="lazy">
-<img src="../shared/img/hp/hp13.webp" alt="Ospiti che giocano a calcio balilla in giardino" width="700" height="500" loading="lazy">
-<img class="w" src="../shared/img/hp/hp15.webp" alt="Il forno a legna acceso con la griglia" width="700" height="500" loading="lazy">
+<img data-more hidden src="../shared/img/hp/hp05.webp" alt="Il viale tra gli oleandri" width="700" height="500" loading="lazy">
+<img data-more hidden src="../shared/img/hp/hp07.webp" alt="Il porticato con poltrona a dondolo" width="700" height="500" loading="lazy">
+<img data-more hidden src="../shared/img/hp/hp10.webp" alt="Sedie in ferro battuto nel cortile fiorito" width="700" height="500" loading="lazy">
+<img data-more hidden src="../shared/img/hp/hp11.webp" alt="Angolo del giardino tra i fiori viola" width="700" height="500" loading="lazy">
+<img data-more hidden src="../shared/img/hp/hp12.webp" alt="Piante grasse in vaso nel giardino" width="700" height="500" loading="lazy">
+<img data-more hidden src="../shared/img/hp/hp13.webp" alt="Ospiti che giocano a calcio balilla in giardino" width="700" height="500" loading="lazy">
+<img data-more hidden class="w" src="../shared/img/hp/hp15.webp" alt="Il forno a legna acceso con la griglia" width="700" height="500" loading="lazy">
 </div>
+<p class="gal-more"><button type="button" class="btn ghost" id="gal-btn" aria-controls="gal" aria-expanded="false">Mostra altre 7 foto</button></p>
 </div></section>
 
 <section class="trani" id="trani"><div class="wrap">
-<figure><img src="../shared/img/trani-porto.webp" alt="Barche colorate nel porto di Trani con la città sullo sfondo" width="1400" height="1016" loading="lazy"><figcaption>Foto del porto di Trani: Unsplash</figcaption></figure>
-<div><span class="kick"><i>07 /</i> Il territorio</span><h2>Trani, una città<br>da <em>innamorarsi.</em></h2>
-<p>Dalla pietra chiara della Cattedrale alle barche ormeggiate al porto: Trani è un incontro di mare, cultura e sapori. Il Podere ti permette di viverla con la libertà dei tuoi tempi.</p>
-<ul><li>Il porto e il centro storico <span>3 min in auto</span></li><li>La Cattedrale sul mare <span>8–10 min in bici</span></li><li>Il lungomare e la costa <span>a pochi minuti</span></li></ul>
-<a class="btn ghost" id="route" target="_blank" rel="noopener">Indicazioni stradali ↗</a></div>
+<div class="head"><div><span class="kick"><i>06 /</i> Trani e dintorni</span><h2>Trani, una città<br>da <em>innamorarsi.</em></h2></div><p>Dalla pietra chiara della Cattedrale alle barche ormeggiate al porto: Trani è un incontro di mare, cultura e sapori. Il Podere è in campagna, a 3 minuti in auto dal centro e 8–10 in bicicletta.</p></div>
+<div class="where" id="dove-box"></div>
 </div></section>
-<section class="dove" id="dove"><div class="wrap"><div class="where" id="dove-box"></div></div></section>
 
 <section class="contact" id="contatti"><div class="wrap">
-<div><span class="kick"><i>08 /</i> Contatti</span><h2>La tua vacanza<br><em>comincia qui.</em></h2>
+<div><span class="kick"><i>07 /</i> Contatti</span><h2>La tua vacanza<br><em>comincia qui.</em></h2>
 <p>Hai una data in mente o vuoi sapere quale camera è più adatta? Scrivici direttamente: ti diamo informazioni su disponibilità e condizioni del soggiorno, di solito in giornata.</p>
 <a class="btn" href="#richiesta">Richiedi disponibilità ↗</a></div>
 <div class="ccard"><span class="kick">Il Podere · Trani</span><h3>Ti aspettiamo in Puglia.</h3><div class="where-info contact-list"></div><a class="wa-btn" data-wa></a></div>
@@ -349,8 +300,7 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <footer>
 <div class="cols">
 <div><img class="logo-foot" src="../shared/img/logo.png" alt="Disegno della facciata della villa" width="480" height="380"><h3>Il Podere</h3><p>Il piacere di vivere il tuo tempo, tra la quiete del verde e il fascino del mare. Bed &amp; Breakfast a Trani (BT), Puglia.</p></div>
-<div><h3>Esplora</h3><ul><li><a href="#villa">La villa</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#camere">Camere e prezzi</a></li><li><a href="#esperienze">Esperienze</a></li><li><a href="#galleria">Fotografie</a></li><li><a href="#trani">Trani e dintorni</a></li></ul></div>
-<div><h3>Contatti</h3><ul class="foot-c"></ul></div>
+<div><h3>Esplora</h3><ul><li><a href="#villa">La villa</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#camere">Camere e prezzi</a></li><li><a href="#ospiti">Recensioni</a></li><li><a href="#galleria">Fotografie</a></li><li><a href="#trani">Trani e dintorni</a></li><li><a href="#contatti">Contatti</a></li></ul></div>
 </div>
 <div class="legal">© Il Podere · Trani · <span id="cin"></span> · Tassa di soggiorno: € 1,50 a notte per ospite oltre i 16 anni, da pagare in struttura<br>La richiesta apre WhatsApp: non avviene alcuna prenotazione automatica. Nessun sistema di tracciamento. · Proposta H<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></div>
 </footer>
@@ -389,10 +339,11 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
     const t=`Buongiorno, vorrei sapere se c'è disponibilità a Il Podere dal ${fmt(f.a.value)} al ${fmt(f.p.value)} per ${ospiti}, e il prezzo. Grazie.`;
     window.open(window.waUrl(t),'_blank','noopener')});
 
-  /* indicazioni, CIN, contatti footer */
-  document.getElementById('route').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(D.mappaQuery);
+  /* galleria: prime 7 foto, poi tutte */
+  const gb=document.getElementById('gal-btn');
+  gb.onclick=()=>{const open=gb.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#gal [data-more]').forEach(im=>im.hidden=!open);gb.setAttribute('aria-expanded',open);gb.textContent=open?'Mostra meno foto':'Mostra altre 7 foto';if(!open)document.getElementById('galleria').scrollIntoView()};
+  /* CIN */
   document.getElementById('cin').textContent='CIN '+D.cin;
-  document.querySelector('.foot-c').innerHTML=`<li><a href="tel:${D.telefono.replace(/\s/g,'')}">${D.telefono}</a></li><li><a href="mailto:${D.email}">${D.email}</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.mappaQuery)}" target="_blank" rel="noopener">${D.indirizzo} ↗</a></li><li><a href="${window.waUrl()}" target="_blank" rel="noopener">WhatsApp ↗</a></li>`;
 })();
 </script>
 </body>
