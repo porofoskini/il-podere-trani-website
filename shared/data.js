@@ -1,7 +1,7 @@
 /*
  * DATI DEL SITO — unico file che il cliente deve modificare.
  * Prezzi = euro a notte. Date in formato AAAA-MM-GG.
- * Camere e prezzi sono PLACEHOLDER da confermare col cliente.
+ * Prezzi confermati dal cliente; camere (nomi, letti, foto) da confermare.
  */
 window.PODERE = {
   nome: "Il Podere",
@@ -62,54 +62,35 @@ window.PODERE = {
     ]
   },
 
+  // Prezzi confermati dal cliente (13/12/2026): € 100 a notte per camera,
+  // + € 15 a notte per ogni letto aggiunto. Nessuna stagione o supplemento per ora.
+  prezzoCamera: 100,
+  lettoAggiunto: 15,
+
   camere: [
     {
       id: "doppia", nome: "Camera Doppia", ospiti: 2,
       letti: "1 letto matrimoniale", foto: "foto3.jpg",
       descrizione: "Pietra a vista, soffitto in legno e porta-finestra sul giardino. Bagno privato in camera.",
       prezzi: {
-        base: 70,
-        stagioni: [
-          { dal: "2027-06-01", al: "2027-06-30", prezzo: 90 },
-          { dal: "2027-07-01", al: "2027-08-31", prezzo: 120 },
-          { dal: "2027-09-01", al: "2027-09-30", prezzo: 90 }
-        ],
-        weekend: 10,                       // supplemento ven-sab
-        speciali: { "2027-08-15": 150 },   // prezzo per giorno singolo
-        occupate: ["2027-07-10","2027-07-11","2027-07-12","2027-08-14","2027-08-15","2027-08-16"]
+        base: 100,                         // euro a notte
+        stagioni: [],                      // es. { dal: "2027-07-01", al: "2027-08-31", prezzo: 120 }
+        weekend: 0,                        // supplemento ven-sab
+        speciali: {},                      // prezzo per giorno singolo, es. { "2027-08-15": 150 }
+        occupate: []                       // giorni non disponibili, es. ["2027-08-14"]
       }
     },
     {
       id: "tripla", nome: "Camera Tripla", ospiti: 3,
-      letti: "1 matrimoniale + 1 singolo", foto: "foto4.jpg",
-      descrizione: "Ampia, con ventilatore a pale, TV e accesso diretto al patio.",
-      prezzi: {
-        base: 90,
-        stagioni: [
-          { dal: "2027-06-01", al: "2027-06-30", prezzo: 115 },
-          { dal: "2027-07-01", al: "2027-08-31", prezzo: 145 },
-          { dal: "2027-09-01", al: "2027-09-30", prezzo: 115 }
-        ],
-        weekend: 10,
-        speciali: {},
-        occupate: ["2027-06-18","2027-06-19","2027-06-20","2027-07-24","2027-07-25"]
-      }
+      letti: "1 matrimoniale + 1 letto aggiunto", foto: "foto4.jpg",
+      descrizione: "Ampia, con ventilatore a pale, TV e accesso diretto al patio. Prezzo con un letto aggiunto.",
+      prezzi: { base: 115, stagioni: [], weekend: 0, speciali: {}, occupate: [] }
     },
     {
       id: "quadrupla", nome: "Camera Quadrupla", ospiti: 4,
-      letti: "1 matrimoniale + 2 singoli", foto: "foto5.jpg",
-      descrizione: "Pensata per famiglie e piccoli gruppi, con spazio e bagno in camera.",
-      prezzi: {
-        base: 110,
-        stagioni: [
-          { dal: "2027-06-01", al: "2027-06-30", prezzo: 140 },
-          { dal: "2027-07-01", al: "2027-08-31", prezzo: 170 },
-          { dal: "2027-09-01", al: "2027-09-30", prezzo: 140 }
-        ],
-        weekend: 15,
-        speciali: {},
-        occupate: ["2027-08-01","2027-08-02","2027-08-03","2027-08-04"]
-      }
+      letti: "1 matrimoniale + 2 letti aggiunti", foto: "foto5.jpg",
+      descrizione: "Pensata per famiglie e piccoli gruppi, con spazio e bagno in camera. Prezzo con due letti aggiunti.",
+      prezzi: { base: 130, stagioni: [], weekend: 0, speciali: {}, occupate: [] }
     }
   ]
 };

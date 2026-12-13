@@ -1,7 +1,14 @@
 /* Calendario prezzi per camera + render card camere. Nessuna dipendenza. */
 (function () {
-  const MESI = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
-  const GG = ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+  /* Testi: italiano di default; una pagina può tradurli con window.PODERE_T (es. pagina inglese). */
+  const T = Object.assign({
+    mesi: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
+    gg: ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],
+    mesePrec: "Mese precedente", meseSucc: "Mese successivo", occupato: "Occupato",
+    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato (×) · prezzo a notte',
+    ospiti: "ospiti", da: "da", aNotte: "a notte", vediCal: "Vedi calendario e prezzi", nascondiCal: "Nascondi calendario"
+  }, window.PODERE_T || {});
+  const MESI = T.mesi, GG = T.gg;
   const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
   function prezzoGiorno(p, data, dow) {
@@ -25,9 +32,9 @@
       const start = (primo.getDay() + 6) % 7;
       const giorni = new Date(y, m + 1, 0).getDate();
       const oggiIso = iso(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
-      let h = `<div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Mese precedente" ${offset === 0 ? "disabled" : ""}>‹</button>
+      let h = `<div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="${T.mesePrec}" ${offset === 0 ? "disabled" : ""}>‹</button>
         <strong>${MESI[m]} ${y}</strong>
-        <button type="button" class="cal-nav" data-d="1" aria-label="Mese successivo" ${offset >= limite ? "disabled" : ""}>›</button></div>
+        <button type="button" class="cal-nav" data-d="1" aria-label="${T.meseSucc}" ${offset >= limite ? "disabled" : ""}>›</button></div>
         <div class="cal-grid">${GG.map(g => `<span class="cal-dow">${g}</span>`).join("")}`;
       for (let i = 0; i < start; i++) h += `<span class="cal-cell empty"></span>`;
       for (let d = 1; d <= giorni; d++) {
@@ -36,9 +43,9 @@
         const passato = data < oggiIso;
         const pr = passato ? null : prezzoGiorno(camera.prezzi, data, dow);
         const cls = passato ? "past" : pr === null ? "busy" : "free";
-        h += `<span class="cal-cell ${cls}"${cls === "busy" ? ` title="Occupato" aria-label="${d} ${MESI[m]}: occupato"` : ""}><i>${d}</i><b>${pr === null ? (passato ? "" : "×") : "€" + pr}</b></span>`;
+        h += `<span class="cal-cell ${cls}"${cls === "busy" ? ` title="${T.occupato}" aria-label="${d} ${MESI[m]}: ${T.occupato}"` : ""}><i>${d}</i><b>${pr === null ? (passato ? "" : "×") : "€" + pr}</b></span>`;
       }
-      h += `</div><p class="cal-legend"><span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato (×) · prezzo a notte</p>`;
+      h += `</div><p class="cal-legend">${T.legenda}</p>`;
       el.innerHTML = h;
       el.querySelectorAll(".cal-nav").forEach(b => b.onclick = () => {
         const d = +b.dataset.d; offset += d;
@@ -61,10 +68,10 @@
         <img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy">
         <div class="room-body">
           <h3>${c.nome}</h3>
-          <p class="room-meta">${c.ospiti} ospiti · ${c.letti}</p>
+          <p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p>
           <p>${c.descrizione}</p>
-          <p class="room-from">da <strong>€${minPrezzo(c.prezzi)}</strong> a notte</p>
-          <button type="button" class="room-toggle" aria-expanded="false">Vedi calendario e prezzi</button>
+          <p class="room-from">${T.da} <strong>€${minPrezzo(c.prezzi)}</strong> ${T.aNotte}</p>
+          <button type="button" class="room-toggle" aria-expanded="false">${T.vediCal}</button>
           <div class="room-cal" hidden></div>
         </div>
       </article>`).join("");
@@ -74,7 +81,7 @@
         const open = box.hidden;
         box.hidden = !open;
         btn.setAttribute("aria-expanded", open);
-        btn.textContent = open ? "Nascondi calendario" : "Vedi calendario e prezzi";
+        btn.textContent = open ? T.nascondiCal : T.vediCal;
         if (open && !box.dataset.ready) { calendario(box, D.camere[i]); box.dataset.ready = 1; }
       };
     });
