@@ -8,6 +8,7 @@ window.PODERE = {
   email: "ilpoderetrani@gmail.com",
   indirizzo: "Via Lama delle Campane, 8 · 76125 Trani (BT)",
   telefono: "+39 339 437 0387",
+  cin: "IT110009B400076757", // Codice Identificativo Nazionale (fonte: sito Railway, da confermare)
   mappaQuery: "Via Lama delle Campane 8, 76125 Trani",
   arrivo: [
     { titolo: "Centro di Trani", testo: "3 minuti in auto, 8–10 in bicicletta" },
