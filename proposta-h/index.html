@@ -86,7 +86,7 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .archwrap{position:relative}
 
 /* richiesta disponibilità */
-.ask{padding:0 6vw;margin-top:-5.5rem;position:relative;z-index:6}
+.ask{padding:0 6vw;margin-top:-4.3rem;position:relative;z-index:6}
 .askcard{max-width:1160px;margin:auto;background:var(--paper);box-shadow:0 18px 40px #2a1f1a1f;padding:1.6rem 2rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
 .askcard h2{font-size:1.6rem;font-weight:500;margin:0}
 .askcard h2 + p{font-size:.9375rem;color:var(--mute);margin-top:.3rem;max-width:17rem;line-height:1.45}
@@ -145,7 +145,9 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .quotes figcaption{margin-top:1.2rem;font-size:.9375rem}
 .quotes figcaption b{display:block}
 .quotes figcaption span{color:var(--mute);font-size:.875rem}
-.quotes-all{margin-top:1.6rem}.quotes-all a{font-weight:600;display:inline-block;padding:.5rem 0}
+.quotes-all{margin-top:1.4rem;font-size:.9375rem}.quotes-all a{color:var(--mute);display:inline-block;padding:.5rem 0}
+.stars{color:var(--terra);letter-spacing:.12em;font-size:1rem;margin-bottom:.6rem}
+.from-price{margin-top:1.2rem;font-size:1.0625rem}.from-price b{color:var(--green)}
 
 /* galleria */
 .gal-s{background:var(--paper)}
@@ -162,6 +164,22 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .trani .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
 .trani .head p{color:var(--mute);max-width:28rem;justify-self:end}
 .where-info b{font-family:var(--sans)}
+.trips{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;margin:2.5rem 0 1rem}
+.trips h3{font-size:1.4rem;margin-bottom:.6rem}
+.trips ul{list-style:none;padding:0}
+.trips li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.75rem 0}
+.trips li span{color:var(--mute);text-align:right;font-size:.9375rem}
+.trips-note{grid-column:1/-1;color:var(--mute);font-size:.9375rem}
+
+/* domande frequenti */
+.faq{background:var(--paper)}
+.faq-list{max-width:52rem;margin-top:1rem;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;min-height:48px;font:500 1.25rem/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.6rem/1 var(--sans);color:var(--terra);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 1.2rem;color:#3b362f}
 
 /* contatti */
 .contact{background:var(--cream)}
@@ -217,6 +235,7 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
  .villa figcaption{left:1rem}
  .gal{grid-template-columns:1fr 1fr}
  .quotes{grid-template-columns:1fr}
+ .trips{grid-template-columns:1fr}
 }
 @media(max-width:600px){
  .top span:first-child{display:none}.top{justify-content:center}
@@ -246,6 +265,7 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 <span class="kick">Bed &amp; Breakfast · Trani, Puglia</span>
 <h1>Il tempo<br>di stare <em>bene.</em></h1>
 <p class="lead">Una villa tra il verde, la luce del Sud e il mare di Trani. Al Podere ogni soggiorno è un invito a rallentare, ritrovare spazio e godersi le cose semplici.</p>
+<p class="from-price">Camere con bagno privato <b>da €<span data-minprice></span> a notte</b></p>
 <div class="acts"><a class="btn" href="#richiesta">Chiedi disponibilità</a><a class="more" href="#villa">Scopri il Podere ↓</a></div>
 <div class="ratings"></div>
 </div>
@@ -289,11 +309,11 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 
 <section class="rooms-s" id="camere"><div class="wrap">
 <div class="head"><span class="kick">Ospitalità</span><h2>Spazi da vivere. <em>Ricordi da portare a casa.</em></h2>
-<p>Camere con bagno privato, per riposare dopo una giornata di mare, borghi e scoperte. Apri il calendario per vedere prezzo e disponibilità giorno per giorno, poi scrivici su WhatsApp.</p></div>
+<p>Camere con bagno privato <b>da €<span data-minprice></span> a notte</b>, per riposare dopo una giornata di mare, borghi e scoperte. Apri il calendario per vedere prezzo e disponibilità giorno per giorno, poi scrivici su WhatsApp.</p></div>
 <div class="rooms" id="rooms"></div>
 </div></section>
 
-<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div><div class="quotes" id="quotes"></div><p class="quotes-all"><a id="quotes-link" target="_blank" rel="noopener">Leggi tutte le recensioni su Airbnb ↗</a></p></div></section>
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div><div class="quotes" id="quotes"></div><p class="quotes-all"><a id="quotes-link" target="_blank" rel="noopener">Verifica tutte le recensioni su Airbnb ↗</a></p></div></section>
 
 <section class="gal-s" id="galleria"><div class="wrap">
 <div class="head"><div><span class="kick">Fotografie</span><h2>Il Podere, <em>dal vivo.</em></h2></div><p>Uno sguardo alla struttura: le camere, gli spazi all'aperto e l'atmosfera di una vacanza a Trani. Tocca una foto per ingrandirla.</p></div>
@@ -319,7 +339,35 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 
 <section class="trani" id="trani"><div class="wrap">
 <div class="head"><div><span class="kick">Trani e dintorni</span><h2>Trani, una città<br>da <em>innamorarsi.</em></h2></div><p>Dalla pietra chiara della Cattedrale alle barche ormeggiate al porto: Trani è un incontro di mare, cultura e sapori. Il Podere è in campagna, a 3 minuti in auto dal centro e 8–10 in bicicletta.</p></div>
+<div class="trips">
+<div><h3>A due passi</h3><ul>
+<li>Centro storico e Cattedrale <span>3 min in auto · 8–10 in bici</span></li>
+<li>Porto e spiaggia <span>circa 20 min a piedi</span></li>
+<li>Bari e aeroporto <span>circa 40 min in auto</span></li>
+</ul></div>
+<div><h3>Gite in giornata</h3><ul>
+<li>Castel del Monte <span>circa 45 min</span></li>
+<li>Polignano a Mare <span>circa 1 ora</span></li>
+<li>Alberobello <span>circa 1 ora e 15</span></li>
+<li>Matera <span>circa 1 ora e 20</span></li>
+</ul></div>
+<p class="trips-note">Tempi in auto indicativi. Chiedici pure dove mangiare e cosa vedere: ti diamo volentieri i nostri consigli.</p>
+</div>
 <div class="where" id="dove-box"></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+<span class="kick">Domande frequenti</span><h2>Prima di <em>scriverci.</em></h2>
+<div class="faq-list">
+<details><summary>C'è il parcheggio?</summary><p>Sì, gratuito, dentro la struttura.</p></details>
+<details><summary>La piscina è privata o condivisa?</summary><p>È condivisa tra gli ospiti del Podere, con lettini e ombrelloni.</p></details>
+<details><summary>Cosa c'è a colazione?</summary><p>Un buffet con cornetti, focaccia pugliese, frutta, cereali e caffè, con prodotti locali e, in stagione, frutta del nostro giardino.</p></details>
+<details><summary>A che ora si arriva e si riparte?</summary><p>Check-in e check-out si concordano con noi su WhatsApp o via email, in base al vostro viaggio.</p></details>
+<details><summary>Si può raggiungere il centro senza auto?</summary><p>Sì: mettiamo a disposizione biciclette, e il centro di Trani è a 8–10 minuti pedalando.</p></details>
+<details><summary>Venite con bambini?</summary><p>Su richiesta c'è la culla; ci sono spazi all'aperto per giocare e camere fino a 4 posti letto.</p></details>
+<details><summary>Come si prenota?</summary><p>Scrivici su WhatsApp con date e numero di ospiti: ti rispondiamo con disponibilità e prezzo, di solito in giornata. Non serve pagare online.</p></details>
+<details><summary>C'è la tassa di soggiorno?</summary><p>Sì: € 1,50 a notte per ospite oltre i 16 anni, da pagare in struttura.</p></details>
+</div>
 </div></section>
 
 <section class="contact" id="contatti"><div class="wrap">
@@ -333,7 +381,7 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 <footer>
 <div class="cols">
 <div><img class="logo-foot" src="../shared/img/logo-verde.png" alt="Disegno della facciata della villa" width="360" height="285"><h3>Il Podere</h3><p>Il piacere di vivere il tuo tempo, tra la quiete del verde e il fascino del mare. Bed &amp; Breakfast a Trani (BT), Puglia.</p></div>
-<div><h3>Esplora</h3><ul><li><a href="#villa">La villa</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#camere">Camere e prezzi</a></li><li><a href="#ospiti">Recensioni</a></li><li><a href="#galleria">Fotografie</a></li><li><a href="#trani">Trani e dintorni</a></li><li><a href="#contatti">Contatti</a></li></ul></div>
+<div><h3>Esplora</h3><ul><li><a href="#villa">La villa</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#camere">Camere e prezzi</a></li><li><a href="#ospiti">Recensioni</a></li><li><a href="#galleria">Fotografie</a></li><li><a href="#trani">Trani e dintorni</a></li><li><a href="#faq">Domande frequenti</a></li><li><a href="#contatti">Contatti</a></li></ul></div>
 </div>
 <div class="legal">© Il Podere · Trani · <span id="cin"></span> · Tassa di soggiorno: € 1,50 a notte per ospite oltre i 16 anni, da pagare in struttura<br>La richiesta apre WhatsApp: non avviene alcuna prenotazione automatica. Nessun sistema di tracciamento. · Proposta H<br><a class="back-link" href="../proposte/">← Tutte le proposte</a></div>
 </footer>
@@ -375,10 +423,13 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
   /* galleria: prime 7 foto, poi tutte */
   const gb=document.getElementById('gal-btn');
   gb.onclick=()=>{const open=gb.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#gal [data-more]').forEach(im=>im.hidden=!open);gb.setAttribute('aria-expanded',open);gb.textContent=open?'Mostra meno foto':'Mostra altre 7 foto';if(!open)document.getElementById('galleria').scrollIntoView()};
+  /* prezzo minimo */
+  const minP=Math.min(...D.camere.flatMap(c=>[c.prezzi.base,...c.prezzi.stagioni.map(x=>x.prezzo)]));
+  document.querySelectorAll('[data-minprice]').forEach(e=>e.textContent=minP);
   /* citazioni ospiti */
   const air=D.voti.find(v=>v.piattaforma==='Airbnb');
   document.getElementById('quotes-link').href=air.url.replace(/\/?$/,'/reviews');
-  document.getElementById('quotes').innerHTML=(D.ospiti.citazioni||[]).map(c=>`<figure><blockquote>${c.testo}</blockquote><figcaption><b>${c.nome}</b><span>Airbnb · ${c.quando}${c.tradotta?' · tradotta da Airbnb':''}</span></figcaption></figure>`).join('');
+  document.getElementById('quotes').innerHTML=(D.ospiti.citazioni||[]).map(c=>`<figure><div class="stars" role="img" aria-label="${c.voto} stelle su 5">${'★'.repeat(c.voto)}</div><blockquote>${c.testo}</blockquote><figcaption><b>${c.nome}</b><span>Airbnb · ${c.quando}${c.tradotta?' · tradotta da Airbnb':''}</span></figcaption></figure>`).join('');
   /* CIN */
   document.getElementById('cin').textContent='CIN '+D.cin;
 })();
