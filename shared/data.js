@@ -52,6 +52,13 @@ window.PODERE = {
     temi: [
       { n: "Ospitalità", c: 104 }, { n: "Piscina", c: 54 }, { n: "Colazione", c: 39 },
       { n: "Spazi all'aperto", c: 38 }, { n: "Posizione", c: 36 }, { n: "Pulizia", c: 29 }
+    ],
+    // Brani di recensioni Airbnb reali (accorciati con […], testo non modificato).
+    // tradotta: true = traduzione automatica di Airbnb dal testo originale.
+    citazioni: [
+      { testo: "Il proprietario è stato incredibilmente cordiale e ci ha fatto sentire accolti con grande calore dal momento in cui siamo arrivati. […] Andare in bicicletta nella zona sembrava di essere in un film italiano.", nome: "Aleksandra", quando: "luglio 2026", tradotta: true },
+      { testo: "Una villa affascinante con una piscina mozzafiato e vigneti tutt'intorno. Abbiamo anche potuto gustare prodotti freschi del giardino, tra cui melanzane, uva, vino e cachi.", nome: "Chiara", quando: "ottobre 2025", tradotta: true },
+      { testo: "L'alloggio ti consente di sentirsi liberi come a casa e allo stesso tempo coccolati come in hotel, quello che cercavamo.", nome: "Serena", quando: "luglio 2023", tradotta: false }
     ]
   },
 

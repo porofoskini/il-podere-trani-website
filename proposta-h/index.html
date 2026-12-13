@@ -137,6 +137,14 @@ header a.logo{gap:0}header a.logo .logo-img{width:62px;margin-bottom:.15rem}
 .osp-score strong{font:400 clamp(3.5rem,8vw,5.5rem)/1 var(--serif)!important;font-variant-numeric:lining-nums}
 .osp-temi h3{font-size:1.2rem}
 .osp-cat b,.osp-temi b{font-variant-numeric:tabular-nums}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3.5rem}
+.quotes figure{background:var(--paper);padding:1.8rem 1.8rem 1.6rem;border-top:3px solid var(--terra);display:flex;flex-direction:column}
+.quotes blockquote{font:400 1.1875rem/1.45 var(--serif);flex:1}
+.quotes blockquote::before{content:"“";display:block;font:400 3rem/.6 var(--serif);color:var(--terra);margin-bottom:.6rem}
+.quotes figcaption{margin-top:1.2rem;font-size:.9375rem}
+.quotes figcaption b{display:block}
+.quotes figcaption span{color:var(--mute);font-size:.875rem}
+.quotes-all{margin-top:1.6rem}.quotes-all a{font-weight:600;display:inline-block;padding:.5rem 0}
 
 /* galleria */
 .gal-s{background:var(--paper)}
@@ -207,6 +215,7 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
  .form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}
  .villa figcaption{left:1rem}
  .gal{grid-template-columns:1fr 1fr}
+ .quotes{grid-template-columns:1fr}
 }
 @media(max-width:600px){
  .top span:first-child{display:none}.top{justify-content:center}
@@ -283,7 +292,7 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <div class="rooms" id="rooms"></div>
 </div></section>
 
-<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div></div></section>
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div><div class="quotes" id="quotes"></div><p class="quotes-all"><a id="quotes-link" target="_blank" rel="noopener">Leggi tutte le recensioni su Airbnb ↗</a></p></div></section>
 
 <section class="gal-s" id="galleria"><div class="wrap">
 <div class="head"><div><span class="kick">Fotografie</span><h2>Il Podere, <em>dal vivo.</em></h2></div><p>Uno sguardo alla struttura: le camere, gli spazi all'aperto e l'atmosfera di una vacanza a Trani. Tocca una foto per ingrandirla.</p></div>
@@ -365,6 +374,10 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
   /* galleria: prime 7 foto, poi tutte */
   const gb=document.getElementById('gal-btn');
   gb.onclick=()=>{const open=gb.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#gal [data-more]').forEach(im=>im.hidden=!open);gb.setAttribute('aria-expanded',open);gb.textContent=open?'Mostra meno foto':'Mostra altre 7 foto';if(!open)document.getElementById('galleria').scrollIntoView()};
+  /* citazioni ospiti */
+  const air=D.voti.find(v=>v.piattaforma==='Airbnb');
+  document.getElementById('quotes-link').href=air.url.replace(/\/?$/,'/reviews');
+  document.getElementById('quotes').innerHTML=(D.ospiti.citazioni||[]).map(c=>`<figure><blockquote>${c.testo}</blockquote><figcaption><b>${c.nome}</b><span>Airbnb · ${c.quando}${c.tradotta?' · tradotta da Airbnb':''}</span></figcaption></figure>`).join('');
   /* CIN */
   document.getElementById('cin').textContent='CIN '+D.cin;
 })();
