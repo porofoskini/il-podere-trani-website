@@ -7,122 +7,138 @@
 <title>Il Podere · B&B a Trani — Proposta H</title>
 <meta name="description" content="Il Podere: bed &amp; breakfast in una villa tra il verde e il mare di Trani, con piscina, giardino, colazione e parcheggio. Chiedi disponibilità su WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/calendar.css">
 <link rel="stylesheet" href="../shared/widgets.css">
 <link rel="stylesheet" href="../shared/where.css">
 <link rel="stylesheet" href="../shared/nav.css">
 <link rel="stylesheet" href="../shared/extra.css">
 <style>
-:root{--cream:#f7f1e6;--paper:#fffdf8;--sand:#ece2d0;--green:#1d3b33;--green-d:#13281f;--terra:#9c4226;--terra-l:#e3a27f;--ink:#22201b;--mute:#5d564c;--line:#22201b1f;
---cal-free:#1d5a49;--cal-busy:#8a7f74;--wa-bg:#177a3d;--badge-a:#e6b98f;--badge-b:#c9d8c9;--badge-ink:#22201b;
---nav-bg:#fffdf8;--nav-fg:#22201b;--osp-acc:#9c4226;--where-r:0;--where-bg:#fffdf8;--where-bd:#22201b1a}
+:root{--cream:#f7f1e6;--paper:#fffdf8;--sand:#ece2d0;--green:#1d3b33;--green-d:#13281f;--terra:#9c4226;--terra-l:#e3a27f;--ink:#2b2721;--mute:#5d564c;--line:#2b27211f;
+--wa:#177a3d;--wa-d:#0f5e31;
+--cal-free:#1d5a49;--cal-busy:#8a7f74;--wa-bg:#177a3d;--badge-a:#e6b98f;--badge-b:#c9d8c9;--badge-ink:#2b2721;
+--nav-bg:#fffdf8;--nav-fg:#2b2721;--osp-acc:#9c4226;--where-r:0;--where-bg:#fffdf8;--where-bd:#2b27211a;
+--serif:Newsreader,Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Jost,system-ui,sans-serif;font-weight:300;background:var(--cream);color:var(--ink);line-height:1.7;font-size:1.05rem}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.08}
-h2 em,h1 em{font-style:italic;color:var(--terra)}
+body{font:400 clamp(1rem,.95rem + .25vw,1.0625rem)/1.6 var(--sans);background:var(--cream);color:var(--ink);font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
+h1{font-size:clamp(2.75rem,1.6rem + 4.6vw,5.25rem);line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 1.2rem}
+h3{font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem);line-height:1.2;font-weight:500}
+h1 em,h2 em{font-style:italic}
+h1 em,.contact h2 em{color:var(--terra)}
+p{max-width:62ch}
 a{color:inherit}
-b,strong{font-weight:500}
+b,strong{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1160px;margin:auto}
 section{padding:6rem 6vw}
-.kick{display:block;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:.8rem}
-.kick i{font-style:normal}
-h2{font-size:clamp(2.3rem,5vw,3.7rem);margin:0 0 1.4rem}
-.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.9rem 1.9rem;background:var(--green);color:#fff;text-decoration:none;font:500 .78rem/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:0;border-radius:99px;cursor:pointer;transition:background .2s}
-.btn:hover{background:var(--green-d)}
+.kick{display:block;font:600 .75rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:.9rem}
+.lead{font-size:clamp(1.0625rem,1rem + .4vw,1.1875rem);line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.6rem;background:var(--wa);color:#fff;text-decoration:none;font:600 .9375rem/1 var(--sans);letter-spacing:.02em;border:0;border-radius:99px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--wa-d)}
 .btn.ghost{background:none;color:inherit;border:1px solid currentColor}
 .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.wa-btn,.wa-float{font-family:var(--sans)!important;font-weight:600}
+.wa-btn{font-size:.9375rem}
 
-/* striscia in alto (Railway) */
-.top{background:var(--green-d);color:#e9e1d2;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;padding:.55rem 4vw;gap:1rem}
-.top a{text-decoration:none;letter-spacing:.08em;white-space:nowrap}
-.top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* striscia in alto */
+.top{background:var(--green-d);color:#e9e1d2;font-size:.875rem;display:flex;justify-content:space-between;align-items:center;padding:.45rem 4vw;gap:1rem}
+.top a{text-decoration:none;white-space:nowrap;font-weight:600}
+.top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:italic 400 .95rem var(--serif)}
 
-/* barra con stemma centrale (F) */
-header{position:sticky;top:0;z-index:40;background:var(--paper);height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line)}
-header nav{flex:1;display:flex;align-items:center;gap:clamp(.9rem,2vw,2.2rem)}
-header nav a{text-decoration:none;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+/* barra con stemma centrale */
+header{position:sticky;top:0;z-index:40;background:var(--paper);height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line)}
+header nav{flex:1;display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.2rem)}
+header nav a{text-decoration:none;font-size:.9375rem;font-weight:400;letter-spacing:.01em;white-space:nowrap}
 header nav a:hover{color:var(--terra)}
-header nav .gap{flex:1;min-width:240px}
-header nav a.cta{background:var(--green);color:#fff;padding:.85rem 1.4rem;border-radius:99px;font-weight:500}
-header nav a.cta:hover{background:var(--green-d);color:#fff}
-.logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:220px;height:132px;background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 110px 110px/0 0 70px 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 12px 26px #2a1f1a14;z-index:2}
-.logo b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.55rem;line-height:1}
-.logo small{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);margin-top:.3rem}
-header a.logo{gap:0}header a.logo .logo-img{width:80px;margin-bottom:.2rem}
+header nav .gap{flex:1;min-width:220px}
+header nav a.cta{background:var(--wa);color:#fff;padding:.75rem 1.3rem;border-radius:99px;font-weight:600}
+header nav a.cta:hover{background:var(--wa-d);color:#fff}
+.logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:184px;height:108px;background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 92px 92px/0 0 56px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 22px #2a1f1a12;z-index:2}
+.logo b{font:500 1.4rem/1 var(--serif)}
+.logo small{font-size:.75rem;letter-spacing:.08em;color:var(--terra);margin-top:.25rem}
+header a.logo{gap:0}header a.logo .logo-img{width:62px;margin-bottom:.15rem}
 
-/* hero: testo + arco con slideshow (Railway + A + F) */
-.hero{padding:5.5rem 6vw 3.5rem;position:relative}
+/* hero */
+.hero{padding:5rem 6vw 3.5rem;position:relative}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
-.hero h1{font-size:clamp(3.2rem,7.5vw,6.4rem);font-weight:400;letter-spacing:-.01em;margin:.2rem 0 1.4rem}
-.hero p.lead{max-width:30rem;font-size:1.12rem;color:#3b362f}
-.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.8rem;margin-top:2rem}
-.hero .acts a.more{text-decoration:none;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--terra);padding:.4rem 0}
-.hero .ratings{margin-top:2.2rem}
+.hero h1{margin:.1rem 0 1.3rem}
+.hero p.lead{max-width:32rem;color:#3b362f}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:1.8rem}
+.hero .acts a.more{text-decoration:none;font-weight:600;border-bottom:1px solid var(--terra);padding:.4rem 0}
+.hero .ratings{margin-top:2rem}
+.rating-seal{font:500 1.2rem/1 var(--serif)!important;font-variant-numeric:lining-nums tabular-nums}
+.rating b{font-weight:600}
 .arch{position:relative;aspect-ratio:5/6;max-height:640px;border-radius:999px 999px 0 0;overflow:hidden;background:var(--green-d)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
 .slide.on{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover}
-.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,#0009);pointer-events:none}
-.arch .cap{position:absolute;left:1.6rem;right:1.6rem;bottom:3.2rem;z-index:3;color:#fff;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase}
-.dots{position:absolute;right:.6rem;bottom:2.3rem;z-index:4;display:flex}
-.dots button{width:36px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
+.arch .cap{position:absolute;left:1.5rem;right:1.5rem;bottom:5rem;z-index:3;color:#fff;font:italic 400 1.15rem/1.3 var(--serif);text-shadow:0 1px 8px #0008}
+.dots{position:absolute;left:.9rem;bottom:2.4rem;z-index:4;display:flex}
+.dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;background:transparent}
 .dots button[aria-current="true"]::before{background:#fff}
-.stamp{position:absolute;top:2.5rem;right:-1.2rem;z-index:5;width:112px;height:112px;border-radius:50%;background:var(--sand);display:grid;place-items:center;text-align:center;font:italic 500 1.05rem/1.1 'Cormorant Garamond',serif;color:var(--green);transform:rotate(12deg);box-shadow:0 8px 20px #0002}
+.stamp{position:absolute;top:2.5rem;right:-1.2rem;z-index:5;width:108px;height:108px;border-radius:50%;background:var(--sand);display:grid;place-items:center;text-align:center;font:italic 400 1.05rem/1.15 var(--serif);color:var(--green);transform:rotate(12deg);box-shadow:0 8px 20px #0002}
 .archwrap{position:relative}
 
-/* richiesta disponibilità (F + Railway) */
+/* richiesta disponibilità */
 .ask{padding:0 6vw;margin-top:-5.5rem;position:relative;z-index:6}
 .askcard{max-width:1160px;margin:auto;background:var(--paper);box-shadow:0 18px 40px #2a1f1a1f;padding:1.6rem 2rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
-.askcard h2{font-size:1.6rem;margin:0}
-.askcard h2 + p{font-size:.84rem;color:var(--mute);margin-top:.2rem;max-width:15rem;line-height:1.4}
+.askcard h2{font-size:1.6rem;font-weight:500;margin:0}
+.askcard h2 + p{font-size:.9375rem;color:var(--mute);margin-top:.3rem;max-width:17rem;line-height:1.45}
 .form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:.8rem;align-items:end}
-.form label{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
-.form input,.form select{width:100%;min-width:0;margin-top:.3rem;height:48px;border:1px solid #22201b40;background:#fff;padding:0 .7rem;font:inherit;font-weight:400;color:var(--ink);border-radius:0}
-.form .btn{background:var(--wa-bg)}
-.form .btn:hover{background:#0f5e31}
+.form label{display:block;font-size:.8125rem;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+.form input,.form select{width:100%;min-width:0;margin-top:.3rem;height:48px;border:1px solid #2b272150;background:#fff;padding:0 .7rem;font:inherit;color:var(--ink);border-radius:0}
 
-/* 01 villa */
+/* villa */
 .villa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
 .villa p{margin-bottom:1rem;color:#3b362f}
-.villa .sign{font:italic 400 1.35rem 'Cormorant Garamond',serif;color:var(--terra);display:flex;align-items:center;gap:1rem;margin-top:1.6rem}
+.villa .sign{font:italic 400 1.3rem var(--serif);color:var(--terra);display:flex;align-items:center;gap:1rem;margin-top:1.6rem}
 .villa .sign::before{content:"";width:3rem;height:1px;background:currentColor}
 .villa figure{position:relative}
 .villa figure img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;border-radius:0 220px 0 0;display:block}
-.villa figcaption{position:absolute;left:-2rem;bottom:2rem;background:var(--paper);padding:1rem 1.4rem;box-shadow:0 10px 26px #0002;font:500 1.35rem/1.2 'Cormorant Garamond',serif}
-.villa figcaption small{display:block;font:300 .8rem Jost,sans-serif;color:var(--mute);margin-top:.2rem}
+.villa figcaption{position:absolute;left:-2rem;bottom:2rem;background:var(--paper);padding:1rem 1.4rem;box-shadow:0 10px 26px #0002;font:500 1.3rem/1.2 var(--serif)}
+.villa figcaption small{display:block;font:400 .875rem var(--sans);color:var(--mute);margin-top:.2rem}
 
-/* 02 servizi (F) */
+/* servizi */
 .serv .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
 .serv .head p{color:var(--mute);max-width:28rem;justify-self:end}
 .serv ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
-.serv li{background:var(--paper);padding:1.5rem 1.4rem;font-size:.93rem;color:#3b362f}
-.serv li b{display:block;font:500 1.3rem/1.2 'Cormorant Garamond',serif;color:var(--green);margin-bottom:.3rem}
+.serv li{background:var(--paper);padding:1.5rem 1.4rem;font-size:.9375rem;line-height:1.5;color:#3b362f}
+.serv li b{display:block;font:500 1.1875rem/1.25 var(--serif);color:var(--green);margin-bottom:.35rem}
 
-/* 03 camere (A + F) */
+/* camere */
 .rooms-s{background:var(--paper)}
 .rooms-s .head{text-align:center;max-width:46rem;margin:0 auto 3rem}
-.rooms-s .head p{color:var(--mute)}
-.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:start}
+.rooms-s .head p{color:var(--mute);margin:auto}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:stretch}
 .room{background:var(--cream);display:flex;flex-direction:column}
 .room-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:140px 140px 0 0}
-.room-body{padding:1.5rem 1.5rem 1.7rem}
-.room h3{font-size:1.9rem}
-.room-meta{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--terra);margin:.4rem 0 .8rem}
-.room-body p{font-size:.95rem;color:#3b362f}
-.room-from{margin:.9rem 0}.room-from strong{font:600 1.9rem 'Cormorant Garamond',serif}
-.room-wa{margin-left:0!important}
-.room-toggle{font:500 .74rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--green);color:#fff;border:0;padding:.9rem 1.3rem;border-radius:99px;cursor:pointer;margin-right:.4rem}
-.room-toggle:hover{background:var(--green-d)}
+.room-body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.room h3{font-size:1.75rem}
+.room-meta{font-size:.9375rem;line-height:1.45;color:var(--terra);font-weight:600;margin:.3rem 0 .7rem}
+.room-body p{font-size:.9375rem;color:#3b362f}
+.room-from{margin:auto 0 1rem;padding-top:1rem;color:var(--mute)}
+.room-from strong{font:500 2.3rem/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.room-wa{order:-1;margin:0 0 .6rem!important;width:100%;justify-content:center}
+.room-toggle{order:0;width:100%;font:600 .9375rem var(--sans);background:none;color:var(--ink);border:1px solid #2b272166;padding:.8rem 1.2rem;border-radius:99px;cursor:pointer}
+.room-toggle:hover{background:var(--ink);color:var(--cream)}
+.room-body>h3,.room-body>.room-meta,.room-body>p:not(.room-from){order:-3}
+.room-from{order:-2}
+.room-cal{order:1;width:100%}
+.cal{font-variant-numeric:lining-nums tabular-nums}
 .cal-dow{color:#5c5047}
 
-/* 05 recensioni */
+/* recensioni */
 .ospiti{background:var(--cream)}
+.osp-score strong{font:400 clamp(3.5rem,8vw,5.5rem)/1 var(--serif)!important;font-variant-numeric:lining-nums}
+.osp-temi h3{font-size:1.2rem}
+.osp-cat b,.osp-temi b{font-variant-numeric:tabular-nums}
 
-/* 06 galleria (Railway, 15 foto) */
+/* galleria */
 .gal-s{background:var(--paper)}
 .gal-s .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
 .gal-s .head p{color:var(--mute);max-width:26rem;justify-self:end}
@@ -130,37 +146,38 @@ header a.logo{gap:0}header a.logo .logo-img{width:80px;margin-bottom:.2rem}
 .gal img{width:100%;height:100%;aspect-ratio:7/5;object-fit:cover;display:block}
 .gal img:first-child{grid-column:span 2;grid-row:span 2}
 .gal img.w{grid-column:span 2;aspect-ratio:auto;height:0;min-height:100%}
+.gal img[hidden]{display:none}
+.gal-more{text-align:center;margin:2rem auto 0}
 
 /* Trani e dove siamo */
 .trani .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
 .trani .head p{color:var(--mute);max-width:28rem;justify-self:end}
-.gal-more{text-align:center;margin-top:2rem}
-.gal img[hidden]{display:none}
+.where-info b{font-family:var(--sans)}
 
-/* 08 contatti (Railway) */
+/* contatti */
 .contact{background:var(--sand)}
 .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 .contact p{color:#3b362f;max-width:28rem;margin-bottom:2rem}
 .ccard{background:var(--paper);padding:2.4rem;box-shadow:0 18px 40px #2a1f1a1a}
-.ccard h3{font-size:2rem;margin-bottom:1.2rem}
+.ccard h3{font-size:1.9rem;margin-bottom:1.2rem}
 .ccard .where-info{--where-bg:transparent;--where-bd:transparent;gap:0}
 .ccard .where-info div{padding:.9rem 0;border:0;border-top:1px solid var(--line);border-radius:0}
 .ccard .wa-btn{margin-top:1.4rem;width:100%;justify-content:center}
 
-/* footer scuro (F) */
-footer{background:var(--green-d);color:#cfc8ba;padding:4.5rem 6vw 6rem}
+/* footer */
+footer{background:var(--green-d);color:#d6cfc1;padding:4.5rem 6vw 6rem}
 footer .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;max-width:1160px;margin:auto}
 footer h3{font-size:1.5rem;color:#fff;margin-bottom:1rem}
 footer a{color:#f1ebdf}
 footer ul{list-style:none;padding:0}
 footer li a{display:inline-block;padding:.35rem 0;text-decoration:none}
 footer li a:hover{color:var(--terra-l)}
-footer p{font-size:.95rem}
-footer .legal{max-width:1160px;margin:3rem auto 0;border-top:1px solid #ffffff22;padding-top:1.4rem;font-size:.82rem;color:#b5ae9f}
+footer p{font-size:.9375rem}
+footer .legal{max-width:1160px;margin:3rem auto 0;border-top:1px solid #ffffff22;padding-top:1.4rem;font-size:.875rem;color:#bdb6a7}
 footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;border-radius:2px}
 
 @media(max-width:1140px){
- header{height:66px}
+ header{height:64px}
  header nav .gap{display:none}
  .logo{position:static;transform:none;width:auto;height:auto;border:0;box-shadow:none;border-radius:0;flex-direction:row;gap:.6rem;background:none}
  .logo small{display:none}.logo b{font-size:1.35rem}
@@ -168,20 +185,26 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
  header nav{display:none}
  .nav-toggle{display:inline-flex}
  header.open nav{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg);color:var(--nav-fg);padding:.5rem 6vw 1.2rem;box-shadow:0 14px 30px #0003}
- header.open nav a{display:block!important;margin:0!important;padding:.95rem 0;min-height:48px;border-bottom:1px solid #8884;text-align:left}
- header.open nav a.cta{margin-top:.8rem!important;text-align:center;background:var(--green)!important;color:#fff!important;border:0}
+ header.open nav a{display:block!important;margin:0!important;padding:.95rem 0;min-height:48px;border-bottom:1px solid #8884;text-align:left;font-size:1.05rem}
+ header.open nav a.cta{margin-top:.8rem!important;text-align:center;background:var(--wa)!important;color:#fff!important;border:0}
  .askcard{grid-template-columns:1fr}
+ .askcard h2 + p{max-width:none}
  .serv ul{grid-template-columns:repeat(2,1fr)}
  .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
  section{padding:4.2rem 6vw}
- .hero{padding-top:3rem}
- .hero .wrap,.villa .wrap,.contact .wrap,.serv .head,.gal-s .head,.trani .head,footer .cols{grid-template-columns:1fr;gap:2.5rem}
+ .hero{padding:1.2rem 6vw 2.5rem}
+ .hero .wrap,.villa .wrap,.contact .wrap,.serv .head,.gal-s .head,.trani .head,footer .cols{grid-template-columns:1fr;gap:2.2rem}
+ .hero .wrap{gap:1.8rem}
+ .archwrap{order:-1}
+ .ask{margin-top:0}
  .serv .head p,.gal-s .head p,.trani .head p{justify-self:start}
- .arch{aspect-ratio:4/4.2}
- .stamp{right:.4rem;top:1rem;width:92px;height:92px;font-size:.92rem}
- .form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1;justify-content:center}
+ .arch{aspect-ratio:4/3.6}
+ .arch .cap{bottom:2.6rem}
+ .dots{bottom:0}
+ .stamp{right:.4rem;top:auto;bottom:-1.6rem;width:88px;height:88px;font-size:.92rem}
+ .form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}
  .villa figcaption{left:1rem}
  .gal{grid-template-columns:1fr 1fr}
 }
@@ -213,7 +236,7 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 <span class="kick">Bed &amp; Breakfast · Trani, Puglia</span>
 <h1>Il tempo<br>di stare <em>bene.</em></h1>
 <p class="lead">Una villa tra il verde, la luce del Sud e il mare di Trani. Al Podere ogni soggiorno è un invito a rallentare, ritrovare spazio e godersi le cose semplici.</p>
-<div class="acts"><a class="btn" href="#richiesta">Organizza il soggiorno ↗</a><a class="more" href="#villa">Scopri il Podere ↓</a></div>
+<div class="acts"><a class="btn" href="#richiesta">Chiedi disponibilità</a><a class="more" href="#villa">Scopri il Podere ↓</a></div>
 <div class="ratings"></div>
 </div>
 <div class="archwrap">
@@ -231,18 +254,18 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 </div></section>
 
 <section class="ask" id="richiesta" aria-labelledby="ask-t"><div class="askcard">
-<div><h2 id="ask-t">La tua prossima fuga in Puglia</h2><p>Non si prenota da qui: scegli le date e ti rispondiamo su WhatsApp con disponibilità e prezzo.</p></div>
+<div><h2 id="ask-t">La tua prossima fuga in Puglia</h2><p>Scegli le date: ti rispondiamo su WhatsApp con disponibilità e prezzo, di solito in giornata.</p></div>
 <form class="form" id="ask-form">
 <label>Arrivo<input type="date" name="a" required></label>
 <label>Partenza<input type="date" name="p" required></label>
 <label>Adulti<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
 <label>Bambini<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-<button class="btn" type="submit">Invia su WhatsApp ↗</button>
+<button class="btn" type="submit">Chiedi su WhatsApp</button>
 </form>
 </div></section>
 
 <section class="villa" id="villa"><div class="wrap">
-<div><span class="kick"><i>01 /</i> L'essenza</span><h2>Un posto dove<br><em>tornare a sé.</em></h2>
+<div><span class="kick">La villa</span><h2>Un posto dove<br><em>tornare a sé.</em></h2>
 <p>Ci sono luoghi che si ricordano per quello che fanno sentire. Il Podere sorge in una tenuta agricola accanto a una villa storica, tra ulivi, vigneti, frutteti e viali di oleandri: un'ospitalità di famiglia per chi cerca tranquillità e un punto di partenza speciale per scoprire la Puglia.</p>
 <p>Una colazione con prodotti freschi e locali, una giornata a bordo piscina, una passeggiata in giardino, poi il tramonto sul porto. La sera si torna al giardino, tra barbecue, forno a legna, amaca e una partita a calcio balilla. Il ritmo lo scegli tu.</p>
 <p class="sign">Semplicemente, Puglia.</p></div>
@@ -250,20 +273,20 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 </div></section>
 
 <section class="serv" id="servizi"><div class="wrap">
-<div class="head"><div><span class="kick"><i>02 /</i> Servizi</span><h2>Tutto ciò che serve,<br><em>niente di superfluo.</em></h2></div><p>Soluzioni per coppie, famiglie e piccoli gruppi, con la libertà di vivere Trani e i suoi dintorni.</p></div>
+<div class="head"><div><span class="kick">Servizi</span><h2>Tutto ciò che serve,<br><em>niente di superfluo.</em></h2></div><p>Soluzioni per coppie, famiglie e piccoli gruppi, con la libertà di vivere Trani e i suoi dintorni.</p></div>
 <ul data-servizi="li"></ul>
 </div></section>
 
 <section class="rooms-s" id="camere"><div class="wrap">
-<div class="head"><span class="kick"><i>03 /</i> Ospitalità</span><h2>Spazi da vivere. <em>Ricordi da portare a casa.</em></h2>
-<p>Camere con bagno privato, per riposare dopo una giornata di mare, borghi e scoperte. Apri il calendario per vedere prezzo e disponibilità giorno per giorno; per prenotare scrivici su WhatsApp.</p></div>
+<div class="head"><span class="kick">Ospitalità</span><h2>Spazi da vivere. <em>Ricordi da portare a casa.</em></h2>
+<p>Camere con bagno privato, per riposare dopo una giornata di mare, borghi e scoperte. Apri il calendario per vedere prezzo e disponibilità giorno per giorno, poi scrivici su WhatsApp.</p></div>
 <div class="rooms" id="rooms"></div>
 </div></section>
 
-<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick"><i>04 /</i> Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div></div></section>
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Recensioni</span><h2>Cosa dicono <em>i nostri ospiti.</em></h2><div class="osp" id="ospiti-box"></div></div></section>
 
 <section class="gal-s" id="galleria"><div class="wrap">
-<div class="head"><div><span class="kick"><i>05 /</i> Galleria fotografica</span><h2>Il Podere, <em>dal vivo.</em></h2></div><p>Uno sguardo alla struttura: le camere, gli spazi all'aperto e l'atmosfera di una vacanza a Trani. Tocca una foto per ingrandirla.</p></div>
+<div class="head"><div><span class="kick">Fotografie</span><h2>Il Podere, <em>dal vivo.</em></h2></div><p>Uno sguardo alla struttura: le camere, gli spazi all'aperto e l'atmosfera di una vacanza a Trani. Tocca una foto per ingrandirla.</p></div>
 <div class="gal" id="gal">
 <img src="../shared/img/hp/hp01.webp" alt="La villa illuminata di sera e la piscina" width="700" height="500" loading="lazy">
 <img src="../shared/img/hp/hp03.webp" alt="La facciata rosa della villa tra gli oleandri" width="700" height="500" loading="lazy">
@@ -285,14 +308,14 @@ footer .cols img.logo-foot{width:130px;background:var(--cream);padding:.7rem;bor
 </div></section>
 
 <section class="trani" id="trani"><div class="wrap">
-<div class="head"><div><span class="kick"><i>06 /</i> Trani e dintorni</span><h2>Trani, una città<br>da <em>innamorarsi.</em></h2></div><p>Dalla pietra chiara della Cattedrale alle barche ormeggiate al porto: Trani è un incontro di mare, cultura e sapori. Il Podere è in campagna, a 3 minuti in auto dal centro e 8–10 in bicicletta.</p></div>
+<div class="head"><div><span class="kick">Trani e dintorni</span><h2>Trani, una città<br>da <em>innamorarsi.</em></h2></div><p>Dalla pietra chiara della Cattedrale alle barche ormeggiate al porto: Trani è un incontro di mare, cultura e sapori. Il Podere è in campagna, a 3 minuti in auto dal centro e 8–10 in bicicletta.</p></div>
 <div class="where" id="dove-box"></div>
 </div></section>
 
 <section class="contact" id="contatti"><div class="wrap">
-<div><span class="kick"><i>07 /</i> Contatti</span><h2>La tua vacanza<br><em>comincia qui.</em></h2>
+<div><span class="kick">Contatti</span><h2>La tua vacanza<br><em>comincia qui.</em></h2>
 <p>Hai una data in mente o vuoi sapere quale camera è più adatta? Scrivici direttamente: ti diamo informazioni su disponibilità e condizioni del soggiorno, di solito in giornata.</p>
-<a class="btn" href="#richiesta">Richiedi disponibilità ↗</a></div>
+<a class="btn" href="#richiesta">Chiedi disponibilità</a></div>
 <div class="ccard"><span class="kick">Il Podere · Trani</span><h3>Ti aspettiamo in Puglia.</h3><div class="where-info contact-list"></div><a class="wa-btn" data-wa></a></div>
 </div></section>
 </main>
