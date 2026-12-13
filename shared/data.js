@@ -63,7 +63,7 @@ window.PODERE = {
   },
 
   // Prezzi confermati dal cliente (13/12/2026): € 100 a notte per camera,
-  // + € 15 a notte per ogni letto aggiunto. Nessuna stagione o supplemento per ora.
+  // + € 15 a notte per ogni letto aggiunto. Prezzo fisso tutto l'anno (confermato): le pagine lo dicono nel testo.
   prezzoCamera: 100,
   lettoAggiunto: 15,
 
