@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Il Podere · B&B in Trani, Puglia — Proposal H (English)</title>
+<title>Il Podere · B&B in Trani with pool, in a villa among olive trees | Puglia, Italy</title>
 <link rel="alternate" hreflang="it" href="https://www.ilpoderetrani.com/proposta-h/">
+<link rel="alternate" hreflang="x-default" href="https://www.ilpoderetrani.com/proposta-h/">
 <link rel="alternate" hreflang="en" href="https://www.ilpoderetrani.com/proposta-h/en/">
 <link rel="alternate" hreflang="es" href="https://www.ilpoderetrani.com/proposta-h/es/">
 <meta name="description" content="Il Podere: bed &amp; breakfast in a historic villa near the sea in Trani, Puglia, with pool, garden, breakfast and free parking. Ask for availability on WhatsApp.">
@@ -326,19 +327,19 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 <div class="gal" id="gal">
 <img src="../../shared/img/hp/hp01.webp" alt="The villa lit up at night and the pool" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp03.webp" alt="The villa's pink façade among the oleanders" width="700" height="500" loading="lazy">
-<img src="../../shared/img/hp/hp02.webp" alt="The garden lawn and the porch" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp05.webp" alt="The avenue of oleanders" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp14.webp" alt="Double room with a French window onto the garden" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp09.webp" alt="Room with a double and a single bed and a stone wall" width="700" height="500" loading="lazy">
-<img src="../../shared/img/hp/hp06.webp" alt="Double room with a wooden ceiling and fan" width="700" height="500" loading="lazy">
-<img src="../../shared/img/hp/hp08.webp" alt="Room with several beds and a desk" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp02.webp" alt="The garden lawn and the porch" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven alight, with the grill" width="700" height="500" loading="lazy">
 <img class="w" src="../../shared/img/hp/hp04.webp" alt="The stone porch with a bench and geraniums" width="700" height="500" loading="lazy">
-<img data-more hidden src="../../shared/img/hp/hp05.webp" alt="The avenue of oleanders" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp06.webp" alt="Double room with a wooden ceiling and fan" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp08.webp" alt="Room with several beds and a desk" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp07.webp" alt="The porch with a swing seat" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp10.webp" alt="Wrought-iron chairs in the flowering courtyard" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp11.webp" alt="A corner of the garden among purple flowers" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp12.webp" alt="Potted succulents in the garden" width="700" height="500" loading="lazy">
-<img data-more hidden src="../../shared/img/hp/hp13.webp" alt="Guests playing table football in the garden" width="700" height="500" loading="lazy">
-<img data-more hidden class="w" src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven alight, with the grill" width="700" height="500" loading="lazy">
+<img data-more hidden class="w" src="../../shared/img/hp/hp13.webp" alt="Guests playing table football in the garden" width="700" height="500" loading="lazy">
 </div>
 <p class="gal-more"><button type="button" class="btn ghost" id="gal-btn" aria-controls="gal" aria-expanded="false">Show 7 more photos</button></p>
 </div></section>
@@ -421,6 +422,7 @@ window.PODERE_T={
   foto:'Photo',
   ospitiTxt:(a,b)=>`${a} ${a==='1'?'adult':'adults'}`+(b?` and ${b} ${b===1?'child':'children'}`:''),
   msgForm:(da,a,osp)=>`Hello, is there availability at Il Podere from ${da} to ${a} for ${osp}? Could you tell me the price? Thank you.`,
+  msgCameraDate:(n,da,a)=>`Hello, is the ${n} at Il Podere available from ${da} to ${a}? Could you tell me the price? Thank you.`,
   galMore:'Show 7 more photos', galLess:'Show fewer photos', tradotta:'translated from Italian'
 };
 P.messaggioWhatsapp="Hello, I'd like to know about availability and prices at Il Podere.";
@@ -487,6 +489,12 @@ P.ospiti.citazioni=[
     const t=T.msgForm(fmt(f.a.value),fmt(f.p.value),T.ospitiTxt(f.ad.value,+f.bi.value));
     window.open(window.waUrl(t),'_blank','noopener')});
 
+  /* WhatsApp della camera: se le date sono già scelte nel modulo, le mette nel messaggio */
+  document.querySelectorAll('.room-wa').forEach(w=>w.addEventListener('click',()=>{
+    if(!f.a.value||!f.p.value)return;
+    const c=D.camere.find(x=>w.closest('.room').id==='room-'+x.id);
+    if(c)w.href=window.waUrl(T.msgCameraDate(c.nome,fmt(f.a.value),fmt(f.p.value)));
+  }));
   /* galleria: prime 7 foto, poi tutte */
   const gb=document.getElementById('gal-btn');
   gb.onclick=()=>{const open=gb.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#gal [data-more]').forEach(im=>im.hidden=!open);gb.setAttribute('aria-expanded',open);gb.textContent=open?T.galLess:T.galMore;if(!open)document.getElementById('galleria').scrollIntoView()};

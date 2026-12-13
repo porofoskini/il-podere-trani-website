@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Il Podere · B&B en Trani, Puglia — Propuesta H (español)</title>
+<title>Il Podere · B&B en Trani con piscina, en una villa entre olivos | Puglia, Italia</title>
 <link rel="alternate" hreflang="it" href="https://www.ilpoderetrani.com/proposta-h/">
+<link rel="alternate" hreflang="x-default" href="https://www.ilpoderetrani.com/proposta-h/">
 <link rel="alternate" hreflang="en" href="https://www.ilpoderetrani.com/proposta-h/en/">
 <link rel="alternate" hreflang="es" href="https://www.ilpoderetrani.com/proposta-h/es/">
 <meta name="description" content="Il Podere: bed &amp; breakfast en una villa histórica cerca del mar de Trani, en Puglia, con piscina, jardín, desayuno y aparcamiento gratuito. Consulta la disponibilidad por WhatsApp.">
@@ -326,19 +327,19 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 <div class="gal" id="gal">
 <img src="../../shared/img/hp/hp01.webp" alt="La villa iluminada de noche y la piscina" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp03.webp" alt="La fachada rosa de la villa entre las adelfas" width="700" height="500" loading="lazy">
-<img src="../../shared/img/hp/hp02.webp" alt="El césped del jardín y el porche" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp05.webp" alt="La avenida de adelfas" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp14.webp" alt="Habitación doble con puerta-ventana al jardín" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp09.webp" alt="Habitación con cama de matrimonio y cama individual, pared de piedra" width="700" height="500" loading="lazy">
-<img src="../../shared/img/hp/hp06.webp" alt="Habitación doble con techo de madera y ventilador" width="700" height="500" loading="lazy">
-<img src="../../shared/img/hp/hp08.webp" alt="Habitación con varias camas y escritorio" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp02.webp" alt="El césped del jardín y el porche" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp15.webp" alt="El horno de leña encendido, con la parrilla" width="700" height="500" loading="lazy">
 <img class="w" src="../../shared/img/hp/hp04.webp" alt="El porche de piedra con banco y geranios" width="700" height="500" loading="lazy">
-<img data-more hidden src="../../shared/img/hp/hp05.webp" alt="La avenida de adelfas" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp06.webp" alt="Habitación doble con techo de madera y ventilador" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp08.webp" alt="Habitación con varias camas y escritorio" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp07.webp" alt="El porche con balancín" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp10.webp" alt="Sillas de hierro forjado en el patio florido" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp11.webp" alt="Un rincón del jardín entre flores moradas" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp12.webp" alt="Plantas suculentas en maceta en el jardín" width="700" height="500" loading="lazy">
-<img data-more hidden src="../../shared/img/hp/hp13.webp" alt="Huéspedes jugando al futbolín en el jardín" width="700" height="500" loading="lazy">
-<img data-more hidden class="w" src="../../shared/img/hp/hp15.webp" alt="El horno de leña encendido, con la parrilla" width="700" height="500" loading="lazy">
+<img data-more hidden class="w" src="../../shared/img/hp/hp13.webp" alt="Huéspedes jugando al futbolín en el jardín" width="700" height="500" loading="lazy">
 </div>
 <p class="gal-more"><button type="button" class="btn ghost" id="gal-btn" aria-controls="gal" aria-expanded="false">Ver 7 fotos más</button></p>
 </div></section>
@@ -420,6 +421,7 @@ window.PODERE_T={
   foto:'Foto',
   ospitiTxt:(a,b)=>`${a} ${a==='1'?'adulto':'adultos'}`+(b?` y ${b} ${b===1?'niño':'niños'}`:''),
   msgForm:(da,a,osp)=>`Hola, ¿hay disponibilidad en Il Podere del ${da} al ${a} para ${osp}? ¿Me podéis indicar el precio? Gracias.`,
+  msgCameraDate:(n,da,a)=>`Hola, ¿está disponible la ${n} en Il Podere del ${da} al ${a}? ¿Me podéis indicar el precio? Gracias.`,
   galMore:'Ver 7 fotos más', galLess:'Ver menos fotos', tradotta:'traducida'
 };
 P.messaggioWhatsapp='Hola, me gustaría saber la disponibilidad y los precios de Il Podere.';
@@ -486,6 +488,12 @@ P.ospiti.citazioni=[
     const t=T.msgForm(fmt(f.a.value),fmt(f.p.value),T.ospitiTxt(f.ad.value,+f.bi.value));
     window.open(window.waUrl(t),'_blank','noopener')});
 
+  /* WhatsApp della camera: se le date sono già scelte nel modulo, le mette nel messaggio */
+  document.querySelectorAll('.room-wa').forEach(w=>w.addEventListener('click',()=>{
+    if(!f.a.value||!f.p.value)return;
+    const c=D.camere.find(x=>w.closest('.room').id==='room-'+x.id);
+    if(c)w.href=window.waUrl(T.msgCameraDate(c.nome,fmt(f.a.value),fmt(f.p.value)));
+  }));
   /* galleria: prime 7 foto, poi tutte */
   const gb=document.getElementById('gal-btn');
   gb.onclick=()=>{const open=gb.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#gal [data-more]').forEach(im=>im.hidden=!open);gb.setAttribute('aria-expanded',open);gb.textContent=open?T.galLess:T.galMore;if(!open)document.getElementById('galleria').scrollIntoView()};
