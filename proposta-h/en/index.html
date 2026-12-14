@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://www.ilpoderetrani.com/proposta-h/en/">
 <link rel="alternate" hreflang="es" href="https://www.ilpoderetrani.com/proposta-h/es/">
 <meta name="description" content="Il Podere: bed &amp; breakfast in a historic villa near the sea in Trani, Puglia, with pool, garden, breakfast and free parking. Ask for availability on WhatsApp.">
+<link rel="preload" as="image" href="../../shared/img/hp/hp01.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/calendar.css">
@@ -253,7 +254,74 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 }
 @media(max-width:420px){.serv ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}html{scroll-behavior:auto}}
+@media(max-width:760px){
+.wa-float{display:none!important}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1.6fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#f7f1e6;border-top:1px solid rgba(29,59,51,.15);transition:transform .25s}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none}
+.mbar .call{border:1.5px solid #1d3b33;color:#1d3b33;background:#f7f1e6}
+.mbar .wa{background:#1f7a4d;color:#fff}
+.mbar.off{transform:translateY(110%)}
+body{padding-bottom:72px}
+}
+@media(min-width:761px){.mbar{display:none}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BedAndBreakfast",
+ "name": "Il Podere",
+ "url": "https://www.ilpoderetrani.com/proposta-h/en/",
+ "inLanguage": "en",
+ "description": "B&B in a villa with pool and garden, between the countryside and the sea of Trani. Rooms with private bathroom, breakfast, free parking.",
+ "image": [
+  "https://www.ilpoderetrani.com/shared/img/hp/hp01.webp",
+  "https://www.ilpoderetrani.com/shared/img/hp/hp03.webp"
+ ],
+ "telephone": "+39 339 437 0387",
+ "email": "ilpoderetrani@gmail.com",
+ "priceRange": "€100–€130",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Via Lama delle Campane, 8",
+  "postalCode": "76125",
+  "addressLocality": "Trani",
+  "addressRegion": "BT",
+  "addressCountry": "IT"
+ },
+ "amenityFeature": [
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Swimming pool",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Free parking",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Free Wi-Fi",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Breakfast",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Garden",
+   "value": true
+  },
+  {
+   "@type": "LocationFeatureSpecification",
+   "name": "Bicycles",
+   "value": true
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="top"><span>Trani ✦ Puglia ✦ The pleasure of being somewhere else</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../es/" hreflang="es" lang="es">Español</a></span></div>
@@ -278,7 +346,7 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 </div>
 <div class="archwrap">
 <div class="arch" id="slider" aria-roledescription="carousel" aria-label="Photos of the property">
-<div class="slide on"><img src="../../shared/img/hp/hp01.webp" alt="The villa lit up at night, with the pool in the foreground" width="700" height="500"></div>
+<div class="slide on"><img fetchpriority="high" src="../../shared/img/hp/hp01.webp" alt="The villa lit up at night, with the pool in the foreground" width="700" height="500"></div>
 <div class="slide"><img src="../../shared/img/hp/hp03.webp" alt="The villa's pink façade among flowering oleanders" width="700" height="500" loading="lazy"></div>
 <div class="slide"><img src="../../shared/img/hp/hp02.webp" alt="The garden lawn with the porch and hedges" width="700" height="500" loading="lazy"></div>
 <div class="slide"><img src="../../shared/img/hp/hp05.webp" alt="The entrance avenue between two rows of oleanders" width="700" height="500" loading="lazy"></div>
@@ -423,6 +491,7 @@ window.PODERE_T={
   ospitiTxt:(a,b)=>`${a} ${a==='1'?'adult':'adults'}`+(b?` and ${b} ${b===1?'child':'children'}`:''),
   msgForm:(da,a,osp)=>`Hello, is there availability at Il Podere from ${da} to ${a} for ${osp}? Could you tell me the price? Thank you.`,
   msgCameraDate:(n,da,a)=>`Hello, is the ${n} at Il Podere available from ${da} to ${a}? Could you tell me the price? Thank you.`,
+  chiama:'Call',
   galMore:'Show 7 more photos', galLess:'Show fewer photos', tradotta:'translated from Italian'
 };
 P.messaggioWhatsapp="Hello, I'd like to know about availability and prices at Il Podere.";
@@ -495,6 +564,12 @@ P.ospiti.citazioni=[
     const c=D.camere.find(x=>w.closest('.room').id==='room-'+x.id);
     if(c)w.href=window.waUrl(T.msgCameraDate(c.nome,fmt(f.a.value),fmt(f.p.value)));
   }));
+  /* barra fissa su mobile: chiama + WhatsApp; sparisce sui contatti */
+  const mb=document.createElement('nav');mb.className='mbar';mb.setAttribute('aria-label','WhatsApp');
+  mb.innerHTML=`<a class="call" href="tel:${D.telefono.replace(/\s/g,'')}">${(window.PODERE_T||{}).chiama||'Chiama'}</a><a class="wa" href="${window.waUrl()}" target="_blank" rel="noopener">WhatsApp</a>`;
+  document.body.appendChild(mb);
+  const ct=document.getElementById('contatti');
+  if(ct&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>mb.classList.toggle('off',e.isIntersecting),{threshold:.2}).observe(ct);
   /* galleria: prime 7 foto, poi tutte */
   const gb=document.getElementById('gal-btn');
   gb.onclick=()=>{const open=gb.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#gal [data-more]').forEach(im=>im.hidden=!open);gb.setAttribute('aria-expanded',open);gb.textContent=open?T.galLess:T.galMore;if(!open)document.getElementById('galleria').scrollIntoView()};
