@@ -26,8 +26,8 @@ window.PODERE = {
   // Voti delle piattaforme (aggiornare a mano ogni tanto).
   votiAggiornati: "dicembre 2026",
   voti: [
-    { piattaforma: "Booking.com", voto: "9,0", su: 10, recensioni: 4,   url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" },
-    { piattaforma: "Airbnb",      voto: "4,85", su: 5, recensioni: 121, url: "https://www.airbnb.it/rooms/7263808" }
+    { piattaforma: "Airbnb",      voto: "4,85", su: 5, recensioni: 121, url: "https://www.airbnb.it/rooms/7263808" },
+    { piattaforma: "Booking.com", voto: "9,0", su: 10, recensioni: 4,   url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" }
   ],
 
   // Servizi: fonte annuncio Airbnb (da confermare con il cliente).
