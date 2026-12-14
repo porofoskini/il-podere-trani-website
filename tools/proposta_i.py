@@ -29,7 +29,7 @@ L = {
 'it': dict(
  dir='proposta-i/', base='../', url=SITE, html_lang='it', locale='it-IT', dec=',',
  title="Il Podere · B&B a Trani con piscina, in campagna | Puglia",
- desc="Il Podere: B&B in una tenuta di campagna a 3 minuti dal centro di Trani, con piscina, giardino e colazione. €100 a notte per camera, tutto l'anno. Chiedi su WhatsApp.",
+ desc="Il Podere: B&B in una tenuta di campagna a 3 minuti dal centro di Trani, con piscina, giardino e colazione. Da €100 a notte per camera, tutto l'anno. Chiedi su WhatsApp.",
  ld_desc="B&B in una tenuta di campagna accanto a una villa storica, a 3 minuti dal centro di Trani. Camere con bagno privato, piscina, colazione, parcheggio gratuito.",
  langs='<a class="lang" href="en/" hreflang="en" lang="en">English</a><a class="lang" href="es/" hreflang="es" lang="es">Español</a>',
  top_l="Via Lama delle Campane 8 · Trani (BT)",
@@ -39,9 +39,9 @@ L = {
  h1='In campagna,<br>a tre minuti<br>da <em>Trani.</em>',
  lead="Camere con bagno privato in una tenuta di famiglia accanto a una villa storica, con piscina, orto e frutteto.",
  lead2="Ti accogliamo noi, di persona: è la cosa che 104 ospiti su 121 citano nelle recensioni.",
- price_line='<b>€<span data-minprice>100</span> a notte per camera</b>, stesso prezzo tutto l\'anno',
+ price_line='<b>Da €<span data-minprice>100</span> a notte per camera</b>, stesso prezzo tutto l\'anno',
  see_rooms="Vedi le camere",
- seal_sub="su 5 · 121 recensioni",
+ seal_b="su 5 · Airbnb", seal_sub="121 recensioni", f_cot="Di cui in culla (0–2 anni)",
  hero_alt="La facciata rosa della villa storica tra gli oleandri fioriti",
  hero_cap="La villa storica della tenuta",
  stamp="3 min<br>dal centro<br>di Trani",
@@ -75,7 +75,7 @@ L = {
  rev_h="Cosa dicono gli ospiti.",
  rev_score_sub="su 5 · 121 recensioni su Airbnb",
  rev_top="Cosa citano di più",
- temi=[('Ospitalità', 104), ('Piscina', 54), ('Colazione', 39), ("Spazi all'aperto", 38), ('Posizione', 36), ('Pulizia', 29)],
+ temi=[('Ospitalità', 104), ('Piscina', 54), ('Colazione', 39), ("Spazi all'aperto", 38), ('Posizione', 36)],
  rev_cat="Voti per categoria: Pulizia 4,9 · Precisione 4,9 · Check-in 5,0 · Comunicazione 5,0 · Posizione 4,5 · Qualità/prezzo 4,9.",
  rev_booking="Su Booking.com: 9,0 su 10, con 4 recensioni. Voti aggiornati a dicembre 2026.",
  quotes=[("Una villa affascinante con una piscina mozzafiato e vigneti tutt'intorno. Abbiamo anche potuto gustare prodotti freschi del giardino, tra cui melanzane, uva, vino e cachi.", 'Chiara', 'Airbnb · ottobre 2025 · tradotta da Airbnb'),
@@ -113,8 +113,10 @@ L = {
   menuOpen="Apri il menu", menuClose="Chiudi il menu",
   adulti=["adulto", "adulti"], bambini=["bambino", "bambini"], e="e",
   msg="Buongiorno, vorrei sapere se c'è disponibilità al Podere dal {da} al {a} per {osp}{room}{ages}. Grazie.",
-  msgRoom=", nella {room} ({n} notti, €{tot} come indicato sul sito, più tassa di soggiorno)", msgAges=" (età dei bambini: {ages})", pick="Scegli le date", errPast="La data di arrivo è già passata.", nights=["notte","notti"], total="{n} {nn}, {range}: €{tot} più tassa di soggiorno",
-  cap="La {room} ospita fino a {cap} persone: per {n} ti consigliamo la {best}.", room_x="Togli la camera", room_lbl="Camera:", skip="Vai al contenuto",
+  msgRoom=", nella {room} ({n} notti, €{tot} come indicato sul sito, più tassa di soggiorno)", msgAges=" (età dei bambini: {ages})", pick="Scegli le date", errPast="La data di arrivo è già passata.", nights=["notte","notti"], total="{n} {nn}, {range}: €{tot} + €{tax} di tassa di soggiorno",
+  cap="La {room} ospita fino a {cap} persone: per {n} ti consigliamo la {best}.", room_x="Togli la camera", room_lbl="Camera:", skip="Vai alla richiesta", contact="Contatta Il Podere", msgCot=", di cui {c} in culla",
+  switched="Per {n} ospiti abbiamo scelto la {room}.", upTo="Fino a {cap} ospiti", forN="Per {n} ospiti: {room} · €{tot}",
+  sumRoom="{room} · {n} {nn} · €{tot} + €{tax} di tassa di soggiorno", sumAny="{n} {nn} · da €{tot} + €{tax} di tassa di soggiorno",
   errA="Scegli la data di arrivo.", errP="Scegli una partenza almeno un giorno dopo l'arrivo.",
   pickFor="Scegli le date per la {room}, poi premi «Chiedi su WhatsApp».",
   roomBtn="Chiedi la {room} · €{tot}",
@@ -125,7 +127,7 @@ L = {
 'en': dict(
  dir='proposta-i/en/', base='../../', url=SITE + 'en/', html_lang='en', locale='en-GB', dec='.',
  title="Il Podere · B&B in Trani with pool, in the countryside | Puglia, Italy",
- desc="Il Podere: B&B on a country estate 3 minutes from Trani's centre, with pool, garden and breakfast. €100 per room per night, all year round. Ask on WhatsApp.",
+ desc="Il Podere: B&B on a country estate 3 minutes from Trani's centre, with pool, garden and breakfast. From €100 per room per night, all year round. Ask on WhatsApp.",
  ld_desc="B&B on a country estate next to a historic villa, 3 minutes from the centre of Trani. Rooms with private bathroom, pool, breakfast, free parking.",
  langs='<a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../es/" hreflang="es" lang="es">Español</a>',
  top_l="Via Lama delle Campane 8 · Trani (BT), Italy",
@@ -135,9 +137,9 @@ L = {
  h1='In the countryside,<br>three minutes<br>from <em>Trani.</em>',
  lead="Rooms with private bathroom on a family estate next to a historic villa, with pool, vegetable garden and orchard.",
  lead2="We welcome you ourselves, in person: it's what 104 of 121 guests mention in their reviews.",
- price_line="<b>€<span data-minprice>100</span> per room per night</b>, same price all year round",
+ price_line="<b>From €<span data-minprice>100</span> per room per night</b>, same price all year round",
  see_rooms="See the rooms",
- seal_sub="out of 5 · 121 reviews",
+ seal_b="out of 5 · Airbnb", seal_sub="121 reviews", f_cot="Of whom in a cot (0–2)",
  hero_alt="The pink façade of the historic villa among flowering oleanders",
  hero_cap="The estate's historic villa",
  stamp="3 min<br>from Trani's<br>centre",
@@ -171,7 +173,7 @@ L = {
  rev_h="What our guests say.",
  rev_score_sub="out of 5 · 121 reviews on Airbnb",
  rev_top="What they mention most",
- temi=[('Hospitality', 104), ('Pool', 54), ('Breakfast', 39), ('Outdoor spaces', 38), ('Location', 36), ('Cleanliness', 29)],
+ temi=[('Hospitality', 104), ('Pool', 54), ('Breakfast', 39), ('Outdoor spaces', 38), ('Location', 36)],
  rev_cat="Category ratings: Cleanliness 4.9 · Accuracy 4.9 · Check-in 5.0 · Communication 5.0 · Location 4.5 · Value 4.9.",
  rev_booking="On Booking.com: 9.0 out of 10, from 4 reviews. Ratings updated December 2026.",
  quotes=[("A charming villa with a breathtaking pool and vineyards all around. We even got to enjoy fresh produce from the garden, including aubergines, grapes, wine and persimmons.", 'Chiara', 'Airbnb · October 2025'),
@@ -209,8 +211,10 @@ L = {
   menuOpen="Open the menu", menuClose="Close the menu",
   adulti=["adult", "adults"], bambini=["child", "children"], e="and",
   msg="Hello, is there availability at Il Podere from {da} to {a} for {osp}{room}{ages}? Thank you.",
-  msgRoom=", in the {room} ({n} nights, €{tot} as shown on the website, plus tourist tax)", msgAges=" (children's ages: {ages})", pick="Choose your dates", errPast="The arrival date has already passed.", nights=["night","nights"], total="{n} {nn}, {range}: €{tot} plus tourist tax",
-  cap="The {room} sleeps up to {cap}: for {n} we suggest the {best}.", room_x="Remove the room", room_lbl="Room:", skip="Skip to content",
+  msgRoom=", in the {room} ({n} nights, €{tot} as shown on the website, plus tourist tax)", msgAges=" (children's ages: {ages})", pick="Choose your dates", errPast="The arrival date has already passed.", nights=["night","nights"], total="{n} {nn}, {range}: €{tot} + €{tax} tourist tax",
+  cap="The {room} sleeps up to {cap}: for {n} we suggest the {best}.", room_x="Remove the room", room_lbl="Room:", skip="Skip to the request form", contact="Contact Il Podere", msgCot=", {c} of them in a cot",
+  switched="For {n} guests we picked the {room}.", upTo="Up to {cap} guests", forN="For {n} guests: {room} · €{tot}",
+  sumRoom="{room} · {n} {nn} · €{tot} + €{tax} tourist tax", sumAny="{n} {nn} · from €{tot} + €{tax} tourist tax",
   errA="Choose your arrival date.", errP="Choose a departure at least one day after arrival.",
   pickFor="Choose your dates for the {room}, then press “Ask on WhatsApp”.",
   roomBtn="Ask for the {room} · €{tot}",
@@ -221,7 +225,7 @@ L = {
 'es': dict(
  dir='proposta-i/es/', base='../../', url=SITE + 'es/', html_lang='es', locale='es-ES', dec=',',
  title="Il Podere · B&B en Trani con piscina, en el campo | Puglia, Italia",
- desc="Il Podere: B&B en una finca de campo a 3 minutos del centro de Trani, con piscina, jardín y desayuno. 100 € por habitación y noche, todo el año. Pregunta por WhatsApp.",
+ desc="Il Podere: B&B en una finca de campo a 3 minutos del centro de Trani, con piscina, jardín y desayuno. Desde 100 € por habitación y noche, todo el año. Pregunta por WhatsApp.",
  ld_desc="B&B en una finca de campo junto a una villa histórica, a 3 minutos del centro de Trani. Habitaciones con baño privado, piscina, desayuno, aparcamiento gratuito.",
  langs='<a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../en/" hreflang="en" lang="en">English</a>',
  top_l="Via Lama delle Campane 8 · Trani (BT), Italia",
@@ -231,9 +235,9 @@ L = {
  h1='En el campo,<br>a tres minutos<br>de <em>Trani.</em>',
  lead="Habitaciones con baño privado en una finca familiar junto a una villa histórica, con piscina, huerto y frutales.",
  lead2="Te recibimos nosotros, en persona: es lo que destacan 104 de 121 huéspedes en sus reseñas.",
- price_line="<b><span data-minprice>100</span> € por habitación y noche</b>, mismo precio todo el año",
+ price_line="<b>Desde <span data-minprice>100</span> € por habitación y noche</b>, mismo precio todo el año",
  see_rooms="Ver las habitaciones",
- seal_sub="sobre 5 · 121 reseñas",
+ seal_b="sobre 5 · Airbnb", seal_sub="121 reseñas", f_cot="De ellos en cuna (0–2 años)",
  hero_alt="La fachada rosa de la villa histórica entre adelfas en flor",
  hero_cap="La villa histórica de la finca",
  stamp="A 3 min<br>del centro<br>de Trani",
@@ -267,7 +271,7 @@ L = {
  rev_h="Lo que dicen los huéspedes.",
  rev_score_sub="sobre 5 · 121 reseñas en Airbnb",
  rev_top="Lo que más destacan",
- temi=[('Hospitalidad', 104), ('Piscina', 54), ('Desayuno', 39), ('Espacios al aire libre', 38), ('Ubicación', 36), ('Limpieza', 29)],
+ temi=[('Hospitalidad', 104), ('Piscina', 54), ('Desayuno', 39), ('Espacios al aire libre', 38), ('Ubicación', 36)],
  rev_cat="Notas por categoría: Limpieza 4,9 · Veracidad 4,9 · Llegada 5,0 · Comunicación 5,0 · Ubicación 4,5 · Calidad-precio 4,9.",
  rev_booking="En Booking.com: 9,0 sobre 10, con 4 reseñas. Notas actualizadas en diciembre de 2026.",
  quotes=[("Una villa encantadora con una piscina impresionante y viñedos alrededor. Incluso pudimos disfrutar de productos frescos del jardín, como berenjenas, uvas, vino y caquis.", 'Chiara', 'Airbnb · octubre de 2025 · traducida'),
@@ -305,8 +309,10 @@ L = {
   menuOpen="Abrir el menú", menuClose="Cerrar el menú",
   adulti=["adulto", "adultos"], bambini=["niño", "niños"], e="y",
   msg="Hola, ¿hay disponibilidad en Il Podere del {da} al {a} para {osp}{room}{ages}? Gracias.",
-  msgRoom=", en la {room} ({n} noches, {tot} € según la web, más tasa turística)", msgAges=" (edad de los niños: {ages})", pick="Elige las fechas", errPast="La fecha de llegada ya ha pasado.", nights=["noche","noches"], total="{n} {nn}, {range}: {tot} € más tasa turística",
-  cap="La {room} es para hasta {cap} personas: para {n} te recomendamos la {best}.", room_x="Quitar la habitación", room_lbl="Habitación:", skip="Ir al contenido",
+  msgRoom=", en la {room} ({n} noches, {tot} € según la web, más tasa turística)", msgAges=" (edad de los niños: {ages})", pick="Elige las fechas", errPast="La fecha de llegada ya ha pasado.", nights=["noche","noches"], total="{n} {nn}, {range}: {tot} € + {tax} € de tasa turística",
+  cap="La {room} es para hasta {cap} personas: para {n} te recomendamos la {best}.", room_x="Quitar la habitación", room_lbl="Habitación:", skip="Ir al formulario", contact="Contactar con Il Podere", msgCot=", {c} en cuna",
+  switched="Para {n} huéspedes hemos elegido la {room}.", upTo="Hasta {cap} huéspedes", forN="Para {n} huéspedes: {room} · {tot} €",
+  sumRoom="{room} · {n} {nn} · {tot} € + {tax} € de tasa turística", sumAny="{n} {nn} · desde {tot} € + {tax} € de tasa turística",
   errA="Elige la fecha de llegada.", errP="Elige una salida al menos un día después de la llegada.",
   pickFor="Elige las fechas para la {room} y pulsa «Preguntar por WhatsApp».",
   roomBtn="Preguntar por la {room} · {tot} €",
@@ -392,7 +398,6 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .arch img{width:100%;height:100%;object-fit:cover;display:block}
 .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,#000a);pointer-events:none}
 .arch figcaption{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;z-index:2;color:#fff;font:italic 400 1.15rem/1.3 var(--serif);text-shadow:0 1px 8px #0008}
-.stamp{position:absolute;top:2.5rem;right:-1.2rem;z-index:3;width:112px;height:112px;border-radius:50%;background:var(--sand);display:grid;place-items:center;text-align:center;font:500 1rem/1.15 var(--serif);color:var(--green);transform:rotate(10deg);box-shadow:0 8px 20px #0002}
 
 /* modulo */
 .ask{padding:0 6vw;margin-top:-4.3rem;position:relative;z-index:6}
@@ -400,21 +405,29 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .askcard .intro{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 3rem;flex-wrap:wrap;margin-bottom:1.3rem}
 .askcard h2{font-size:1.65rem;font-weight:500;margin:0}
 .askcard .intro p{font-size:.9375rem;color:var(--mute);max-width:34rem;line-height:1.5}
-.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr) auto;gap:.9rem;align-items:start}
-.form.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
-.form.compact .btn{grid-column:1/-1}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);grid-template-areas:"a p ad bi room" "kids kids kids kids kids" "note note note btn btn";gap:.9rem 1rem;align-items:start}
+.form .fa{grid-area:a}.form .fp{grid-area:p}.form .fad{grid-area:ad}.form .fbi{grid-area:bi}.form .room-f{grid-area:room}
+.form .kids{grid-area:kids;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;max-width:42rem}
+.form .kids[hidden]{display:none}
+.form .note{grid-area:note;align-self:center}
+.form .chip{grid-area:chip}
+.form.compact{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a p" "ad bi" "kids kids" "chip chip" "note note" "btn btn"}
 .form label{display:block;font-size:.8125rem;font-weight:600;letter-spacing:.02em;color:var(--mute)}
 .form input,.form select{width:100%;min-width:0;margin-top:.3rem;height:48px;border:1px solid var(--field);background:#fff;padding:0 .7rem;font:inherit;color:var(--ink);border-radius:0}
 .form input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;line-height:48px;text-align:left}
 .form input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .form input[aria-invalid=true]{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
-.form .btn{margin-top:1.55rem;white-space:nowrap}
-.form .err{display:block;min-height:0;font-size:.8125rem;font-weight:600;color:var(--terra);margin-top:.3rem}
+.form .btn{grid-area:btn;justify-self:end;white-space:nowrap}
+.form.compact .btn{justify-self:stretch}
+.form .err{display:block;font-size:.8125rem;font-weight:600;color:var(--terra);margin-top:.3rem}
 .form .err:empty{display:none}
-.form .ages{grid-column:span 2}
-.form .ages[hidden]{display:none}
-.hint{grid-column:1/-1;font-size:.875rem;color:var(--green);background:#1d3b330f;padding:.6rem .8rem}
+.sum{font-size:.9375rem;font-weight:600;color:var(--green)}
+.sum:empty{display:none}
+.hint{font-size:.875rem;color:var(--green);background:#1d3b330f;padding:.6rem .8rem;margin-top:.4rem}
 .hint:empty{display:none}
+.nodates [data-ask] .i-wa,.nodates .room-ask .i-wa,.room-ask.full .i-wa{display:none}
+.room-ask.full{background:none;color:var(--ink);border:1px solid #2b272166}
+.room-ask.full:hover{background:var(--ink);color:var(--cream)}
 .sent{margin-top:1.2rem;border:1px solid var(--line);background:var(--cream);padding:1.1rem 1.2rem}
 .sent[hidden]{display:none}
 .sent p{font-size:.9375rem}
@@ -449,7 +462,6 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .feat .ph.txt .big{display:block;font:400 5rem/1 var(--serif);font-style:normal;color:var(--terra-l);margin-bottom:.4rem}
 .feat h3{font:500 1.375rem/1.2 var(--serif);color:var(--green);margin:1.1rem 0 .35rem}
 .feat p{font-size:.96875rem;line-height:1.55;color:var(--mute);max-width:26rem}
-.scroll-hint{display:none;font-size:.875rem;color:var(--mute);margin-top:.8rem}
 .prat{list-style:none;padding:2rem 0 0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;border-top:1px solid var(--line)}
 .prat li{display:grid;grid-template-columns:2.6rem 1fr;grid-template-rows:auto 1fr;gap:.15rem .9rem;align-items:start;font-size:.9375rem;line-height:1.45;color:var(--mute)}
 .prat svg{grid-row:span 2;width:2.6rem;height:2.6rem;padding:.55rem;border-radius:50%;background:var(--sand);color:var(--green);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -460,10 +472,12 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .hosts .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
 .hosts h2{color:var(--cream)}
 .hosts p{color:#e4ddcf}
-.hosts .num{display:flex;align-items:baseline;gap:1rem;margin:2rem 0 1.6rem;border-top:1px solid #f7f1e633;padding-top:1.6rem}
+.hosts .num{display:flex;align-items:baseline;gap:1rem;margin:2rem 0 0;border-top:1px solid #f7f1e633;padding-top:1.6rem}
+.hosts .q{margin-top:2.2rem}
 .hosts .num strong{font:400 4.5rem/1 var(--serif);color:var(--terra-l)}
 .hosts .num span{font:italic 400 1.2rem/1.35 var(--serif);max-width:16rem}
 .hosts blockquote{font:400 1.25rem/1.45 var(--serif);color:var(--cream)}
+.hosts .q blockquote::before{content:"“";display:block;font:400 3rem/.6 var(--serif);color:var(--terra-l);margin-bottom:.6rem}
 .hosts figcaption{font-size:.875rem;color:#cfc6b6;margin-top:.6rem}
 .hosts .photo img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;border-radius:0 220px 0 0;display:block}
 
@@ -475,6 +489,11 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .temi ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem 2rem}
 .temi li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.6rem 0}
 .temi li b{font-variant-numeric:tabular-nums lining-nums;color:var(--green)}
+.cats{grid-column:2}
+.cats h3{font:600 .9375rem/1.3 var(--sans);color:var(--mute);margin-bottom:.8rem}
+.cats ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem 2rem}
+.cats li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.9375rem}
+.cats li b{font-variant-numeric:tabular-nums lining-nums}
 .rev-note{grid-column:1/-1;font-size:.9375rem;color:var(--mute)}
 .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:3rem}
 .quotes figure{background:var(--paper);padding:1.8rem;border:1px solid var(--line);display:flex;flex-direction:column}
@@ -547,8 +566,7 @@ footer .legal{max-width:1160px;margin:3rem auto 0;border-top:1px solid var(--lin
 footer .legal a{display:inline-block;padding:.4rem 0}
 
 /* bottoni fissi */
-.float{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;box-shadow:0 10px 24px #0003;transition:opacity .25s,transform .25s}
-.float{transition:opacity .25s,transform .25s,visibility .25s}
+.float{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;box-shadow:0 10px 24px #0003;transition:opacity .25s,transform .25s,visibility .25s}
 .float.off{opacity:0;transform:translateY(1rem);pointer-events:none;visibility:hidden}
 .skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--green);color:var(--cream);padding:.7rem 1rem;font-weight:600}
 .skip:focus{top:1rem}
@@ -571,13 +589,9 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  header.open nav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:.5rem 6vw 1.2rem;box-shadow:0 14px 30px #0003}
  header.open nav a{padding:.95rem 0;min-height:48px;border-bottom:1px solid var(--line);font-size:1.05rem}
  header.open nav a.cta{margin-top:.8rem;text-align:center;border:0}
- .form{grid-template-columns:repeat(3,minmax(0,1fr))}
- .form .btn{grid-column:span 1}
- .feat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,46%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;margin-right:-6vw;padding-right:6vw}
- .feat article{scroll-snap-align:start}
- .scroll-hint{display:block}
+ .form{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a p ad" "bi room room" "kids kids kids" "note note btn"}
  .prat{grid-template-columns:1fr 1fr}
- .temi ul{grid-template-columns:1fr 1fr}
+ .temi ul,.cats ul{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
  .rooms{grid-template-columns:1fr}
@@ -592,12 +606,11 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .head-row p{justify-self:start}
  .archwrap{order:-1}
  .arch{aspect-ratio:4/3.4;max-height:520px}
- .stamp{right:.4rem;top:auto;bottom:-1.6rem;width:92px;height:92px;font-size:.875rem}
  .ask{margin-top:0}
  .rooms-s{padding-top:4.2rem}
- .form{grid-template-columns:1fr 1fr}
- .form .btn,.form .room-f{grid-column:1/-1}
- .form .ages{grid-column:1/-1}
+ .form{grid-template-columns:1fr 1fr;grid-template-areas:"a p" "ad bi" "kids kids" "room room" "note note" "btn btn"}
+ .form .btn{justify-self:stretch}
+ .feat{gap:1rem}
  .quotes,.trips{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr}
  .hosts .photo{order:-1}
@@ -611,10 +624,10 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .feat{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;margin-right:0;padding-right:0;gap:2.2rem}
  .feat .ph{aspect-ratio:4/3}
  .feat .ph.txt .big{font-size:4rem}
- .scroll-hint{display:none}
- .temi ul{grid-template-columns:1fr}
+ .temi ul,.cats ul{grid-template-columns:1fr}
+ .cats{grid-column:auto}
 }
-@media(max-width:430px){.form label.dt{grid-column:1/-1}.prat{grid-template-columns:1fr}}
+@media(max-width:430px){.form{grid-template-areas:"a a" "p p" "ad bi" "kids kids" "room room" "note note" "btn btn"}.form.compact{grid-template-areas:"a a" "p p" "ad bi" "kids kids" "chip chip" "note note" "btn btn"}.prat{grid-template-columns:1fr}}
 @media(max-width:760px){
  .float{display:none}
  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 2fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid #1d3b3326;transition:transform .25s}
@@ -637,18 +650,18 @@ def form_html(t, fid, compact=False):
     bi = ''.join(f'<option{" selected" if n == 0 else ""}>{n}</option>' for n in range(0, 5))
     p = fid
     out = [f'<form class="form{" compact" if compact else ""}" id="{fid}" novalidate>',
-           f'<label class="dt">{t["f_a"]}<input type="date" name="a" required aria-describedby="{p}-ea"><span class="err" id="{p}-ea" aria-live="polite"></span></label>',
-           f'<label class="dt">{t["f_p"]}<input type="date" name="p" required aria-describedby="{p}-ep"><span class="err" id="{p}-ep" aria-live="polite"></span></label>',
-           f'<label>{t["f_ad"]}<select name="ad">{ad}</select></label>',
-           f'<label>{t["f_bi"]}<select name="bi">{bi}</select></label>',
-           f'<label class="ages" hidden>{t["f_age"]}<input type="text" name="age" placeholder="{t["f_age_ph"]}" autocomplete="off"></label>']
+           f'<label class="fa">{t["f_a"]}<input type="date" name="a" required aria-describedby="{p}-ea"><span class="err" id="{p}-ea" aria-live="polite"></span></label>',
+           f'<label class="fp">{t["f_p"]}<input type="date" name="p" required aria-describedby="{p}-ep"><span class="err" id="{p}-ep" aria-live="polite"></span></label>',
+           f'<label class="fad">{t["f_ad"]}<select name="ad">{ad}</select></label>',
+           f'<label class="fbi">{t["f_bi"]}<select name="bi">{bi}</select></label>',
+           f'<div class="kids" hidden><label>{t["f_age"]}<input type="text" name="age" placeholder="{t["f_age_ph"]}" autocomplete="off"></label><label>{t["f_cot"]}<select name="cot"><option>0</option><option>1</option><option>2</option></select></label></div>']
     if not compact:
         rooms = ''.join(f'<option value="{r[0]}">{r[1]}</option>' for r in t['rooms'])
         out.append(f'<label class="room-f">{t["f_room"]}<select name="room"><option value="">{t["room_any"]}</option>{rooms}</select></label>')
     else:
         out.append(f'<p class="chip" hidden><span></span><button type="button" aria-label="{t["js"]["room_x"]}">×</button></p>')
-    out.append(f'<button class="btn" type="submit">{ICON_WA}{t["ask"]}</button>')
-    out.append('<p class="hint" aria-live="polite"></p>')
+    out.append('<div class="note"><p class="sum"></p><p class="hint"></p></div>')
+    out.append(f'<button class="btn" type="submit">{ICON_WA}<span class="sublbl">{t["ask"]}</span></button>')
     out.append('</form>')
     out.append(f'<div class="sent" hidden aria-live="polite"><p class="sent-h"></p><blockquote></blockquote><p class="alt"><span class="sent-no"></span><button type="button" class="copy"></button><a class="tel" href="#"></a><a class="mail" href="#"></a></p></div>')
     return '\n'.join(out)
@@ -663,7 +676,7 @@ def page(lang):
         cap = CAP[rid]
         rooms.append(f'<article class="room" id="room-{rid}"><button type="button" class="room-photo" aria-label="{t["open_photo"]}: {esc(nome)}"><img src="{img(foto)}" alt="{esc(alt)}" width="700" height="500" loading="lazy"></button>'
                      f'<div class="room-body"><h3>{nome}</h3><p class="room-meta">{meta}</p><p>{d}</p>'
-                     f'<p class="room-price"><strong>€{prezzo}</strong> {t["per_room"]}</p><p class="room-total" aria-live="polite"></p>'
+                     f'<p class="room-price"><strong>€{prezzo}</strong> {t["per_room"]}</p><p class="room-total"></p>'
                      f'<button type="button" class="btn room-ask" data-room="{rid}" data-name="{esc(nome)}" data-short="{esc(corto)}" data-price="{prezzo}" data-cap="{cap}">{ICON_WA}<span class="lbl">{t["js"]["pick"]}</span></button></div></article>')
     if lang == 'es':
         rooms = [r.replace('<strong>€100</strong>', '<strong>100 €</strong>').replace('<strong>€115</strong>', '<strong>115 €</strong>').replace('<strong>€130</strong>', '<strong>130 €</strong>') for r in rooms]
@@ -708,11 +721,11 @@ def page(lang):
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
 </head>
-<body>
+<body class="nodates">
 <a class="skip" href="#richiesta">{t['js']['skip']}</a>
 <div class="top"><span>{t['top_l']}</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a>{t['langs']}</span></div>
 <header>
-<a class="logo" href="#top"><img src="{b}shared/img/logo-verde.png" alt="" width="360" height="285"><b>Il Podere</b><span class="sr">{t['logo_sr']}</span></a>
+<a class="logo" href="#top" aria-label="{t['logo_sr']}"><img src="{b}shared/img/logo-verde.png" alt="" width="360" height="285"><b>Il Podere</b></a>
 <nav id="site-nav" aria-label="{t['nav_lbl']}">
 <a href="#camere">{t['nav_rooms']}</a><a href="#servizi">{t['nav_serv']}</a><a href="#ospiti">{t['nav_rev']}</a>
 <span class="gap" aria-hidden="true"></span>
@@ -729,7 +742,7 @@ def page(lang):
 <p class="lead2">{t['lead2']}</p>
 <p class="from-price">{t['price_line']}</p>
 <div class="acts"><a class="btn" href="#richiesta" data-ask>{ICON_WA}<span class="lbl">{t['js']['pick']}</span></a><a class="more" href="#camere">{t['see_rooms']} ↓</a></div>
-<p class="seal"><span class="n">{'4.85' if t['dec'] == '.' else '4,85'}</span><span><b>Airbnb</b>{t['seal_sub']}</span></p>
+<p class="seal"><span class="n">{'4.85' if t['dec'] == '.' else '4,85'}</span><span><b>{t['seal_b']}</b>{t['seal_sub']}</span></p>
 </div>
 <div class="archwrap">
 <figure class="arch"><img fetchpriority="high" src="{img('hp03')}" alt="{esc(t['hero_alt'])}" width="700" height="500"><figcaption>{t['hero_cap']}</figcaption></figure>
@@ -751,8 +764,7 @@ def page(lang):
 
 <section class="serv" id="servizi"><div class="wrap">
 <div class="head-row"><h2>{t['serv_h']}</h2></div>
-<div class="feat" tabindex="0" role="region" aria-label="{t['serv_h']}">{''.join(feat)}</div>
-<p class="scroll-hint" aria-hidden="true">{t['scroll_hint']}</p>
+<div class="feat">{''.join(feat)}</div>
 <ul class="prat" aria-label="{t['prat_lbl']}">{prat}</ul>
 </div></section>
 
@@ -760,7 +772,8 @@ def page(lang):
 <div>
 <h2>{t['host_h']}</h2>
 <p>{t['host_p']}</p>
-<figure><blockquote>{t['host_q']}</blockquote><figcaption>{t['host_who']}</figcaption></figure>
+<p class="num"><strong>104</strong><span>{t['host_big']}</span></p>
+<figure class="q"><blockquote>{t['host_q']}</blockquote><figcaption>{t['host_who']}</figcaption></figure>
 </div>
 <div class="photo"><img src="{img('hp07')}" alt="{esc(t['host_alt'])}" width="700" height="500" loading="lazy"></div>
 </div></section>
@@ -770,7 +783,8 @@ def page(lang):
 <div class="rev-top">
 <div class="rev-score"><strong>{'4.85' if t['dec'] == '.' else '4,85'}</strong><span>{t['rev_score_sub']}</span></div>
 <div class="temi"><h3>{t['rev_top']}</h3><ul>{temi}</ul></div>
-<p class="rev-note">{t['rev_cat']} {t['rev_booking']}</p>
+<div class="cats"><h3>{t['rev_cat'].split(': ',1)[0]}</h3><ul>{''.join('<li>'+x.rsplit(' ',1)[0]+'<b>'+x.rsplit(' ',1)[1]+'</b></li>' for x in t['rev_cat'].split(': ',1)[1].rstrip('.').split(' · '))}</ul></div>
+<p class="rev-note">{t['rev_booking']}</p>
 </div>
 <div class="quotes">{quotes}</div>
 <p class="rev-all"><a href="{AIRBNB}" target="_blank" rel="noopener">{t['rev_all']} →</a></p>
@@ -784,9 +798,8 @@ def page(lang):
 <section class="trani" id="trani"><div class="wrap">
 <div class="head-row"><h2>{t['trani_h']}</h2><p>{t['trani_p']}</p></div>
 <div class="trips">
-<div><h3>{t['near_h']}</h3><ul>{near}</ul></div>
+<div><h3>{t['near_h']}</h3><ul>{near}</ul><p class="trips-note">{t['trips_note']}</p></div>
 <div><h3>{t['trips_h']}</h3><ul>{trips}</ul></div>
-<p class="trips-note">{t['trips_note']}</p>
 </div>
 <div class="where">
 <div class="map" id="map"><div><button type="button" class="btn ghost" id="map-btn">{t['map_btn']}</button><p>{t['map_note']}</p></div></div>
@@ -809,7 +822,7 @@ def page(lang):
 <div class="ccard"><h3>Il Podere · Trani</h3><dl>
 <div><dt>{t['ct_phone']}</dt><dd><a href="tel:+393394370387">+39 339 437 0387</a></dd></div>
 <div><dt>{t['ct_mail']}</dt><dd><a href="mailto:ilpoderetrani@gmail.com">ilpoderetrani@gmail.com</a></dd></div>
-<div><dt>{t['addr_h']}</dt><dd>Via Lama delle Campane, 8 · 76125 Trani (BT)</dd></div>
+<div><dt>{t['addr_h']}</dt><dd>Via Lama delle Campane,&nbsp;8 · 76125&nbsp;Trani&nbsp;(BT)</dd></div>
 </dl></div>
 </div></section>
 </main>
@@ -823,8 +836,8 @@ def page(lang):
 </footer>
 
 <div class="float off" id="float"><a class="btn" href="#richiesta" data-ask>{ICON_WA}<span class="lbl">{t['js']['pick']}</span></a></div>
-<nav class="mbar" id="mbar" aria-label="WhatsApp"><a class="call" href="tel:+393394370387">{t['call']}</a><button type="button" data-ask>{ICON_WA}<span class="lbl">{t['js']['pick']}</span></button></nav>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{t['lb_lbl']}" hidden><button type="button" class="x" aria-label="{t['lb_close']}">×</button><div class="bar"><button type="button" class="pv" aria-label="{t['lb_prev']}">‹</button><span class="ct"></span><span class="cap"></span><button type="button" class="nx" aria-label="{t['lb_next']}">›</button></div></div>
+<div class="mbar" id="mbar" role="region" aria-label="{t['js']['contact']}"><a class="call" href="tel:+393394370387">{t['call']}</a><button type="button" data-ask>{ICON_WA}<span class="lbl">{t['js']['pick']}</span></button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{t['lb_lbl']}" hidden><button type="button" class="x" aria-label="{t['lb_close']}">×</button><div class="bar" aria-live="polite"><button type="button" class="pv" aria-label="{t['lb_prev']}">‹</button><span class="ct"></span><span class="cap"></span><button type="button" class="nx" aria-label="{t['lb_next']}">›</button></div></div>
 
 <script src="{b}shared/data.js"></script>
 <script>
@@ -851,7 +864,8 @@ JS = r"""(function(){
   const long=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,{day:'numeric',month:'long',year:'numeric'});
   const NB=' ';
   const short=(a,p)=>{const o={day:'numeric',month:'short'};const f=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,o).replace(/ /g,NB);return f(a)+NB+'–'+NB+f(p)};
-  const nf=n=>n.toLocaleString(T.locale);
+  const nf=n=>n.toLocaleString(T.locale,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+  const TAX=1.5;
 
   /* menu */
   const header=document.querySelector('header'),tog=header.querySelector('.nav-toggle');
@@ -865,27 +879,35 @@ JS = r"""(function(){
   const main=document.getElementById('ask-form');
   const roomBtns=[...document.querySelectorAll('.room-ask')];
   const ROOMS=Object.fromEntries(roomBtns.map(b=>[b.dataset.room,{name:b.dataset.name,short:b.dataset.short,price:+b.dataset.price,cap:+b.dataset.cap}]));
-  const state={a:'',p:'',ad:'2',bi:'0',room:'',age:''};
-  let nights=1;
+  const F=['a','p','ad','bi','cot','room','age'];
+  const state={a:'',p:'',ad:'2',bi:'0',cot:'0',room:'',age:''};
+  let nights=1,note='',live=main;
   const hasDates=()=>state.a&&state.p&&state.p>state.a&&state.a>=oggi;
-  const guests=()=>+state.ad+ +state.bi;
+  const guests=()=>+state.ad+ +state.bi- +state.cot;
+  const best=()=>Object.keys(ROOMS).find(fits)||'';
+  const minPrice=Math.min(...Object.values(ROOMS).map(R=>R.price));
   const fits=id=>!id||ROOMS[id].cap>=guests();
-  function capNote(){
-    const n=guests();
-    if(n>4)return T.hintBig;
-    if(state.room&&!fits(state.room)){const best=Object.keys(ROOMS).find(fits);return fill(T.cap,{room:ROOMS[state.room].name,cap:ROOMS[state.room].cap,n,best:best?ROOMS[best].name:''})}
-    return '';
-  }
-  function sync(from,user){
-    ['a','p','ad','bi','room','age'].forEach(k=>{if(from&&from[k])state[k]=from[k].value});
-    if(state.a&&state.p&&state.p<=state.a){state.p=addDay(state.a,nights)}
+  function sync(from,user,changed){
+    const prevA=state.a;
+    if(from)F.forEach(k=>{if(from[k])state[k]=from[k].value});
+    if(changed==='a'&&state.a){
+      if(prevA&&state.p&&state.p>prevA)state.p=addDay(state.a,diff(prevA,state.p));
+      else if(!state.p||state.p<=state.a)state.p=addDay(state.a,nights);
+    }
+    if(state.a&&state.p&&state.p<=state.a)state.p=addDay(state.a,nights);
     if(state.a&&state.p&&state.p>state.a)nights=diff(state.a,state.p);
+    if(+state.cot>+state.bi)state.cot=state.bi;
+    if(user&&(changed==='room'||changed==='a'||changed==='p'))note='';
+    if(state.room&&!fits(state.room)){const b=best();note=b?fill(T.switched,{n:guests(),room:ROOMS[b].name}):'';state.room=b}
+    const hint=guests()>4?T.hintBig:note;
     forms.forEach(f=>{
-      ['a','p','ad','bi','room','age'].forEach(k=>{if(f[k]&&f[k]!==document.activeElement)f[k].value=state[k]});
+      F.forEach(k=>{if(f[k]&&f[k]!==document.activeElement)f[k].value=state[k]});
       if(f.a===document.activeElement&&f.p.value!==state.p)f.p.value=state.p;
       f.p.min=state.a?addDay(state.a,1):addDay(oggi,1);
-      const ages=f.querySelector('.ages');if(ages)ages.hidden=!(+state.bi>0);
-      f.querySelector('.hint').textContent=capNote();
+      f.querySelector('.kids').hidden=!(+state.bi>0);
+      [...f.cot.options].forEach(o=>o.disabled=+o.value>+state.bi);
+      f.querySelector('.hint').textContent=hint;
+      const nt=f.querySelector('.note');if(f===live)nt.setAttribute('aria-live','polite');else nt.removeAttribute('aria-live');
       const chip=f.querySelector('.chip');if(chip){chip.hidden=!state.room;if(state.room)chip.querySelector('span').textContent=ROOMS[state.room].name}
       if(user){const box=f.nextElementSibling;if(box&&box.classList.contains('sent'))box.hidden=true}
     });
@@ -894,8 +916,8 @@ JS = r"""(function(){
   }
   forms.forEach(f=>{
     f.a.min=oggi;f.p.min=addDay(oggi,1);
-    f.addEventListener('input',()=>{sync(f,true);clearErr(f)});
-    f.addEventListener('change',()=>sync(f,true));
+    f.addEventListener('input',e=>{live=f;sync(f,true,e.target.name);clearErr(f)});
+    f.addEventListener('change',e=>{live=f;sync(f,true,e.target.name)});
     f.addEventListener('submit',e=>{e.preventDefault();send(f)});
     const chip=f.querySelector('.chip');if(chip)chip.querySelector('button').onclick=()=>{state.room='';sync(null,true)};
   });
@@ -912,7 +934,8 @@ JS = r"""(function(){
   }
   function message(){
     const a=+state.ad,b=+state.bi;
-    const osp=`${a} ${T.adulti[a===1?0:1]}`+(b?` ${T.e} ${b} ${T.bambini[b===1?0:1]}`:'');
+    const c=+state.cot;
+    const osp=`${a} ${T.adulti[a===1?0:1]}`+(b?` ${T.e} ${b} ${T.bambini[b===1?0:1]}`+(c?fill(T.msgCot,{c}):''):'');
     const R=state.room&&fits(state.room)?ROOMS[state.room]:null;
     const n=diff(state.a,state.p);
     return fill(T.msg,{da:long(state.a),a:long(state.p),osp,room:R?fill(T.msgRoom,{room:R.name,n,tot:nf(R.price*n)}):'',ages:(b&&state.age.trim())?fill(T.msgAges,{ages:state.age.trim()}):''});
@@ -944,17 +967,27 @@ JS = r"""(function(){
   document.querySelectorAll('[data-ask]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(hasDates())send(main,true);else goForm()}));
   roomBtns.forEach(bt=>bt.addEventListener('click',()=>{
     const id=bt.dataset.room;
+    if(!fits(id)){const b=best();if(b){const t=document.getElementById('room-'+b);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>t.querySelector('.room-ask').focus({preventScroll:true}),350)}else goForm();return}
     if(hasDates()&&fits(id)){state.room=id;sync(null);send(main,true)}else goForm(id);
   }));
   function updLabels(){
-    const ok=hasDates(), n=ok?diff(state.a,state.p):0;
+    const ok=hasDates(), n=ok?diff(state.a,state.p):0, nn=T.nights[n===1?0:1], tax=nf(+state.ad*n*TAX), b=best();
+    document.body.classList.toggle('nodates',!ok);
     document.querySelectorAll('[data-ask] .lbl').forEach(l=>l.textContent=ok?T.ask:T.pick);
     roomBtns.forEach(bt=>{
-      const R=ROOMS[bt.dataset.room],tot=document.querySelector(`#room-${bt.dataset.room} .room-total`);
-      if(ok&&fits(bt.dataset.room)){bt.querySelector('.lbl').textContent=fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)});tot.textContent=fill(T.total,{n,nn:T.nights[n===1?0:1],range:short(state.a,state.p),tot:nf(R.price*n)})}
+      const id=bt.dataset.room,R=ROOMS[id],tot=document.querySelector(`#room-${id} .room-total`);
+      bt.classList.toggle('full',!fits(id));
+      if(!fits(id)){bt.querySelector('.lbl').textContent=fill(T.upTo,{cap:R.cap});tot.textContent=ok&&b?fill(T.forN,{n:guests(),room:ROOMS[b].name,tot:nf(ROOMS[b].price*n)}):''}
+      else if(ok){bt.querySelector('.lbl').textContent=fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)});tot.textContent=fill(T.total,{n,nn,range:short(state.a,state.p),tot:nf(R.price*n),tax})}
       else{bt.querySelector('.lbl').textContent=T.pick;tot.textContent=''}
     });
+    forms.forEach(f=>{
+      const R=state.room?ROOMS[state.room]:null;
+      f.querySelector('.sum').textContent=!ok?'':R?fill(T.sumRoom,{room:R.name,n,nn,tot:nf(R.price*n),tax}):fill(T.sumAny,{n,nn,tot:nf(minPrice*n),tax});
+      f.querySelector('.sublbl').textContent=ok&&R?fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)}):T.ask;
+    });
   }
+
 
   /* bottoni fissi: spariscono vicino ai moduli */
   const fl=document.getElementById('float'),mb=document.getElementById('mbar');
@@ -969,7 +1002,7 @@ JS = r"""(function(){
   const lb=document.getElementById('lb'),ct=lb.querySelector('.ct'),cap=lb.querySelector('.cap'),lbImg=document.createElement('img');lb.insertBefore(lbImg,lb.querySelector('.bar'));
   const items=[...document.querySelectorAll('#gal img'),...document.querySelectorAll('.room-photo img')];
   let cur=0,back=null;
-  function show(n){cur=(n+items.length)%items.length;lbImg.src=items[cur].src;lbImg.alt=items[cur].alt;ct.textContent=`${cur+1} / ${items.length}`;cap.textContent=items[cur].alt}
+  function show(n){cur=(n+items.length)%items.length;lbImg.src=items[cur].src;lbImg.alt='';ct.textContent=`${cur+1} / ${items.length}`;cap.textContent=items[cur].alt}
   function lbOpen(n,from){back=from;show(n);lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
   function lbClose(){lb.hidden=true;document.body.style.overflow='';back&&back.focus()}
   items.forEach((im,k)=>im.parentElement.addEventListener('click',()=>lbOpen(k,im.parentElement)));
@@ -984,7 +1017,7 @@ JS = r"""(function(){
   /* mappa solo su richiesta */
   document.getElementById('map-btn').onclick=()=>{
     const m=document.getElementById('map');
-    m.innerHTML=`<iframe title="${T.mapTitle}" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${T.mapQ}&hl=${T.mapHl}&z=14&output=embed"></iframe>`;
+    m.innerHTML=`<iframe title="${T.mapTitle}" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${T.mapQ}&hl=${T.mapHl}&z=14&output=embed"></iframe>`;
     m.style.padding='0';
     m.querySelector('iframe').focus();
   };

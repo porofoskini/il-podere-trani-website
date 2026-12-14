@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.ilpoderetrani.com/proposta-i/">
 <link rel="alternate" hreflang="en" href="https://www.ilpoderetrani.com/proposta-i/en/">
 <link rel="alternate" hreflang="es" href="https://www.ilpoderetrani.com/proposta-i/es/">
-<meta name="description" content="Il Podere: B&amp;B on a country estate 3 minutes from Trani's centre, with pool, garden and breakfast. €100 per room per night, all year round. Ask on WhatsApp.">
+<meta name="description" content="Il Podere: B&amp;B on a country estate 3 minutes from Trani's centre, with pool, garden and breakfast. From €100 per room per night, all year round. Ask on WhatsApp.">
 <link rel="preload" as="image" href="../../shared/img/hp/hp03.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../../shared/fonts/newsreader-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../shared/fonts/source-sans-3-latin.woff2" crossorigin>
@@ -89,7 +89,6 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .arch img{width:100%;height:100%;object-fit:cover;display:block}
 .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,#000a);pointer-events:none}
 .arch figcaption{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;z-index:2;color:#fff;font:italic 400 1.15rem/1.3 var(--serif);text-shadow:0 1px 8px #0008}
-.stamp{position:absolute;top:2.5rem;right:-1.2rem;z-index:3;width:112px;height:112px;border-radius:50%;background:var(--sand);display:grid;place-items:center;text-align:center;font:500 1rem/1.15 var(--serif);color:var(--green);transform:rotate(10deg);box-shadow:0 8px 20px #0002}
 
 /* modulo */
 .ask{padding:0 6vw;margin-top:-4.3rem;position:relative;z-index:6}
@@ -97,21 +96,29 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .askcard .intro{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 3rem;flex-wrap:wrap;margin-bottom:1.3rem}
 .askcard h2{font-size:1.65rem;font-weight:500;margin:0}
 .askcard .intro p{font-size:.9375rem;color:var(--mute);max-width:34rem;line-height:1.5}
-.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr) auto;gap:.9rem;align-items:start}
-.form.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
-.form.compact .btn{grid-column:1/-1}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);grid-template-areas:"a p ad bi room" "kids kids kids kids kids" "note note note btn btn";gap:.9rem 1rem;align-items:start}
+.form .fa{grid-area:a}.form .fp{grid-area:p}.form .fad{grid-area:ad}.form .fbi{grid-area:bi}.form .room-f{grid-area:room}
+.form .kids{grid-area:kids;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;max-width:42rem}
+.form .kids[hidden]{display:none}
+.form .note{grid-area:note;align-self:center}
+.form .chip{grid-area:chip}
+.form.compact{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a p" "ad bi" "kids kids" "chip chip" "note note" "btn btn"}
 .form label{display:block;font-size:.8125rem;font-weight:600;letter-spacing:.02em;color:var(--mute)}
 .form input,.form select{width:100%;min-width:0;margin-top:.3rem;height:48px;border:1px solid var(--field);background:#fff;padding:0 .7rem;font:inherit;color:var(--ink);border-radius:0}
 .form input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;line-height:48px;text-align:left}
 .form input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .form input[aria-invalid=true]{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
-.form .btn{margin-top:1.55rem;white-space:nowrap}
-.form .err{display:block;min-height:0;font-size:.8125rem;font-weight:600;color:var(--terra);margin-top:.3rem}
+.form .btn{grid-area:btn;justify-self:end;white-space:nowrap}
+.form.compact .btn{justify-self:stretch}
+.form .err{display:block;font-size:.8125rem;font-weight:600;color:var(--terra);margin-top:.3rem}
 .form .err:empty{display:none}
-.form .ages{grid-column:span 2}
-.form .ages[hidden]{display:none}
-.hint{grid-column:1/-1;font-size:.875rem;color:var(--green);background:#1d3b330f;padding:.6rem .8rem}
+.sum{font-size:.9375rem;font-weight:600;color:var(--green)}
+.sum:empty{display:none}
+.hint{font-size:.875rem;color:var(--green);background:#1d3b330f;padding:.6rem .8rem;margin-top:.4rem}
 .hint:empty{display:none}
+.nodates [data-ask] .i-wa,.nodates .room-ask .i-wa,.room-ask.full .i-wa{display:none}
+.room-ask.full{background:none;color:var(--ink);border:1px solid #2b272166}
+.room-ask.full:hover{background:var(--ink);color:var(--cream)}
 .sent{margin-top:1.2rem;border:1px solid var(--line);background:var(--cream);padding:1.1rem 1.2rem}
 .sent[hidden]{display:none}
 .sent p{font-size:.9375rem}
@@ -146,7 +153,6 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .feat .ph.txt .big{display:block;font:400 5rem/1 var(--serif);font-style:normal;color:var(--terra-l);margin-bottom:.4rem}
 .feat h3{font:500 1.375rem/1.2 var(--serif);color:var(--green);margin:1.1rem 0 .35rem}
 .feat p{font-size:.96875rem;line-height:1.55;color:var(--mute);max-width:26rem}
-.scroll-hint{display:none;font-size:.875rem;color:var(--mute);margin-top:.8rem}
 .prat{list-style:none;padding:2rem 0 0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;border-top:1px solid var(--line)}
 .prat li{display:grid;grid-template-columns:2.6rem 1fr;grid-template-rows:auto 1fr;gap:.15rem .9rem;align-items:start;font-size:.9375rem;line-height:1.45;color:var(--mute)}
 .prat svg{grid-row:span 2;width:2.6rem;height:2.6rem;padding:.55rem;border-radius:50%;background:var(--sand);color:var(--green);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -157,10 +163,12 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .hosts .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
 .hosts h2{color:var(--cream)}
 .hosts p{color:#e4ddcf}
-.hosts .num{display:flex;align-items:baseline;gap:1rem;margin:2rem 0 1.6rem;border-top:1px solid #f7f1e633;padding-top:1.6rem}
+.hosts .num{display:flex;align-items:baseline;gap:1rem;margin:2rem 0 0;border-top:1px solid #f7f1e633;padding-top:1.6rem}
+.hosts .q{margin-top:2.2rem}
 .hosts .num strong{font:400 4.5rem/1 var(--serif);color:var(--terra-l)}
 .hosts .num span{font:italic 400 1.2rem/1.35 var(--serif);max-width:16rem}
 .hosts blockquote{font:400 1.25rem/1.45 var(--serif);color:var(--cream)}
+.hosts .q blockquote::before{content:"“";display:block;font:400 3rem/.6 var(--serif);color:var(--terra-l);margin-bottom:.6rem}
 .hosts figcaption{font-size:.875rem;color:#cfc6b6;margin-top:.6rem}
 .hosts .photo img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;border-radius:0 220px 0 0;display:block}
 
@@ -172,6 +180,11 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .temi ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem 2rem}
 .temi li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.6rem 0}
 .temi li b{font-variant-numeric:tabular-nums lining-nums;color:var(--green)}
+.cats{grid-column:2}
+.cats h3{font:600 .9375rem/1.3 var(--sans);color:var(--mute);margin-bottom:.8rem}
+.cats ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem 2rem}
+.cats li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.9375rem}
+.cats li b{font-variant-numeric:tabular-nums lining-nums}
 .rev-note{grid-column:1/-1;font-size:.9375rem;color:var(--mute)}
 .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:3rem}
 .quotes figure{background:var(--paper);padding:1.8rem;border:1px solid var(--line);display:flex;flex-direction:column}
@@ -244,8 +257,7 @@ footer .legal{max-width:1160px;margin:3rem auto 0;border-top:1px solid var(--lin
 footer .legal a{display:inline-block;padding:.4rem 0}
 
 /* bottoni fissi */
-.float{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;box-shadow:0 10px 24px #0003;transition:opacity .25s,transform .25s}
-.float{transition:opacity .25s,transform .25s,visibility .25s}
+.float{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;box-shadow:0 10px 24px #0003;transition:opacity .25s,transform .25s,visibility .25s}
 .float.off{opacity:0;transform:translateY(1rem);pointer-events:none;visibility:hidden}
 .skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--green);color:var(--cream);padding:.7rem 1rem;font-weight:600}
 .skip:focus{top:1rem}
@@ -268,13 +280,9 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  header.open nav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:.5rem 6vw 1.2rem;box-shadow:0 14px 30px #0003}
  header.open nav a{padding:.95rem 0;min-height:48px;border-bottom:1px solid var(--line);font-size:1.05rem}
  header.open nav a.cta{margin-top:.8rem;text-align:center;border:0}
- .form{grid-template-columns:repeat(3,minmax(0,1fr))}
- .form .btn{grid-column:span 1}
- .feat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,46%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;margin-right:-6vw;padding-right:6vw}
- .feat article{scroll-snap-align:start}
- .scroll-hint{display:block}
+ .form{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a p ad" "bi room room" "kids kids kids" "note note btn"}
  .prat{grid-template-columns:1fr 1fr}
- .temi ul{grid-template-columns:1fr 1fr}
+ .temi ul,.cats ul{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
  .rooms{grid-template-columns:1fr}
@@ -289,12 +297,11 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .head-row p{justify-self:start}
  .archwrap{order:-1}
  .arch{aspect-ratio:4/3.4;max-height:520px}
- .stamp{right:.4rem;top:auto;bottom:-1.6rem;width:92px;height:92px;font-size:.875rem}
  .ask{margin-top:0}
  .rooms-s{padding-top:4.2rem}
- .form{grid-template-columns:1fr 1fr}
- .form .btn,.form .room-f{grid-column:1/-1}
- .form .ages{grid-column:1/-1}
+ .form{grid-template-columns:1fr 1fr;grid-template-areas:"a p" "ad bi" "kids kids" "room room" "note note" "btn btn"}
+ .form .btn{justify-self:stretch}
+ .feat{gap:1rem}
  .quotes,.trips{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr}
  .hosts .photo{order:-1}
@@ -308,10 +315,10 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .feat{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;margin-right:0;padding-right:0;gap:2.2rem}
  .feat .ph{aspect-ratio:4/3}
  .feat .ph.txt .big{font-size:4rem}
- .scroll-hint{display:none}
- .temi ul{grid-template-columns:1fr}
+ .temi ul,.cats ul{grid-template-columns:1fr}
+ .cats{grid-column:auto}
 }
-@media(max-width:430px){.form label.dt{grid-column:1/-1}.prat{grid-template-columns:1fr}}
+@media(max-width:430px){.form{grid-template-areas:"a a" "p p" "ad bi" "kids kids" "room room" "note note" "btn btn"}.form.compact{grid-template-areas:"a a" "p p" "ad bi" "kids kids" "chip chip" "note note" "btn btn"}.prat{grid-template-columns:1fr}}
 @media(max-width:760px){
  .float{display:none}
  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 2fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid #1d3b3326;transition:transform .25s}
@@ -383,11 +390,11 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 }
 </script>
 </head>
-<body>
-<a class="skip" href="#richiesta">Skip to content</a>
+<body class="nodates">
+<a class="skip" href="#richiesta">Skip to the request form</a>
 <div class="top"><span>Via Lama delle Campane 8 · Trani (BT), Italy</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../es/" hreflang="es" lang="es">Español</a></span></div>
 <header>
-<a class="logo" href="#top"><img src="../../shared/img/logo-verde.png" alt="" width="360" height="285"><b>Il Podere</b><span class="sr">Il Podere, back to top</span></a>
+<a class="logo" href="#top" aria-label="Il Podere, back to top"><img src="../../shared/img/logo-verde.png" alt="" width="360" height="285"><b>Il Podere</b></a>
 <nav id="site-nav" aria-label="Main">
 <a href="#camere">Rooms and prices</a><a href="#servizi">Amenities</a><a href="#ospiti">Reviews</a>
 <span class="gap" aria-hidden="true"></span>
@@ -402,9 +409,9 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <h1>In the countryside,<br>three minutes<br>from <em>Trani.</em></h1>
 <p class="lead">Rooms with private bathroom on a family estate next to a historic villa, with pool, vegetable garden and orchard.</p>
 <p class="lead2">We welcome you ourselves, in person: it's what 104 of 121 guests mention in their reviews.</p>
-<p class="from-price"><b>€<span data-minprice>100</span> per room per night</b>, same price all year round</p>
+<p class="from-price"><b>From €<span data-minprice>100</span> per room per night</b>, same price all year round</p>
 <div class="acts"><a class="btn" href="#richiesta" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></a><a class="more" href="#camere">See the rooms ↓</a></div>
-<p class="seal"><span class="n">4.85</span><span><b>Airbnb</b>out of 5 · 121 reviews</span></p>
+<p class="seal"><span class="n">4.85</span><span><b>out of 5 · Airbnb</b>121 reviews</span></p>
 </div>
 <div class="archwrap">
 <figure class="arch"><img fetchpriority="high" src="../../shared/img/hp/hp03.webp" alt="The pink façade of the historic villa among flowering oleanders" width="700" height="500"><figcaption>The estate's historic villa</figcaption></figure>
@@ -414,14 +421,14 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <section class="ask" id="richiesta" aria-labelledby="ask-t"><div class="askcard">
 <div class="intro"><h2 id="ask-t">Check availability for your dates</h2><p>We reply on WhatsApp, usually the same day. Booking directly with us, you pay no platform service fees and no online payment is needed.</p></div>
 <form class="form" id="ask-form" novalidate>
-<label class="dt">Arrival<input type="date" name="a" required aria-describedby="ask-form-ea"><span class="err" id="ask-form-ea" aria-live="polite"></span></label>
-<label class="dt">Departure<input type="date" name="p" required aria-describedby="ask-form-ep"><span class="err" id="ask-form-ep" aria-live="polite"></span></label>
-<label>Adults<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-<label>Children<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-<label class="ages" hidden>Children's ages<input type="text" name="age" placeholder="e.g. 3 and 7" autocomplete="off"></label>
+<label class="fa">Arrival<input type="date" name="a" required aria-describedby="ask-form-ea"><span class="err" id="ask-form-ea" aria-live="polite"></span></label>
+<label class="fp">Departure<input type="date" name="p" required aria-describedby="ask-form-ep"><span class="err" id="ask-form-ep" aria-live="polite"></span></label>
+<label class="fad">Adults<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label class="fbi">Children<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<div class="kids" hidden><label>Children's ages<input type="text" name="age" placeholder="e.g. 3 and 7" autocomplete="off"></label><label>Of whom in a cot (0–2)<select name="cot"><option>0</option><option>1</option><option>2</option></select></label></div>
 <label class="room-f">Room<select name="room"><option value="">No preference</option><option value="doppia">Double Room</option><option value="tripla">Triple Room</option><option value="quadrupla">Quadruple Room</option></select></label>
-<button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Ask on WhatsApp</button>
-<p class="hint" aria-live="polite"></p>
+<div class="note"><p class="sum"></p><p class="hint"></p></div>
+<button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="sublbl">Ask on WhatsApp</span></button>
 </form>
 <div class="sent" hidden aria-live="polite"><p class="sent-h"></p><blockquote></blockquote><p class="alt"><span class="sent-no"></span><button type="button" class="copy"></button><a class="tel" href="#"></a><a class="mail" href="#"></a></p></div>
 </div></section>
@@ -430,16 +437,15 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <div class="head"><h2>Three rooms, private bathroom, fixed price.</h2>
 <p>The price is per room, not per person, and it's the same all year round, August included. Only the tourist tax is added. Choose your dates: you'll see the total and we'll confirm availability on WhatsApp.</p></div>
 <div class="rooms">
-<article class="room" id="room-doppia"><button type="button" class="room-photo" aria-label="Open photo: Double Room"><img src="../../shared/img/hp/hp14.webp" alt="Double Room: double bed and French window onto the garden" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Double Room</h3><p class="room-meta">2 guests · 1 double bed</p><p>Exposed stone, wooden ceiling and a French window onto the garden. Private bathroom in the room.</p><p class="room-price"><strong>€100</strong> per night, per room</p><p class="room-total" aria-live="polite"></p><button type="button" class="btn room-ask" data-room="doppia" data-name="Double Room" data-short="Double" data-price="100" data-cap="2"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div></article>
-<article class="room" id="room-tripla"><button type="button" class="room-photo" aria-label="Open photo: Triple Room"><img src="../../shared/img/hp/hp09.webp" alt="Triple Room: double bed and single bed, stone wall" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Triple Room</h3><p class="room-meta">3 guests · 1 double + 1 single</p><p>Spacious, with ceiling fan, TV and direct access to the patio.</p><p class="room-price"><strong>€115</strong> per night, per room</p><p class="room-total" aria-live="polite"></p><button type="button" class="btn room-ask" data-room="tripla" data-name="Triple Room" data-short="Triple" data-price="115" data-cap="3"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div></article>
-<article class="room" id="room-quadrupla"><button type="button" class="room-photo" aria-label="Open photo: Quadruple Room"><img src="../../shared/img/hp/hp08.webp" alt="Quadruple Room: several beds and a desk" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Quadruple Room</h3><p class="room-meta">4 guests · 1 double + 2 singles</p><p>Designed for families and small groups, with space and a private bathroom.</p><p class="room-price"><strong>€130</strong> per night, per room</p><p class="room-total" aria-live="polite"></p><button type="button" class="btn room-ask" data-room="quadrupla" data-name="Quadruple Room" data-short="Quadruple" data-price="130" data-cap="4"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div></article>
+<article class="room" id="room-doppia"><button type="button" class="room-photo" aria-label="Open photo: Double Room"><img src="../../shared/img/hp/hp14.webp" alt="Double Room: double bed and French window onto the garden" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Double Room</h3><p class="room-meta">2 guests · 1 double bed</p><p>Exposed stone, wooden ceiling and a French window onto the garden. Private bathroom in the room.</p><p class="room-price"><strong>€100</strong> per night, per room</p><p class="room-total"></p><button type="button" class="btn room-ask" data-room="doppia" data-name="Double Room" data-short="Double" data-price="100" data-cap="2"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div></article>
+<article class="room" id="room-tripla"><button type="button" class="room-photo" aria-label="Open photo: Triple Room"><img src="../../shared/img/hp/hp09.webp" alt="Triple Room: double bed and single bed, stone wall" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Triple Room</h3><p class="room-meta">3 guests · 1 double + 1 single</p><p>Spacious, with ceiling fan, TV and direct access to the patio.</p><p class="room-price"><strong>€115</strong> per night, per room</p><p class="room-total"></p><button type="button" class="btn room-ask" data-room="tripla" data-name="Triple Room" data-short="Triple" data-price="115" data-cap="3"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div></article>
+<article class="room" id="room-quadrupla"><button type="button" class="room-photo" aria-label="Open photo: Quadruple Room"><img src="../../shared/img/hp/hp08.webp" alt="Quadruple Room: several beds and a desk" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Quadruple Room</h3><p class="room-meta">4 guests · 1 double + 2 singles</p><p>Designed for families and small groups, with space and a private bathroom.</p><p class="room-price"><strong>€130</strong> per night, per room</p><p class="room-total"></p><button type="button" class="btn room-ask" data-room="quadrupla" data-name="Quadruple Room" data-short="Quadruple" data-price="130" data-cap="4"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div></article>
 </div>
 </div></section>
 
 <section class="serv" id="servizi"><div class="wrap">
 <div class="head-row"><h2>Pool, garden, breakfast.</h2></div>
-<div class="feat" tabindex="0" role="region" aria-label="Pool, garden, breakfast."><article><div class="ph"><img src="../../shared/img/hp/hp01.webp" alt="The pool lit up in the evening in front of the villa" width="700" height="500" loading="lazy"></div><h3>Swimming pool</h3><p>Shared, with sun loungers and umbrellas, surrounded by the garden.</p></article><article><div class="ph txt"><p><span class="big">39</span>Airbnb reviews mention breakfast as a highlight</p></div><h3>Buffet breakfast</h3><p>Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce and, in season, fruit from the estate.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven lit, with the grill" width="700" height="500" loading="lazy"></div><h3>Garden, vegetable plot and wood-fired oven</h3><p>Barbecue, hammock and produce from the vegetable garden and orchard.</p></article></div>
-<p class="scroll-hint" aria-hidden="true">Swipe to see more →</p>
+<div class="feat"><article><div class="ph"><img src="../../shared/img/hp/hp01.webp" alt="The pool lit up in the evening in front of the villa" width="700" height="500" loading="lazy"></div><h3>Swimming pool</h3><p>Shared, with sun loungers and umbrellas, surrounded by the garden.</p></article><article><div class="ph txt"><p><span class="big">39</span>Airbnb reviews mention breakfast as a highlight</p></div><h3>Buffet breakfast</h3><p>Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce and, in season, fruit from the estate.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven lit, with the grill" width="700" height="500" loading="lazy"></div><h3>Garden, vegetable plot and wood-fired oven</h3><p>Barbecue, hammock and produce from the vegetable garden and orchard.</p></article></div>
 <ul class="prat" aria-label="Practical amenities"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 16.5v-9h3.3a2.7 2.7 0 0 1 0 5.4H9.5"/></svg><b>Free parking</b><span>On the property</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 12.8a8.5 8.5 0 0 1 11.6 0"/><path d="M9.4 16a4 4 0 0 1 5.2 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg><b>Free Wi-Fi</b><span>And a workspace</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h-6M14 6h2.5l-1 3"/></svg><b>Bicycles</b><span>Available to guests</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-11M3 14.5h18v4M21 14.5v-3a2.5 2.5 0 0 0-2.5-2.5H11v5.5"/><circle cx="7" cy="11" r="1.8"/></svg><b>In your room</b><span>Private bathroom, TV, ceiling fan, hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></svg><b>Patio and courtyard</b><span>Outdoor spaces to spend time together</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M9 11v5M15 11v5"/></svg><b>Cot and luggage</b><span>Cot for little ones, luggage storage</span></li></ul>
 </div></section>
 
@@ -447,7 +453,8 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <div>
 <h2>Family hospitality.</h2>
 <p>Il Podere is a family-run farm estate next to a historic villa, among olive trees, vineyards, orchards and oleander-lined paths. We welcome you in person and are happy to share our tips on where to eat and what to see in Trani and the surrounding area.</p>
-<figure><blockquote>The host was incredibly friendly and made us feel welcomed so warmly from the moment we arrived.</blockquote><figcaption>Aleksandra · Airbnb, July 2026</figcaption></figure>
+<p class="num"><strong>104</strong><span>of 121 guests mention the hospitality in their reviews</span></p>
+<figure class="q"><blockquote>The host was incredibly friendly and made us feel welcomed so warmly from the moment we arrived.</blockquote><figcaption>Aleksandra · Airbnb, July 2026</figcaption></figure>
 </div>
 <div class="photo"><img src="../../shared/img/hp/hp07.webp" alt="The estate's portico with a rocking chair" width="700" height="500" loading="lazy"></div>
 </div></section>
@@ -456,8 +463,9 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <h2>What our guests say.</h2>
 <div class="rev-top">
 <div class="rev-score"><strong>4.85</strong><span>out of 5 · 121 reviews on Airbnb</span></div>
-<div class="temi"><h3>What they mention most</h3><ul><li>Hospitality<b>104</b></li><li>Pool<b>54</b></li><li>Breakfast<b>39</b></li><li>Outdoor spaces<b>38</b></li><li>Location<b>36</b></li><li>Cleanliness<b>29</b></li></ul></div>
-<p class="rev-note">Category ratings: Cleanliness 4.9 · Accuracy 4.9 · Check-in 5.0 · Communication 5.0 · Location 4.5 · Value 4.9. On Booking.com: 9.0 out of 10, from 4 reviews. Ratings updated December 2026.</p>
+<div class="temi"><h3>What they mention most</h3><ul><li>Hospitality<b>104</b></li><li>Pool<b>54</b></li><li>Breakfast<b>39</b></li><li>Outdoor spaces<b>38</b></li><li>Location<b>36</b></li></ul></div>
+<div class="cats"><h3>Category ratings</h3><ul><li>Cleanliness<b>4.9</b></li><li>Accuracy<b>4.9</b></li><li>Check-in<b>5.0</b></li><li>Communication<b>5.0</b></li><li>Location<b>4.5</b></li><li>Value<b>4.9</b></li></ul></div>
+<p class="rev-note">On Booking.com: 9.0 out of 10, from 4 reviews. Ratings updated December 2026.</p>
 </div>
 <div class="quotes"><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>A charming villa with a breathtaking pool and vineyards all around. We even got to enjoy fresh produce from the garden, including aubergines, grapes, wine and persimmons.</blockquote><figcaption><b>Chiara</b><span>Airbnb · October 2025</span></figcaption></figure><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>The place lets you feel as free as at home and, at the same time, pampered as in a hotel: just what we were looking for.</blockquote><figcaption><b>Serena</b><span>Airbnb · July 2023 · translated from Italian</span></figcaption></figure></div>
 <p class="rev-all"><a href="https://www.airbnb.it/rooms/7263808/reviews" target="_blank" rel="noopener">Read all reviews on Airbnb →</a></p>
@@ -471,9 +479,8 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <section class="trani" id="trani"><div class="wrap">
 <div class="head-row"><h2>Trani, 3 minutes away.</h2><p>From the cathedral by the sea to the boats moored in the harbour. Approximate driving times from Il Podere.</p></div>
 <div class="trips">
-<div><h3>Nearby</h3><ul><li>Old town and Cathedral <span>3 min by car · 8–10 by bike</span></li><li>Harbour and beach <span>about 20 min on foot</span></li></ul></div>
+<div><h3>Nearby</h3><ul><li>Old town and Cathedral <span>3 min by car · 8–10 by bike</span></li><li>Harbour and beach <span>about 20 min on foot</span></li></ul><p class="trips-note">Ask us where to eat and what to see: we're happy to share our tips.</p></div>
 <div><h3>Trips and connections</h3><ul><li>Bari and airport <span>about 40 min</span></li><li>Castel del Monte <span>about 45 min</span></li><li>Polignano a Mare <span>about 1 hour</span></li><li>Alberobello <span>about 1 h 15</span></li><li>Matera <span>about 1 h 20</span></li></ul></div>
-<p class="trips-note">Ask us where to eat and what to see: we're happy to share our tips.</p>
 </div>
 <div class="where">
 <div class="map" id="map"><div><button type="button" class="btn ghost" id="map-btn">Show the map</button><p>The map is by Google: it only loads if you open it.</p></div></div>
@@ -497,21 +504,21 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <div><h2>Send us your dates.</h2>
 <p class="lead">We reply on WhatsApp, usually the same day. If you prefer, call us or send an email.</p>
 <form class="form compact" id="ask-form-2" novalidate>
-<label class="dt">Arrival<input type="date" name="a" required aria-describedby="ask-form-2-ea"><span class="err" id="ask-form-2-ea" aria-live="polite"></span></label>
-<label class="dt">Departure<input type="date" name="p" required aria-describedby="ask-form-2-ep"><span class="err" id="ask-form-2-ep" aria-live="polite"></span></label>
-<label>Adults<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-<label>Children<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-<label class="ages" hidden>Children's ages<input type="text" name="age" placeholder="e.g. 3 and 7" autocomplete="off"></label>
+<label class="fa">Arrival<input type="date" name="a" required aria-describedby="ask-form-2-ea"><span class="err" id="ask-form-2-ea" aria-live="polite"></span></label>
+<label class="fp">Departure<input type="date" name="p" required aria-describedby="ask-form-2-ep"><span class="err" id="ask-form-2-ep" aria-live="polite"></span></label>
+<label class="fad">Adults<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label class="fbi">Children<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<div class="kids" hidden><label>Children's ages<input type="text" name="age" placeholder="e.g. 3 and 7" autocomplete="off"></label><label>Of whom in a cot (0–2)<select name="cot"><option>0</option><option>1</option><option>2</option></select></label></div>
 <p class="chip" hidden><span></span><button type="button" aria-label="Remove the room">×</button></p>
-<button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Ask on WhatsApp</button>
-<p class="hint" aria-live="polite"></p>
+<div class="note"><p class="sum"></p><p class="hint"></p></div>
+<button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="sublbl">Ask on WhatsApp</span></button>
 </form>
 <div class="sent" hidden aria-live="polite"><p class="sent-h"></p><blockquote></blockquote><p class="alt"><span class="sent-no"></span><button type="button" class="copy"></button><a class="tel" href="#"></a><a class="mail" href="#"></a></p></div>
 </div>
 <div class="ccard"><h3>Il Podere · Trani</h3><dl>
 <div><dt>WhatsApp / phone</dt><dd><a href="tel:+393394370387">+39 339 437 0387</a></dd></div>
 <div><dt>Email</dt><dd><a href="mailto:ilpoderetrani@gmail.com">ilpoderetrani@gmail.com</a></dd></div>
-<div><dt>Address</dt><dd>Via Lama delle Campane, 8 · 76125 Trani (BT)</dd></div>
+<div><dt>Address</dt><dd>Via Lama delle Campane,&nbsp;8 · 76125&nbsp;Trani&nbsp;(BT)</dd></div>
 </dl></div>
 </div></section>
 </main>
@@ -525,12 +532,12 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 </footer>
 
 <div class="float off" id="float"><a class="btn" href="#richiesta" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></a></div>
-<nav class="mbar" id="mbar" aria-label="WhatsApp"><a class="call" href="tel:+393394370387">Call</a><button type="button" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></nav>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="x" aria-label="Close">×</button><div class="bar"><button type="button" class="pv" aria-label="Previous photo">‹</button><span class="ct"></span><span class="cap"></span><button type="button" class="nx" aria-label="Next photo">›</button></div></div>
+<div class="mbar" id="mbar" role="region" aria-label="Contact Il Podere"><a class="call" href="tel:+393394370387">Call</a><button type="button" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Choose your dates</span></button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="x" aria-label="Close">×</button><div class="bar" aria-live="polite"><button type="button" class="pv" aria-label="Previous photo">‹</button><span class="ct"></span><span class="cap"></span><button type="button" class="nx" aria-label="Next photo">›</button></div></div>
 
 <script src="../../shared/data.js"></script>
 <script>
-const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": ["adult", "adults"], "bambini": ["child", "children"], "e": "and", "msg": "Hello, is there availability at Il Podere from {da} to {a} for {osp}{room}{ages}? Thank you.", "msgRoom": ", in the {room} ({n} nights, €{tot} as shown on the website, plus tourist tax)", "msgAges": " (children's ages: {ages})", "pick": "Choose your dates", "errPast": "The arrival date has already passed.", "nights": ["night", "nights"], "total": "{n} {nn}, {range}: €{tot} plus tourist tax", "cap": "The {room} sleeps up to {cap}: for {n} we suggest the {best}.", "room_x": "Remove the room", "room_lbl": "Room:", "skip": "Skip to content", "errA": "Choose your arrival date.", "errP": "Choose a departure at least one day after arrival.", "pickFor": "Choose your dates for the {room}, then press “Ask on WhatsApp”.", "roomBtn": "Ask for the {room} · €{tot}", "sentH": "We opened WhatsApp with this message:", "sentNo": "Didn't it open?", "copy": "Copy the message", "copied": "Message copied", "mail": "Send an email", "mailSubj": "Availability request", "locale": "en-GB", "ask": "Ask on WhatsApp", "call": "Call", "lbl": "Photo", "prev": "Previous photo", "next": "Next photo", "close": "Close", "hintBig": "Rooms sleep up to 4 people: for larger groups we'll suggest more than one room.", "mapTitle": "Map: Il Podere, Trani", "mapHl": "en", "mapQ": "Via%20Lama%20delle%20Campane%208%2C%2076125%20Trani"};
+const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": ["adult", "adults"], "bambini": ["child", "children"], "e": "and", "msg": "Hello, is there availability at Il Podere from {da} to {a} for {osp}{room}{ages}? Thank you.", "msgRoom": ", in the {room} ({n} nights, €{tot} as shown on the website, plus tourist tax)", "msgAges": " (children's ages: {ages})", "pick": "Choose your dates", "errPast": "The arrival date has already passed.", "nights": ["night", "nights"], "total": "{n} {nn}, {range}: €{tot} + €{tax} tourist tax", "cap": "The {room} sleeps up to {cap}: for {n} we suggest the {best}.", "room_x": "Remove the room", "room_lbl": "Room:", "skip": "Skip to the request form", "contact": "Contact Il Podere", "msgCot": ", {c} of them in a cot", "switched": "For {n} guests we picked the {room}.", "upTo": "Up to {cap} guests", "forN": "For {n} guests: {room} · €{tot}", "sumRoom": "{room} · {n} {nn} · €{tot} + €{tax} tourist tax", "sumAny": "{n} {nn} · from €{tot} + €{tax} tourist tax", "errA": "Choose your arrival date.", "errP": "Choose a departure at least one day after arrival.", "pickFor": "Choose your dates for the {room}, then press “Ask on WhatsApp”.", "roomBtn": "Ask for the {room} · €{tot}", "sentH": "We opened WhatsApp with this message:", "sentNo": "Didn't it open?", "copy": "Copy the message", "copied": "Message copied", "mail": "Send an email", "mailSubj": "Availability request", "locale": "en-GB", "ask": "Ask on WhatsApp", "call": "Call", "lbl": "Photo", "prev": "Previous photo", "next": "Next photo", "close": "Close", "hintBig": "Rooms sleep up to 4 people: for larger groups we'll suggest more than one room.", "mapTitle": "Map: Il Podere, Trani", "mapHl": "en", "mapQ": "Via%20Lama%20delle%20Campane%208%2C%2076125%20Trani"};
 (function(){
   const D=window.PODERE||{};
   const WA=D.whatsapp||'393394370387', TEL=(D.telefono||'+39 339 437 0387').replace(/\s/g,''), MAIL=D.email||'ilpoderetrani@gmail.com';
@@ -546,7 +553,8 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   const long=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,{day:'numeric',month:'long',year:'numeric'});
   const NB=' ';
   const short=(a,p)=>{const o={day:'numeric',month:'short'};const f=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,o).replace(/ /g,NB);return f(a)+NB+'–'+NB+f(p)};
-  const nf=n=>n.toLocaleString(T.locale);
+  const nf=n=>n.toLocaleString(T.locale,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+  const TAX=1.5;
 
   /* menu */
   const header=document.querySelector('header'),tog=header.querySelector('.nav-toggle');
@@ -560,27 +568,35 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   const main=document.getElementById('ask-form');
   const roomBtns=[...document.querySelectorAll('.room-ask')];
   const ROOMS=Object.fromEntries(roomBtns.map(b=>[b.dataset.room,{name:b.dataset.name,short:b.dataset.short,price:+b.dataset.price,cap:+b.dataset.cap}]));
-  const state={a:'',p:'',ad:'2',bi:'0',room:'',age:''};
-  let nights=1;
+  const F=['a','p','ad','bi','cot','room','age'];
+  const state={a:'',p:'',ad:'2',bi:'0',cot:'0',room:'',age:''};
+  let nights=1,note='',live=main;
   const hasDates=()=>state.a&&state.p&&state.p>state.a&&state.a>=oggi;
-  const guests=()=>+state.ad+ +state.bi;
+  const guests=()=>+state.ad+ +state.bi- +state.cot;
+  const best=()=>Object.keys(ROOMS).find(fits)||'';
+  const minPrice=Math.min(...Object.values(ROOMS).map(R=>R.price));
   const fits=id=>!id||ROOMS[id].cap>=guests();
-  function capNote(){
-    const n=guests();
-    if(n>4)return T.hintBig;
-    if(state.room&&!fits(state.room)){const best=Object.keys(ROOMS).find(fits);return fill(T.cap,{room:ROOMS[state.room].name,cap:ROOMS[state.room].cap,n,best:best?ROOMS[best].name:''})}
-    return '';
-  }
-  function sync(from,user){
-    ['a','p','ad','bi','room','age'].forEach(k=>{if(from&&from[k])state[k]=from[k].value});
-    if(state.a&&state.p&&state.p<=state.a){state.p=addDay(state.a,nights)}
+  function sync(from,user,changed){
+    const prevA=state.a;
+    if(from)F.forEach(k=>{if(from[k])state[k]=from[k].value});
+    if(changed==='a'&&state.a){
+      if(prevA&&state.p&&state.p>prevA)state.p=addDay(state.a,diff(prevA,state.p));
+      else if(!state.p||state.p<=state.a)state.p=addDay(state.a,nights);
+    }
+    if(state.a&&state.p&&state.p<=state.a)state.p=addDay(state.a,nights);
     if(state.a&&state.p&&state.p>state.a)nights=diff(state.a,state.p);
+    if(+state.cot>+state.bi)state.cot=state.bi;
+    if(user&&(changed==='room'||changed==='a'||changed==='p'))note='';
+    if(state.room&&!fits(state.room)){const b=best();note=b?fill(T.switched,{n:guests(),room:ROOMS[b].name}):'';state.room=b}
+    const hint=guests()>4?T.hintBig:note;
     forms.forEach(f=>{
-      ['a','p','ad','bi','room','age'].forEach(k=>{if(f[k]&&f[k]!==document.activeElement)f[k].value=state[k]});
+      F.forEach(k=>{if(f[k]&&f[k]!==document.activeElement)f[k].value=state[k]});
       if(f.a===document.activeElement&&f.p.value!==state.p)f.p.value=state.p;
       f.p.min=state.a?addDay(state.a,1):addDay(oggi,1);
-      const ages=f.querySelector('.ages');if(ages)ages.hidden=!(+state.bi>0);
-      f.querySelector('.hint').textContent=capNote();
+      f.querySelector('.kids').hidden=!(+state.bi>0);
+      [...f.cot.options].forEach(o=>o.disabled=+o.value>+state.bi);
+      f.querySelector('.hint').textContent=hint;
+      const nt=f.querySelector('.note');if(f===live)nt.setAttribute('aria-live','polite');else nt.removeAttribute('aria-live');
       const chip=f.querySelector('.chip');if(chip){chip.hidden=!state.room;if(state.room)chip.querySelector('span').textContent=ROOMS[state.room].name}
       if(user){const box=f.nextElementSibling;if(box&&box.classList.contains('sent'))box.hidden=true}
     });
@@ -589,8 +605,8 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   }
   forms.forEach(f=>{
     f.a.min=oggi;f.p.min=addDay(oggi,1);
-    f.addEventListener('input',()=>{sync(f,true);clearErr(f)});
-    f.addEventListener('change',()=>sync(f,true));
+    f.addEventListener('input',e=>{live=f;sync(f,true,e.target.name);clearErr(f)});
+    f.addEventListener('change',e=>{live=f;sync(f,true,e.target.name)});
     f.addEventListener('submit',e=>{e.preventDefault();send(f)});
     const chip=f.querySelector('.chip');if(chip)chip.querySelector('button').onclick=()=>{state.room='';sync(null,true)};
   });
@@ -607,7 +623,8 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   }
   function message(){
     const a=+state.ad,b=+state.bi;
-    const osp=`${a} ${T.adulti[a===1?0:1]}`+(b?` ${T.e} ${b} ${T.bambini[b===1?0:1]}`:'');
+    const c=+state.cot;
+    const osp=`${a} ${T.adulti[a===1?0:1]}`+(b?` ${T.e} ${b} ${T.bambini[b===1?0:1]}`+(c?fill(T.msgCot,{c}):''):'');
     const R=state.room&&fits(state.room)?ROOMS[state.room]:null;
     const n=diff(state.a,state.p);
     return fill(T.msg,{da:long(state.a),a:long(state.p),osp,room:R?fill(T.msgRoom,{room:R.name,n,tot:nf(R.price*n)}):'',ages:(b&&state.age.trim())?fill(T.msgAges,{ages:state.age.trim()}):''});
@@ -639,17 +656,27 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   document.querySelectorAll('[data-ask]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(hasDates())send(main,true);else goForm()}));
   roomBtns.forEach(bt=>bt.addEventListener('click',()=>{
     const id=bt.dataset.room;
+    if(!fits(id)){const b=best();if(b){const t=document.getElementById('room-'+b);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>t.querySelector('.room-ask').focus({preventScroll:true}),350)}else goForm();return}
     if(hasDates()&&fits(id)){state.room=id;sync(null);send(main,true)}else goForm(id);
   }));
   function updLabels(){
-    const ok=hasDates(), n=ok?diff(state.a,state.p):0;
+    const ok=hasDates(), n=ok?diff(state.a,state.p):0, nn=T.nights[n===1?0:1], tax=nf(+state.ad*n*TAX), b=best();
+    document.body.classList.toggle('nodates',!ok);
     document.querySelectorAll('[data-ask] .lbl').forEach(l=>l.textContent=ok?T.ask:T.pick);
     roomBtns.forEach(bt=>{
-      const R=ROOMS[bt.dataset.room],tot=document.querySelector(`#room-${bt.dataset.room} .room-total`);
-      if(ok&&fits(bt.dataset.room)){bt.querySelector('.lbl').textContent=fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)});tot.textContent=fill(T.total,{n,nn:T.nights[n===1?0:1],range:short(state.a,state.p),tot:nf(R.price*n)})}
+      const id=bt.dataset.room,R=ROOMS[id],tot=document.querySelector(`#room-${id} .room-total`);
+      bt.classList.toggle('full',!fits(id));
+      if(!fits(id)){bt.querySelector('.lbl').textContent=fill(T.upTo,{cap:R.cap});tot.textContent=ok&&b?fill(T.forN,{n:guests(),room:ROOMS[b].name,tot:nf(ROOMS[b].price*n)}):''}
+      else if(ok){bt.querySelector('.lbl').textContent=fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)});tot.textContent=fill(T.total,{n,nn,range:short(state.a,state.p),tot:nf(R.price*n),tax})}
       else{bt.querySelector('.lbl').textContent=T.pick;tot.textContent=''}
     });
+    forms.forEach(f=>{
+      const R=state.room?ROOMS[state.room]:null;
+      f.querySelector('.sum').textContent=!ok?'':R?fill(T.sumRoom,{room:R.name,n,nn,tot:nf(R.price*n),tax}):fill(T.sumAny,{n,nn,tot:nf(minPrice*n),tax});
+      f.querySelector('.sublbl').textContent=ok&&R?fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)}):T.ask;
+    });
   }
+
 
   /* bottoni fissi: spariscono vicino ai moduli */
   const fl=document.getElementById('float'),mb=document.getElementById('mbar');
@@ -664,7 +691,7 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   const lb=document.getElementById('lb'),ct=lb.querySelector('.ct'),cap=lb.querySelector('.cap'),lbImg=document.createElement('img');lb.insertBefore(lbImg,lb.querySelector('.bar'));
   const items=[...document.querySelectorAll('#gal img'),...document.querySelectorAll('.room-photo img')];
   let cur=0,back=null;
-  function show(n){cur=(n+items.length)%items.length;lbImg.src=items[cur].src;lbImg.alt=items[cur].alt;ct.textContent=`${cur+1} / ${items.length}`;cap.textContent=items[cur].alt}
+  function show(n){cur=(n+items.length)%items.length;lbImg.src=items[cur].src;lbImg.alt='';ct.textContent=`${cur+1} / ${items.length}`;cap.textContent=items[cur].alt}
   function lbOpen(n,from){back=from;show(n);lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
   function lbClose(){lb.hidden=true;document.body.style.overflow='';back&&back.focus()}
   items.forEach((im,k)=>im.parentElement.addEventListener('click',()=>lbOpen(k,im.parentElement)));
@@ -679,7 +706,7 @@ const T={"menuOpen": "Open the menu", "menuClose": "Close the menu", "adulti": [
   /* mappa solo su richiesta */
   document.getElementById('map-btn').onclick=()=>{
     const m=document.getElementById('map');
-    m.innerHTML=`<iframe title="${T.mapTitle}" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${T.mapQ}&hl=${T.mapHl}&z=14&output=embed"></iframe>`;
+    m.innerHTML=`<iframe title="${T.mapTitle}" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${T.mapQ}&hl=${T.mapHl}&z=14&output=embed"></iframe>`;
     m.style.padding='0';
     m.querySelector('iframe').focus();
   };
