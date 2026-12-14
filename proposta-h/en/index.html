@@ -118,9 +118,19 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 /* servizi */
 .serv .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
 .serv .head p{color:var(--mute);max-width:28rem;justify-self:end}
-.serv ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
-.serv li{background:var(--paper);padding:1.5rem 1.4rem;font-size:.9375rem;line-height:1.5;color:#3b362f}
-.serv li b{display:block;font:500 1.1875rem/1.25 var(--serif);color:var(--green);margin-bottom:.35rem}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.8rem}
+.feat article{display:flex;flex-direction:column}
+.feat .ph{aspect-ratio:4/4.6;border-radius:999px 999px 0 0;overflow:hidden;background:var(--green);display:flex;align-items:flex-end}
+.feat .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.feat .ph.txt{padding:2rem 1.8rem}
+.feat .ph.txt p{color:var(--cream);font:italic 400 1.25rem/1.35 var(--serif);max-width:15rem}
+.feat .ph.txt .big{display:block;font:400 5rem/1 var(--serif);font-style:normal;color:var(--terra-l);margin-bottom:.4rem}
+.feat h3{font:500 1.375rem/1.2 var(--serif);color:var(--green);margin:1.1rem 0 .35rem}
+.feat p{font-size:.9688rem;line-height:1.55;color:var(--mute);margin:0;max-width:26rem}
+.prat{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;border-top:1px solid var(--line);padding-top:2rem}
+.prat li{display:grid;grid-template-columns:2.6rem 1fr;grid-template-rows:auto 1fr;gap:.15rem .9rem;align-items:start;font-size:.9375rem;line-height:1.45;color:var(--mute)}
+.prat svg{grid-row:span 2;width:2.6rem;height:2.6rem;padding:.55rem;border-radius:50%;background:var(--sand);color:var(--green);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.prat b{font:600 1rem/1.3 var(--sans);color:var(--ink);padding-top:.15rem}
 
 /* camere */
 .rooms-s{background:var(--paper)}
@@ -227,7 +237,9 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
  header.open nav a.cta{margin-top:.8rem!important;text-align:center;background:var(--wa)!important;color:#fff!important;border:0}
  .askcard{grid-template-columns:1fr}
  .askcard h2 + p{max-width:none}
- .serv ul{grid-template-columns:repeat(2,1fr)}
+ .feat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;margin-right:-6vw;padding-right:6vw}
+ .feat article{scroll-snap-align:start}
+ .prat{grid-template-columns:1fr 1fr}
  .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
@@ -251,11 +263,10 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 @media(max-width:600px){
  .top span:first-child{display:none}.top{justify-content:center}
  .rooms{grid-template-columns:1fr}
- .serv li{padding:1.1rem 1rem}
  .askcard{padding:1.4rem 1.2rem}
  .ccard{padding:1.6rem}
 }
-@media(max-width:420px){.serv ul{grid-template-columns:1fr}}
+@media(max-width:420px){.prat{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){
 .wa-float{display:none!important}
@@ -381,8 +392,9 @@ body{padding-bottom:72px}
 </div></section>
 
 <section class="serv" id="servizi"><div class="wrap">
-<div class="head"><div><span class="kick">Amenities</span><h2>Everything you need,<br><em>nothing you don't.</em></h2></div><p>For couples, families and small groups, with the freedom to enjoy Trani and the surrounding area.</p></div>
-<ul data-servizi="li"><li><b>Swimming pool</b>Shared, with sun loungers and umbrellas</li><li><b>Buffet breakfast</b>Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce</li><li><b>Bicycles</b>To reach Trani centre in 8–10 minutes</li><li><b>Barbecue, vegetable garden and hammock</b>With produce from the garden and orchard</li><li><b>Free parking</b>Inside the property</li><li><b>Wi-Fi and workspace</b>Free Wi-Fi and a dedicated desk</li><li><b>In your room</b>Private bathroom, TV, ceiling fan, hairdryer</li><li><b>Patio, courtyard, cot and luggage storage</b>Outdoor spaces and services for families</li></ul>
+<div class="head"><div><span class="kick">Amenities</span><h2>Pool, garden, breakfast.<br><em>And everything else, taken care of.</em></h2></div><p>For couples, families and small groups, with the freedom to enjoy Trani and the surrounding area.</p></div>
+<div class="feat"><article><div class="ph"><img src="../../shared/img/hp/hp01.webp" alt="The pool lit up in the evening in front of the villa" width="700" height="500" loading="lazy"></div><h3>Swimming pool</h3><p>Shared, with sun loungers and umbrellas, surrounded by the garden.</p></article><article><div class="ph txt"><p><span class="big">39</span>Airbnb reviews mention breakfast as a highlight</p></div><h3>Buffet breakfast</h3><p>Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce and, in season, fruit from the estate.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven lit, with the grill" width="700" height="500" loading="lazy"></div><h3>Garden, vegetable plot and wood-fired oven</h3><p>Barbecue, hammock and produce from the vegetable garden and orchard.</p></article></div>
+<ul class="prat" aria-label="Practical amenities"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 16.5v-9h3.3a2.7 2.7 0 0 1 0 5.4H9.5"/></svg><b>Free parking</b><span>On the property</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 12.8a8.5 8.5 0 0 1 11.6 0"/><path d="M9.4 16a4 4 0 0 1 5.2 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg><b>Free Wi-Fi</b><span>And a workspace</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h-6M14 6h2.5l-1 3"/></svg><b>Bicycles</b><span>Trani centre in 8–10 minutes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-11M3 14.5h18v4M21 14.5v-3a2.5 2.5 0 0 0-2.5-2.5H11v5.5"/><circle cx="7" cy="11" r="1.8"/></svg><b>In your room</b><span>Private bathroom, TV, ceiling fan, hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></svg><b>Patio and courtyard</b><span>Outdoor spaces to spend time together</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M9 11v5M15 11v5"/></svg><b>Cot and luggage</b><span>Cot for little ones, luggage storage</span></li></ul>
 </div></section>
 
 <section class="rooms-s" id="camere"><div class="wrap">
