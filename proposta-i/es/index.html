@@ -105,10 +105,10 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .form input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;line-height:48px;text-align:left}
 .form input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .form input[aria-invalid=true]{border-color:var(--terra);box-shadow:inset 0 0 0 1px var(--terra)}
-.form .btn{margin-top:1.55rem}
+.form .btn{margin-top:1.55rem;white-space:nowrap}
 .form .err{display:block;min-height:0;font-size:.8125rem;font-weight:600;color:var(--terra);margin-top:.3rem}
 .form .err:empty{display:none}
-.form .ages{grid-column:1/3}
+.form .ages{grid-column:span 2}
 .form .ages[hidden]{display:none}
 .hint{grid-column:1/-1;font-size:.875rem;color:var(--green);background:#1d3b330f;padding:.6rem .8rem}
 .hint:empty{display:none}
@@ -186,10 +186,8 @@ header.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-4
 .gal-s{background:var(--paper)}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;list-style:none;padding:0}
 .gal li:first-child{grid-column:span 2;grid-row:span 2}
-.gal li:last-child{grid-column:span 2}
 .gal button{display:block;width:100%;height:100%;padding:0;border:0;background:var(--sand);cursor:zoom-in}
 .gal img{width:100%;height:100%;aspect-ratio:7/5;object-fit:cover;display:block}
-.gal li:last-child img{aspect-ratio:14/5}
 .lb{position:fixed;inset:0;z-index:100;background:#13281ff2;display:grid;grid-template-rows:1fr auto;place-items:center;padding:4rem 4vw 1.5rem}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:calc(100vh - 9rem);object-fit:contain;display:block}
@@ -247,7 +245,17 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 
 /* bottoni fissi */
 .float{position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;box-shadow:0 10px 24px #0003;transition:opacity .25s,transform .25s}
-.float.off{opacity:0;transform:translateY(1rem);pointer-events:none}
+.float{transition:opacity .25s,transform .25s,visibility .25s}
+.float.off{opacity:0;transform:translateY(1rem);pointer-events:none;visibility:hidden}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--green);color:var(--cream);padding:.7rem 1rem;font-weight:600}
+.skip:focus{top:1rem}
+.room-total{font-size:.9375rem;color:var(--green);font-weight:600;margin:-.4rem 0 1rem}
+.room-total:empty{display:none}
+.chip{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;font-size:.9375rem;background:#1d3b330f;padding:.2rem .3rem .2rem .8rem;width:max-content;max-width:100%}
+.chip[hidden]{display:none}
+.chip button{width:40px;height:40px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.lb .cap{flex-basis:100%;text-align:center}
+.lb .bar{flex-wrap:wrap;justify-content:center;max-width:40rem}
 .mbar{display:none}
 
 @media(max-width:1140px){
@@ -289,7 +297,6 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .form .ages{grid-column:1/-1}
  .quotes,.trips{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr}
- .gal li:last-child img{aspect-ratio:7/5}
  .hosts .photo{order:-1}
 }
 @media(max-width:600px){
@@ -298,7 +305,10 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .ccard{padding:1.6rem}
  .room{display:flex}
  .room-photo img{height:auto}
- .feat{grid-auto-columns:minmax(250px,80%)}
+ .feat{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;margin-right:0;padding-right:0;gap:2.2rem}
+ .feat .ph{aspect-ratio:4/3}
+ .feat .ph.txt .big{font-size:4rem}
+ .scroll-hint{display:none}
  .temi ul{grid-template-columns:1fr}
 }
 @media(max-width:430px){.form label.dt{grid-column:1/-1}.prat{grid-template-columns:1fr}}
@@ -309,7 +319,8 @@ footer .legal a{display:inline-block;padding:.4rem 0}
  .mbar .call{border:1.5px solid var(--green);color:var(--green);background:var(--cream)}
  .mbar button{border:0;background:var(--wa);color:#fff}
  .mbar .i-wa{width:1.1rem;height:1.1rem}
- .mbar.off{transform:translateY(110%)}
+ .mbar.off{transform:translateY(110%);visibility:hidden}
+ .mbar{transition:transform .25s,visibility .25s}
  body{padding-bottom:72px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -373,30 +384,30 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 </script>
 </head>
 <body>
-<div class="top"><span>B&amp;B en el campo · a 3 minutos del centro de Trani</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../en/" hreflang="en" lang="en">English</a></span></div>
+<a class="skip" href="#richiesta">Ir al contenido</a>
+<div class="top"><span>Via Lama delle Campane 8 · Trani (BT), Italia</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../en/" hreflang="en" lang="en">English</a></span></div>
 <header>
 <a class="logo" href="#top"><img src="../../shared/img/logo-verde.png" alt="" width="360" height="285"><b>Il Podere</b><span class="sr">Il Podere, volver al inicio</span></a>
 <nav id="site-nav" aria-label="Principal">
 <a href="#camere">Habitaciones y precios</a><a href="#servizi">Servicios</a><a href="#ospiti">Reseñas</a>
 <span class="gap" aria-hidden="true"></span>
-<a href="#galleria">Fotos</a><a href="#trani">Trani</a><a class="cta" href="#richiesta" data-ask>Preguntar por WhatsApp</a>
+<a href="#galleria">Fotos</a><a href="#trani">Trani</a><a class="cta" href="#richiesta" data-ask><span class="lbl">Elige las fechas</span></a>
 </nav>
 <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
 </header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero" id="top-hero"><div class="wrap">
 <div>
-<h1>Tiempo para<br>estar <em>bien.</em></h1>
-<p class="lead">Habitaciones con baño privado en una finca de campo junto a una villa histórica, con piscina, huerto y frutales. El centro de Trani está a 3 minutos en coche.</p>
-<p class="lead2">Os recibimos nosotros, en persona: es lo que destacan 104 de 121 huéspedes en sus reseñas.</p>
+<h1>En el campo,<br>a tres minutos<br>de <em>Trani.</em></h1>
+<p class="lead">Habitaciones con baño privado en una finca familiar junto a una villa histórica, con piscina, huerto y frutales.</p>
+<p class="lead2">Te recibimos nosotros, en persona: es lo que destacan 104 de 121 huéspedes en sus reseñas.</p>
 <p class="from-price"><b><span data-minprice>100</span> € por habitación y noche</b>, mismo precio todo el año</p>
-<div class="acts"><a class="btn" href="#richiesta" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Preguntar por WhatsApp</a><a class="more" href="#camere">Ver las habitaciones ↓</a></div>
-<p class="seal"><span class="n">4,85</span><span><b>Airbnb</b>sobre 5 · 121 reseñas en Airbnb</span></p>
+<div class="acts"><a class="btn" href="#richiesta" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Elige las fechas</span></a><a class="more" href="#camere">Ver las habitaciones ↓</a></div>
+<p class="seal"><span class="n">4,85</span><span><b>Airbnb</b>sobre 5 · 121 reseñas</span></p>
 </div>
 <div class="archwrap">
 <figure class="arch"><img fetchpriority="high" src="../../shared/img/hp/hp03.webp" alt="La fachada rosa de la villa histórica entre adelfas en flor" width="700" height="500"><figcaption>La villa histórica de la finca</figcaption></figure>
-<div class="stamp" aria-hidden="true">A 3 min<br>del centro<br>de Trani</div>
 </div>
 </div></section>
 
@@ -407,9 +418,9 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <label class="dt">Salida<input type="date" name="p" required aria-describedby="ask-form-ep"><span class="err" id="ask-form-ep" aria-live="polite"></span></label>
 <label>Adultos<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
 <label>Niños<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label class="ages" hidden>Edad de los niños<input type="text" name="age" placeholder="p. ej. 3 y 7 años" autocomplete="off"></label>
 <label class="room-f">Habitación<select name="room"><option value="">Sin preferencia</option><option value="doppia">Habitación Doble</option><option value="tripla">Habitación Triple</option><option value="quadrupla">Habitación Cuádruple</option></select></label>
 <button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Preguntar por WhatsApp</button>
-<label class="ages" hidden>Edad de los niños<input type="text" name="age" placeholder="p. ej. 3 y 7 años" autocomplete="off"></label>
 <p class="hint" aria-live="polite"></p>
 </form>
 <div class="sent" hidden aria-live="polite"><p class="sent-h"></p><blockquote></blockquote><p class="alt"><span class="sent-no"></span><button type="button" class="copy"></button><a class="tel" href="#"></a><a class="mail" href="#"></a></p></div>
@@ -417,26 +428,25 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 
 <section class="rooms-s" id="camere"><div class="wrap">
 <div class="head"><h2>Tres habitaciones, baño privado, precio fijo.</h2>
-<p>El precio es por habitación, no por persona, y es el mismo todo el año, también en agosto. La triple y la cuádruple ya incluyen las camas supletorias (<span data-extrabed>15</span> € cada una). Solo se añade la tasa turística. La disponibilidad te la confirmamos por WhatsApp.</p></div>
+<p>El precio es por habitación, no por persona, y es el mismo todo el año, también en agosto. Solo se añade la tasa turística. Elige las fechas: verás el total y te confirmamos la disponibilidad por WhatsApp.</p></div>
 <div class="rooms">
-<article class="room" id="room-doppia"><button type="button" class="room-photo" aria-label="Abrir la foto: Habitación Doble"><img src="../../shared/img/hp/hp14.webp" alt="Habitación Doble: cama de matrimonio y ventanal al jardín" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Habitación Doble</h3><p class="room-meta">2 huéspedes · 1 cama de matrimonio</p><p>Piedra vista, techo de madera y ventanal al jardín. Baño privado en la habitación.</p><p class="room-price"><strong>100 €</strong>por noche, por habitación</p><button type="button" class="btn room-ask" data-room="doppia" data-name="Habitación Doble" data-short="Doble"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span>Preguntar por WhatsApp</span></button></div></article>
-<article class="room" id="room-tripla"><button type="button" class="room-photo" aria-label="Abrir la foto: Habitación Triple"><img src="../../shared/img/hp/hp09.webp" alt="Habitación Triple: cama de matrimonio y cama individual, pared de piedra" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Habitación Triple</h3><p class="room-meta">3 huéspedes · 1 de matrimonio + 1 supletoria</p><p>Amplia, con ventilador de techo, TV y acceso directo al patio.</p><p class="room-price"><strong>115 €</strong>por noche, por habitación</p><button type="button" class="btn room-ask" data-room="tripla" data-name="Habitación Triple" data-short="Triple"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span>Preguntar por WhatsApp</span></button></div></article>
-<article class="room" id="room-quadrupla"><button type="button" class="room-photo" aria-label="Abrir la foto: Habitación Cuádruple"><img src="../../shared/img/hp/hp08.webp" alt="Habitación Cuádruple: varias camas y un escritorio" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Habitación Cuádruple</h3><p class="room-meta">4 huéspedes · 1 de matrimonio + 2 supletorias</p><p>Pensada para familias y grupos pequeños, con espacio y baño en la habitación.</p><p class="room-price"><strong>130 €</strong>por noche, por habitación</p><button type="button" class="btn room-ask" data-room="quadrupla" data-name="Habitación Cuádruple" data-short="Cuádruple"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span>Preguntar por WhatsApp</span></button></div></article>
+<article class="room" id="room-doppia"><button type="button" class="room-photo" aria-label="Abrir la foto: Habitación Doble"><img src="../../shared/img/hp/hp14.webp" alt="Habitación Doble: cama de matrimonio y ventanal al jardín" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Habitación Doble</h3><p class="room-meta">2 huéspedes · 1 cama de matrimonio</p><p>Piedra vista, techo de madera y ventanal al jardín. Baño privado en la habitación.</p><p class="room-price"><strong>100 €</strong> por noche, por habitación</p><p class="room-total" aria-live="polite"></p><button type="button" class="btn room-ask" data-room="doppia" data-name="Habitación Doble" data-short="Doble" data-price="100" data-cap="2"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Elige las fechas</span></button></div></article>
+<article class="room" id="room-tripla"><button type="button" class="room-photo" aria-label="Abrir la foto: Habitación Triple"><img src="../../shared/img/hp/hp09.webp" alt="Habitación Triple: cama de matrimonio y cama individual, pared de piedra" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Habitación Triple</h3><p class="room-meta">3 huéspedes · 1 de matrimonio + 1 individual</p><p>Amplia, con ventilador de techo, TV y acceso directo al patio.</p><p class="room-price"><strong>115 €</strong> por noche, por habitación</p><p class="room-total" aria-live="polite"></p><button type="button" class="btn room-ask" data-room="tripla" data-name="Habitación Triple" data-short="Triple" data-price="115" data-cap="3"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Elige las fechas</span></button></div></article>
+<article class="room" id="room-quadrupla"><button type="button" class="room-photo" aria-label="Abrir la foto: Habitación Cuádruple"><img src="../../shared/img/hp/hp08.webp" alt="Habitación Cuádruple: varias camas y un escritorio" width="700" height="500" loading="lazy"></button><div class="room-body"><h3>Habitación Cuádruple</h3><p class="room-meta">4 huéspedes · 1 de matrimonio + 2 individuales</p><p>Pensada para familias y grupos pequeños, con espacio y baño en la habitación.</p><p class="room-price"><strong>130 €</strong> por noche, por habitación</p><p class="room-total" aria-live="polite"></p><button type="button" class="btn room-ask" data-room="quadrupla" data-name="Habitación Cuádruple" data-short="Cuádruple" data-price="130" data-cap="4"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Elige las fechas</span></button></div></article>
 </div>
 </div></section>
 
 <section class="serv" id="servizi"><div class="wrap">
 <div class="head-row"><h2>Piscina, jardín, desayuno.</h2></div>
-<div class="feat"><article><div class="ph"><img src="../../shared/img/hp/hp01.webp" alt="La piscina iluminada de noche delante de la villa" width="700" height="500" loading="lazy"></div><h3>Piscina</h3><p>Compartida, con tumbonas y sombrillas, rodeada por el jardín.</p></article><article><div class="ph txt"><p><span class="big">39</span>reseñas de Airbnb destacan el desayuno</p></div><h3>Desayuno bufé</h3><p>Cruasanes, focaccia de Apulia, fruta, cereales y café, con productos locales y, en temporada, fruta de la finca.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="El horno de leña encendido, con la parrilla" width="700" height="500" loading="lazy"></div><h3>Jardín, huerto y horno de leña</h3><p>Barbacoa, hamaca y los productos del huerto y de los frutales.</p></article></div>
+<div class="feat" tabindex="0" role="region" aria-label="Piscina, jardín, desayuno."><article><div class="ph"><img src="../../shared/img/hp/hp01.webp" alt="La piscina iluminada de noche delante de la villa" width="700" height="500" loading="lazy"></div><h3>Piscina</h3><p>Compartida, con tumbonas y sombrillas, rodeada por el jardín.</p></article><article><div class="ph txt"><p><span class="big">39</span>reseñas de Airbnb destacan el desayuno</p></div><h3>Desayuno bufé</h3><p>Cruasanes, focaccia de Apulia, fruta, cereales y café, con productos locales y, en temporada, fruta de la finca.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="El horno de leña encendido, con la parrilla" width="700" height="500" loading="lazy"></div><h3>Jardín, huerto y horno de leña</h3><p>Barbacoa, hamaca y los productos del huerto y de los frutales.</p></article></div>
 <p class="scroll-hint" aria-hidden="true">Desliza para ver más →</p>
 <ul class="prat" aria-label="Servicios prácticos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 16.5v-9h3.3a2.7 2.7 0 0 1 0 5.4H9.5"/></svg><b>Aparcamiento gratuito</b><span>Dentro de la finca</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 12.8a8.5 8.5 0 0 1 11.6 0"/><path d="M9.4 16a4 4 0 0 1 5.2 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg><b>Wi-Fi gratuito</b><span>Y un espacio de trabajo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h-6M14 6h2.5l-1 3"/></svg><b>Bicicletas</b><span>A disposición de los huéspedes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-11M3 14.5h18v4M21 14.5v-3a2.5 2.5 0 0 0-2.5-2.5H11v5.5"/><circle cx="7" cy="11" r="1.8"/></svg><b>En la habitación</b><span>Baño privado, TV, ventilador de techo, secador</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></svg><b>Patio y terraza</b><span>Espacios al aire libre para estar juntos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M9 11v5M15 11v5"/></svg><b>Cuna y equipaje</b><span>Cuna para los más pequeños, consigna de equipaje</span></li></ul>
 </div></section>
 
 <section class="hosts" id="accoglienza"><div class="wrap">
 <div>
-<h2>Os recibimos nosotros.</h2>
-<p>Il Podere es una finca agrícola familiar junto a una villa histórica, entre olivos, viñedos, frutales y caminos de adelfas. Os recibimos en persona y os damos con gusto nuestros consejos sobre dónde comer y qué ver en Trani y alrededores.</p>
-<p class="num"><strong>104</strong><span>de 121 huéspedes destacan la hospitalidad en sus reseñas</span></p>
+<h2>Hospitalidad familiar.</h2>
+<p>Il Podere es una finca agrícola familiar junto a una villa histórica, entre olivos, viñedos, frutales y caminos de adelfas. Te recibimos en persona y te damos con gusto nuestros consejos sobre dónde comer y qué ver en Trani y alrededores.</p>
 <figure><blockquote>El anfitrión fue increíblemente amable y nos hizo sentir acogidos con mucho cariño desde el momento en que llegamos.</blockquote><figcaption>Aleksandra · Airbnb, julio de 2026 · traducida</figcaption></figure>
 </div>
 <div class="photo"><img src="../../shared/img/hp/hp07.webp" alt="El pórtico de la finca con una mecedora" width="700" height="500" loading="lazy"></div>
@@ -455,14 +465,14 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 
 <section class="gal-s" id="galleria"><div class="wrap">
 <div class="head-row"><h2>Otros rincones de Il Podere.</h2></div>
-<ul class="gal" id="gal"><li><button type="button" aria-label="Abrir la foto: El césped del jardín con el pórtico y los setos"><img src="../../shared/img/hp/hp02.webp" alt="El césped del jardín con el pórtico y los setos" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: El camino de entrada entre dos hileras de adelfas"><img src="../../shared/img/hp/hp05.webp" alt="El camino de entrada entre dos hileras de adelfas" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: El pórtico de piedra con banco y geranios"><img src="../../shared/img/hp/hp04.webp" alt="El pórtico de piedra con banco y geranios" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Habitación con techo de madera y ventilador"><img src="../../shared/img/hp/hp06.webp" alt="Habitación con techo de madera y ventilador" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Sillas de hierro forjado en el patio florido"><img src="../../shared/img/hp/hp10.webp" alt="Sillas de hierro forjado en el patio florido" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Un rincón del jardín entre flores moradas"><img src="../../shared/img/hp/hp11.webp" alt="Un rincón del jardín entre flores moradas" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Plantas suculentas en macetas en el jardín"><img src="../../shared/img/hp/hp12.webp" alt="Plantas suculentas en macetas en el jardín" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Huéspedes jugando al futbolín en el jardín"><img src="../../shared/img/hp/hp13.webp" alt="Huéspedes jugando al futbolín en el jardín" width="700" height="500" loading="lazy"></button></li></ul>
+<ul class="gal" id="gal"><li><button type="button" aria-label="Abrir la foto: El césped del jardín con el pórtico y los setos"><img src="../../shared/img/hp/hp02.webp" alt="El césped del jardín con el pórtico y los setos" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: El camino de entrada entre dos hileras de adelfas"><img src="../../shared/img/hp/hp05.webp" alt="El camino de entrada entre dos hileras de adelfas" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: El pórtico de piedra con banco y geranios"><img src="../../shared/img/hp/hp04.webp" alt="El pórtico de piedra con banco y geranios" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Sillas de hierro forjado en el patio florido"><img src="../../shared/img/hp/hp10.webp" alt="Sillas de hierro forjado en el patio florido" width="700" height="500" loading="lazy"></button></li><li><button type="button" aria-label="Abrir la foto: Huéspedes jugando al futbolín en el jardín"><img src="../../shared/img/hp/hp13.webp" alt="Huéspedes jugando al futbolín en el jardín" width="700" height="500" loading="lazy"></button></li></ul>
 </div></section>
 
 <section class="trani" id="trani"><div class="wrap">
 <div class="head-row"><h2>Trani, a 3 minutos.</h2><p>De la catedral junto al mar a las barcas amarradas en el puerto. Tiempos aproximados en coche desde Il Podere.</p></div>
 <div class="trips">
-<div><h3>Muy cerca</h3><ul><li>Casco antiguo y Catedral <span>3 min en coche · 8–10 en bici</span></li><li>Puerto y playa <span>unos 20 min a pie</span></li><li>Bari y aeropuerto <span>unos 40 min en coche</span></li></ul></div>
-<div><h3>Excursiones de un día</h3><ul><li>Castel del Monte <span>unos 45 min</span></li><li>Polignano a Mare <span>alrededor de 1 hora</span></li><li>Alberobello <span>alrededor de 1 h 15</span></li><li>Matera <span>alrededor de 1 h 20</span></li></ul></div>
+<div><h3>Cerca</h3><ul><li>Casco antiguo y Catedral <span>3 min en coche · 8–10 en bici</span></li><li>Puerto y playa <span>unos 20 min a pie</span></li></ul></div>
+<div><h3>Excursiones y conexiones</h3><ul><li>Bari y aeropuerto <span>unos 40 min</span></li><li>Castel del Monte <span>unos 45 min</span></li><li>Polignano a Mare <span>alrededor de 1 hora</span></li><li>Alberobello <span>alrededor de 1 h 15</span></li><li>Matera <span>alrededor de 1 h 20</span></li></ul></div>
 <p class="trips-note">Pregúntanos dónde comer y qué ver: te damos con gusto nuestros consejos.</p>
 </div>
 <div class="where">
@@ -491,8 +501,9 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <label class="dt">Salida<input type="date" name="p" required aria-describedby="ask-form-2-ep"><span class="err" id="ask-form-2-ep" aria-live="polite"></span></label>
 <label>Adultos<select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
 <label>Niños<select name="bi"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-<button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Preguntar por WhatsApp</button>
 <label class="ages" hidden>Edad de los niños<input type="text" name="age" placeholder="p. ej. 3 y 7 años" autocomplete="off"></label>
+<p class="chip" hidden><span></span><button type="button" aria-label="Quitar la habitación">×</button></p>
+<button class="btn" type="submit"><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Preguntar por WhatsApp</button>
 <p class="hint" aria-live="polite"></p>
 </form>
 <div class="sent" hidden aria-live="polite"><p class="sent-h"></p><blockquote></blockquote><p class="alt"><span class="sent-no"></span><button type="button" class="copy"></button><a class="tel" href="#"></a><a class="mail" href="#"></a></p></div>
@@ -513,25 +524,29 @@ footer .legal a{display:inline-block;padding:.4rem 0}
 <div class="legal">© Il Podere · Trani · CIN IT110009B400076757 · Tasa turística: 1,50 € por noche por huésped mayor de 16 años, a pagar en el alojamiento<br>La solicitud abre WhatsApp: no se hace ninguna reserva automática. Sin cookies: las fuentes están en este sitio y el mapa de Google solo se carga si lo abres. · Proposta I<br><a href="../../proposte/">← Todas las propuestas</a></div>
 </footer>
 
-<div class="float off" id="float"><a class="btn" href="#richiesta" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Preguntar por WhatsApp</a></div>
-<nav class="mbar" id="mbar" aria-label="WhatsApp"><a class="call" href="tel:+393394370387">Llamar</a><button type="button" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg>Preguntar por WhatsApp</button></nav>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto" hidden><button type="button" class="x" aria-label="Cerrar">×</button><div class="bar"><button type="button" class="pv" aria-label="Foto anterior">‹</button><span class="ct"></span><button type="button" class="nx" aria-label="Foto siguiente">›</button></div></div>
+<div class="float off" id="float"><a class="btn" href="#richiesta" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Elige las fechas</span></a></div>
+<nav class="mbar" id="mbar" aria-label="WhatsApp"><a class="call" href="tel:+393394370387">Llamar</a><button type="button" data-ask><svg class="i-wa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z" fill="currentColor"/></svg><span class="lbl">Elige las fechas</span></button></nav>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto" hidden><button type="button" class="x" aria-label="Cerrar">×</button><div class="bar"><button type="button" class="pv" aria-label="Foto anterior">‹</button><span class="ct"></span><span class="cap"></span><button type="button" class="nx" aria-label="Foto siguiente">›</button></div></div>
 
 <script src="../../shared/data.js"></script>
 <script>
-const T={"menuOpen": "Abrir el menú", "menuClose": "Cerrar el menú", "adulti": ["adulto", "adultos"], "bambini": ["niño", "niños"], "e": "y", "msg": "Hola, ¿hay disponibilidad en Il Podere del {da} al {a} para {osp}{room}{ages}? ¿Me podéis indicar el precio? Gracias.", "msgRoom": ", en la {room}", "msgAges": " (edad de los niños: {ages})", "msgNoDates": "Hola, quería información sobre disponibilidad y precios en Il Podere.", "errA": "Elige la fecha de llegada.", "errP": "Elige una salida al menos un día después de la llegada.", "pickFor": "Elige las fechas para la {room} y pulsa «Preguntar por WhatsApp».", "roomBtn": "Preguntar por la {room} · {range}", "sentH": "Hemos abierto WhatsApp con este mensaje:", "sentNo": "¿No se ha abierto?", "copy": "Copiar el mensaje", "copied": "Mensaje copiado", "mail": "Escribir un email", "mailSubj": "Consulta de disponibilidad", "locale": "es-ES", "ask": "Preguntar por WhatsApp", "call": "Llamar", "lbl": "Foto", "prev": "Foto anterior", "next": "Foto siguiente", "close": "Cerrar", "hintBig": "Las habitaciones son para hasta 4 personas: para grupos más grandes os proponemos varias habitaciones.", "mapTitle": "Mapa: Il Podere, Trani", "mapHl": "es", "mapQ": "Via%20Lama%20delle%20Campane%208%2C%2076125%20Trani"};
+const T={"menuOpen": "Abrir el menú", "menuClose": "Cerrar el menú", "adulti": ["adulto", "adultos"], "bambini": ["niño", "niños"], "e": "y", "msg": "Hola, ¿hay disponibilidad en Il Podere del {da} al {a} para {osp}{room}{ages}? Gracias.", "msgRoom": ", en la {room} ({n} noches, {tot} € según la web, más tasa turística)", "msgAges": " (edad de los niños: {ages})", "pick": "Elige las fechas", "errPast": "La fecha de llegada ya ha pasado.", "nights": ["noche", "noches"], "total": "{n} {nn}, {range}: {tot} € más tasa turística", "cap": "La {room} es para hasta {cap} personas: para {n} te recomendamos la {best}.", "room_x": "Quitar la habitación", "room_lbl": "Habitación:", "skip": "Ir al contenido", "errA": "Elige la fecha de llegada.", "errP": "Elige una salida al menos un día después de la llegada.", "pickFor": "Elige las fechas para la {room} y pulsa «Preguntar por WhatsApp».", "roomBtn": "Preguntar por la {room} · {tot} €", "sentH": "Hemos abierto WhatsApp con este mensaje:", "sentNo": "¿No se ha abierto?", "copy": "Copiar el mensaje", "copied": "Mensaje copiado", "mail": "Escribir un email", "mailSubj": "Consulta de disponibilidad", "locale": "es-ES", "ask": "Preguntar por WhatsApp", "call": "Llamar", "lbl": "Foto", "prev": "Foto anterior", "next": "Foto siguiente", "close": "Cerrar", "hintBig": "Las habitaciones son para hasta 4 personas: para grupos más grandes te proponemos varias habitaciones.", "mapTitle": "Mapa: Il Podere, Trani", "mapHl": "es", "mapQ": "Via%20Lama%20delle%20Campane%208%2C%2076125%20Trani"};
 (function(){
   const D=window.PODERE||{};
   const WA=D.whatsapp||'393394370387', TEL=(D.telefono||'+39 339 437 0387').replace(/\s/g,''), MAIL=D.email||'ilpoderetrani@gmail.com';
   const waUrl=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   const mobile=matchMedia('(pointer:coarse)').matches;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');
   const pad=n=>String(n).padStart(2,'0');
   const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const addDay=(v,n)=>{const d=new Date(v+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+  const diff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
   const oggi=iso(new Date());
   const long=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,{day:'numeric',month:'long',year:'numeric'});
-  const short=(a,p)=>{const o={day:'numeric',month:'short'};return new Date(a+'T12:00').toLocaleDateString(T.locale,o)+' – '+new Date(p+'T12:00').toLocaleDateString(T.locale,o)};
+  const NB=' ';
+  const short=(a,p)=>{const o={day:'numeric',month:'short'};const f=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,o).replace(/ /g,NB);return f(a)+NB+'–'+NB+f(p)};
+  const nf=n=>n.toLocaleString(T.locale);
 
   /* menu */
   const header=document.querySelector('header'),tog=header.querySelector('.nav-toggle');
@@ -540,43 +555,65 @@ const T={"menuOpen": "Abrir el menú", "menuClose": "Cerrar el menú", "adulti":
   header.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-  /* moduli: stesso stato nei due moduli */
+  /* stato condiviso dai due moduli */
   const forms=[...document.querySelectorAll('.form')];
   const main=document.getElementById('ask-form');
+  const roomBtns=[...document.querySelectorAll('.room-ask')];
+  const ROOMS=Object.fromEntries(roomBtns.map(b=>[b.dataset.room,{name:b.dataset.name,short:b.dataset.short,price:+b.dataset.price,cap:+b.dataset.cap}]));
   const state={a:'',p:'',ad:'2',bi:'0',room:'',age:''};
-  function sync(from){
-    ['a','p','ad','bi','room','age'].forEach(k=>{if(from[k])state[k]=from[k].value});
-    forms.forEach(f=>{['a','p','ad','bi','room','age'].forEach(k=>{if(f[k]&&f[k]!==document.activeElement)f[k].value=state[k]});
+  let nights=1;
+  const hasDates=()=>state.a&&state.p&&state.p>state.a&&state.a>=oggi;
+  const guests=()=>+state.ad+ +state.bi;
+  const fits=id=>!id||ROOMS[id].cap>=guests();
+  function capNote(){
+    const n=guests();
+    if(n>4)return T.hintBig;
+    if(state.room&&!fits(state.room)){const best=Object.keys(ROOMS).find(fits);return fill(T.cap,{room:ROOMS[state.room].name,cap:ROOMS[state.room].cap,n,best:best?ROOMS[best].name:''})}
+    return '';
+  }
+  function sync(from,user){
+    ['a','p','ad','bi','room','age'].forEach(k=>{if(from&&from[k])state[k]=from[k].value});
+    if(state.a&&state.p&&state.p<=state.a){state.p=addDay(state.a,nights)}
+    if(state.a&&state.p&&state.p>state.a)nights=diff(state.a,state.p);
+    forms.forEach(f=>{
+      ['a','p','ad','bi','room','age'].forEach(k=>{if(f[k]&&f[k]!==document.activeElement)f[k].value=state[k]});
+      if(f.a===document.activeElement&&f.p.value!==state.p)f.p.value=state.p;
       f.p.min=state.a?addDay(state.a,1):addDay(oggi,1);
       const ages=f.querySelector('.ages');if(ages)ages.hidden=!(+state.bi>0);
-      const tot=+state.ad+ +state.bi;f.querySelector('.hint').textContent=tot>4?T.hintBig:''});
-    updRoomBtns();
+      f.querySelector('.hint').textContent=capNote();
+      const chip=f.querySelector('.chip');if(chip){chip.hidden=!state.room;if(state.room)chip.querySelector('span').textContent=ROOMS[state.room].name}
+      if(user){const box=f.nextElementSibling;if(box&&box.classList.contains('sent'))box.hidden=true}
+    });
+    if(main.room)[...main.room.options].forEach(o=>{if(o.value)o.disabled=ROOMS[o.value].cap<guests()});
+    updLabels();
   }
   forms.forEach(f=>{
     f.a.min=oggi;f.p.min=addDay(oggi,1);
-    f.addEventListener('input',()=>{if(f.p.value&&f.a.value&&f.p.value<=f.a.value)f.p.value='';sync(f);clearErr(f)});
-    f.addEventListener('change',()=>sync(f));
+    f.addEventListener('input',()=>{sync(f,true);clearErr(f)});
+    f.addEventListener('change',()=>sync(f,true));
     f.addEventListener('submit',e=>{e.preventDefault();send(f)});
+    const chip=f.querySelector('.chip');if(chip)chip.querySelector('button').onclick=()=>{state.room='';sync(null,true)};
   });
-  function clearErr(f){['a','p'].forEach(k=>{if(f[k].value){f[k].removeAttribute('aria-invalid');document.getElementById(f.id+'-e'+k).textContent=''}})}
+  function clearErr(f){['a','p'].forEach(k=>{if(f[k].value&&!(k==='a'&&f.a.value<oggi)){f[k].removeAttribute('aria-invalid');document.getElementById(f.id+'-e'+k).textContent=''}})}
   function valid(f){
-    let ok=true,first=null;
-    const errA=!f.a.value||f.a.value<oggi, errP=!f.p.value||!f.a.value||f.p.value<=f.a.value;
-    [['a',errA,T.errA],['p',errP,T.errP]].forEach(([k,bad,msg])=>{
-      document.getElementById(f.id+'-e'+k).textContent=bad?msg:'';
-      if(bad){f[k].setAttribute('aria-invalid','true');ok=false;first=first||f[k]}else f[k].removeAttribute('aria-invalid')});
+    let first=null;
+    const errA=!f.a.value?T.errA:(f.a.value<oggi?T.errPast:'');
+    const errP=(!f.p.value||!f.a.value||f.p.value<=f.a.value)?T.errP:'';
+    [['a',errA],['p',errP]].forEach(([k,msg])=>{
+      document.getElementById(f.id+'-e'+k).textContent=msg;
+      if(msg){f[k].setAttribute('aria-invalid','true');first=first||f[k]}else f[k].removeAttribute('aria-invalid')});
     if(first)first.focus();
-    return ok;
+    return !first;
   }
-  const hasDates=()=>state.a&&state.p&&state.p>state.a&&state.a>=oggi;
   function message(){
     const a=+state.ad,b=+state.bi;
-    let osp=`${a} ${T.adulti[a===1?0:1]}`+(b?` ${T.e} ${b} ${T.bambini[b===1?0:1]}`:'');
-    const r=state.room?document.querySelector(`.room-ask[data-room="${state.room}"]`):null;
-    return fill(T.msg,{da:long(state.a),a:long(state.p),osp,room:r?fill(T.msgRoom,{room:r.dataset.name}):'',ages:(b&&state.age.trim())?fill(T.msgAges,{ages:state.age.trim()}):''});
+    const osp=`${a} ${T.adulti[a===1?0:1]}`+(b?` ${T.e} ${b} ${T.bambini[b===1?0:1]}`:'');
+    const R=state.room&&fits(state.room)?ROOMS[state.room]:null;
+    const n=diff(state.a,state.p);
+    return fill(T.msg,{da:long(state.a),a:long(state.p),osp,room:R?fill(T.msgRoom,{room:R.name,n,tot:nf(R.price*n)}):'',ages:(b&&state.age.trim())?fill(T.msgAges,{ages:state.age.trim()}):''});
   }
   function open(url){if(mobile)location.href=url;else window.open(url,'_blank','noopener')}
-  function send(f){
+  function send(f,reveal){
     sync(f);
     if(!valid(f))return;
     const msg=message(),url=waUrl(msg);
@@ -589,45 +626,45 @@ const T={"menuOpen": "Abrir el menú", "menuClose": "Cerrar el menú", "adulti":
     const tel=box.querySelector('.tel');tel.href='tel:'+TEL;tel.textContent=T.call;
     const m=box.querySelector('.mail');m.href=`mailto:${MAIL}?subject=${encodeURIComponent(T.mailSubj)}&body=${encodeURIComponent(msg)}`;m.textContent=T.mail;
     box.hidden=false;
+    if(reveal)box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
     open(url);
   }
-  /* "Chiedi su WhatsApp" fuori dal modulo: con date valide invia, altrimenti porta al modulo */
   function goForm(room){
-    if(room!==undefined){state.room=room;sync({})}
-    const card=document.getElementById('richiesta');card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
-    const r=room?document.querySelector(`.room-ask[data-room="${room}"]`):null;
-    main.querySelector('.hint').textContent=r?fill(T.pickFor,{room:r.dataset.name}):main.querySelector('.hint').textContent;
+    if(room)state.room=room;
+    sync(null);
+    document.getElementById('richiesta').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    if(room&&fits(room))main.querySelector('.hint').textContent=fill(T.pickFor,{room:ROOMS[room].name});
     setTimeout(()=>main.a.focus({preventScroll:true}),350);
   }
-  document.querySelectorAll('[data-ask]').forEach(el=>el.addEventListener('click',e=>{
-    e.preventDefault();
-    if(hasDates())send(main);else goForm();
-  }));
-  const roomBtns=[...document.querySelectorAll('.room-ask')];
+  document.querySelectorAll('[data-ask]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(hasDates())send(main,true);else goForm()}));
   roomBtns.forEach(bt=>bt.addEventListener('click',()=>{
-    state.room=bt.dataset.room;sync({});
-    if(hasDates())send(main);else goForm(bt.dataset.room);
+    const id=bt.dataset.room;
+    if(hasDates()&&fits(id)){state.room=id;sync(null);send(main,true)}else goForm(id);
   }));
-  function updRoomBtns(){
-    roomBtns.forEach(bt=>{bt.querySelector('span').textContent=hasDates()?fill(T.roomBtn,{room:bt.dataset.short,range:short(state.a,state.p)}):T.ask});
+  function updLabels(){
+    const ok=hasDates(), n=ok?diff(state.a,state.p):0;
+    document.querySelectorAll('[data-ask] .lbl').forEach(l=>l.textContent=ok?T.ask:T.pick);
+    roomBtns.forEach(bt=>{
+      const R=ROOMS[bt.dataset.room],tot=document.querySelector(`#room-${bt.dataset.room} .room-total`);
+      if(ok&&fits(bt.dataset.room)){bt.querySelector('.lbl').textContent=fill(T.roomBtn,{room:R.short,tot:nf(R.price*n)});tot.textContent=fill(T.total,{n,nn:T.nights[n===1?0:1],range:short(state.a,state.p),tot:nf(R.price*n)})}
+      else{bt.querySelector('.lbl').textContent=T.pick;tot.textContent=''}
+    });
   }
 
   /* bottoni fissi: spariscono vicino ai moduli */
   const fl=document.getElementById('float'),mb=document.getElementById('mbar');
   const seen=new Set();
   if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
-      const hide=seen.size>0;fl.classList.toggle('off',hide);mb.classList.toggle('off',seen.has(document.getElementById('contatti')))},{threshold:.15});
-    ['richiesta','contatti'].forEach(id=>io.observe(document.getElementById(id)));
-    const heroIo=new IntersectionObserver(([e])=>{if(e.isIntersecting)fl.classList.add('off')},{threshold:.5});
-    heroIo.observe(document.querySelector('.hero'));
+    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id));
+      fl.classList.toggle('off',seen.size>0);mb.classList.toggle('off',seen.has('richiesta')||seen.has('contatti'))},{threshold:.15});
+    ['richiesta','contatti','top-hero'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
   }
 
   /* galleria + lightbox */
-  const lb=document.getElementById('lb'),ct=lb.querySelector('.ct'),lbImg=document.createElement('img');lb.insertBefore(lbImg,lb.querySelector('.bar'));
+  const lb=document.getElementById('lb'),ct=lb.querySelector('.ct'),cap=lb.querySelector('.cap'),lbImg=document.createElement('img');lb.insertBefore(lbImg,lb.querySelector('.bar'));
   const items=[...document.querySelectorAll('#gal img'),...document.querySelectorAll('.room-photo img')];
   let cur=0,back=null;
-  function show(n){cur=(n+items.length)%items.length;lbImg.src=items[cur].src;lbImg.alt=items[cur].alt;ct.textContent=`${cur+1} / ${items.length}`}
+  function show(n){cur=(n+items.length)%items.length;lbImg.src=items[cur].src;lbImg.alt=items[cur].alt;ct.textContent=`${cur+1} / ${items.length}`;cap.textContent=items[cur].alt}
   function lbOpen(n,from){back=from;show(n);lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
   function lbClose(){lb.hidden=true;document.body.style.overflow='';back&&back.focus()}
   items.forEach((im,k)=>im.parentElement.addEventListener('click',()=>lbOpen(k,im.parentElement)));
@@ -642,10 +679,11 @@ const T={"menuOpen": "Abrir el menú", "menuClose": "Cerrar el menú", "adulti":
   /* mappa solo su richiesta */
   document.getElementById('map-btn').onclick=()=>{
     const m=document.getElementById('map');
-    m.innerHTML=`<iframe title="${T.mapTitle}" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${T.mapQ}&hl=${T.mapHl}&z=14&output=embed"></iframe>`;
+    m.innerHTML=`<iframe title="${T.mapTitle}" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${T.mapQ}&hl=${T.mapHl}&z=14&output=embed"></iframe>`;
     m.style.padding='0';
+    m.querySelector('iframe').focus();
   };
-  sync({});
+  sync(null);
 })();
 </script>
 </body>
