@@ -4,15 +4,27 @@
   const T = Object.assign({
     mesi: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
     gg: ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],
-    mesePrec: "Mese precedente", meseSucc: "Mese successivo", occupato: "Occupato",
-    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato (×) · prezzo a notte',
+    mesePrec: "Mese precedente", meseSucc: "Mese successivo", occupato: "Occupato", chiuso: "Chiuso",
+    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato o chiuso (×) · prezzo a notte · aperti dal 1° maggio al 31 ottobre',
     ospiti: "ospiti", da: "da", aNotte: "a notte", vediCal: "Vedi calendario e prezzi", nascondiCal: "Nascondi calendario"
   }, window.PODERE_T || {});
   const MESI = T.mesi, GG = T.gg;
   const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
+  /* Periodo di apertura da data.js (apertura: { dal: "MM-GG", al: "MM-GG" }). */
+  const AP = (window.PODERE && window.PODERE.apertura) || { dal: "01-01", al: "12-31" };
+  const aperto = data => data.slice(5) >= AP.dal && data.slice(5) <= AP.al;
+  window.podereAperto = aperto;
+  /* Primo giorno aperto a partire da una data ISO. */
+  window.poderePrimoAperto = function (data) {
+    const y = +data.slice(0, 4);
+    if (data.slice(5) < AP.dal) return `${y}-${AP.dal}`;
+    if (data.slice(5) > AP.al) return `${y + 1}-${AP.dal}`;
+    return data;
+  };
+
   function prezzoGiorno(p, data, dow) {
-    if (p.occupate.includes(data)) return null;
+    if (!aperto(data) || p.occupate.includes(data)) return null;
     if (p.speciali && p.speciali[data] != null) return p.speciali[data];
     let v = p.base;
     for (const s of p.stagioni) if (data >= s.dal && data <= s.al) v = s.prezzo;
@@ -21,7 +33,10 @@
   }
 
   function calendario(el, camera) {
-    const oggi = new Date();
+    const now = new Date();
+    const oggiIso = iso(now.getFullYear(), now.getMonth(), now.getDate());
+    const primo0 = window.poderePrimoAperto(oggiIso);
+    const oggi = new Date(+primo0.slice(0, 4), +primo0.slice(5, 7) - 1, 1); /* si parte dal primo mese aperto */
     const stato = { y: oggi.getFullYear(), m: oggi.getMonth() };
     const limite = 18; // mesi navigabili
     let offset = 0;
@@ -31,7 +46,6 @@
       const primo = new Date(y, m, 1);
       const start = (primo.getDay() + 6) % 7;
       const giorni = new Date(y, m + 1, 0).getDate();
-      const oggiIso = iso(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
       let h = `<div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="${T.mesePrec}" ${offset === 0 ? "disabled" : ""}>‹</button>
         <strong>${MESI[m]} ${y}</strong>
         <button type="button" class="cal-nav" data-d="1" aria-label="${T.meseSucc}" ${offset >= limite ? "disabled" : ""}>›</button></div>
@@ -43,7 +57,8 @@
         const passato = data < oggiIso;
         const pr = passato ? null : prezzoGiorno(camera.prezzi, data, dow);
         const cls = passato ? "past" : pr === null ? "busy" : "free";
-        h += `<span class="cal-cell ${cls}"${cls === "busy" ? ` title="${T.occupato}" aria-label="${d} ${MESI[m]}: ${T.occupato}"` : ""}><i>${d}</i><b>${pr === null ? (passato ? "" : "×") : "€" + pr}</b></span>`;
+        const motivo = aperto(data) ? T.occupato : T.chiuso;
+        h += `<span class="cal-cell ${cls}"${cls === "busy" ? ` title="${motivo}" aria-label="${d} ${MESI[m]}: ${motivo}"` : ""}><i>${d}</i><b>${pr === null ? (passato ? "" : "×") : "€" + pr}</b></span>`;
       }
       h += `</div><p class="cal-legend">${T.legenda}</p>`;
       el.innerHTML = h;

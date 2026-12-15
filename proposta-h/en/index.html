@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Il Podere · B&B in Trani with pool, in a villa among olive trees | Puglia, Italy</title>
+<title>Il Podere · Countryside B&B in Trani, in a villa among olive trees | Puglia, Italy</title>
 <link rel="alternate" hreflang="it" href="https://www.ilpoderetrani.com/proposta-h/">
 <link rel="alternate" hreflang="x-default" href="https://www.ilpoderetrani.com/proposta-h/">
 <link rel="alternate" hreflang="en" href="https://www.ilpoderetrani.com/proposta-h/en/">
 <link rel="alternate" hreflang="es" href="https://www.ilpoderetrani.com/proposta-h/es/">
-<meta name="description" content="Il Podere: bed &amp; breakfast in a historic villa near the sea in Trani, Puglia, with pool, garden, breakfast and free parking. Ask for availability on WhatsApp.">
-<link rel="preload" as="image" href="../../shared/img/hp/hp01.webp" fetchpriority="high">
+<meta name="description" content="Il Podere: bed &amp; breakfast in a historic villa near the sea in Trani, Puglia, with garden, breakfast and free parking. Open 1 May to 31 October. Ask for availability on WhatsApp.">
+<link rel="preload" as="image" href="../../shared/img/hp/hp03.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/calendar.css">
@@ -223,6 +223,15 @@ footer li a:hover{color:var(--terra)}
 footer p{font-size:.9375rem}
 footer .legal{max-width:1160px;margin:3rem auto 0;border-top:1px solid var(--line);padding-top:1.4rem;font-size:.875rem;color:var(--mute)}
 footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
+/* social */
+.social{display:inline-flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}
+.social a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;text-decoration:none;font-weight:600}
+.social svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.social a:hover{color:var(--terra)}
+.top .social{gap:.2rem .9rem}.top .social a{min-height:0}.top .social svg{width:1.15rem;height:1.15rem}.top .social span{display:none}
+.social-row{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.9rem;margin:0!important;max-width:none}
+.social-row b{font-family:var(--sans);margin-right:.4rem}
+footer .foot-soc{margin-top:1rem}
 
 @media(max-width:1140px){
  header{height:64px}
@@ -270,9 +279,9 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){
 .wa-float{display:none!important}
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1.6fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#f7f1e6;border-top:1px solid rgba(29,59,51,.15);transition:transform .25s}
+.top-r a[href^="tel:"]{display:none}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#f7f1e6;border-top:1px solid rgba(29,59,51,.15);transition:transform .25s}
 .mbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none}
-.mbar .call{border:1.5px solid #1d3b33;color:#1d3b33;background:#f7f1e6}
 .mbar .wa{background:#1f7a4d;color:#fff}
 .mbar.off{transform:translateY(110%)}
 body{padding-bottom:72px}
@@ -286,10 +295,10 @@ body{padding-bottom:72px}
  "name": "Il Podere",
  "url": "https://www.ilpoderetrani.com/proposta-h/en/",
  "inLanguage": "en",
- "description": "B&B in a villa with pool and garden, between the countryside and the sea of Trani. Rooms with private bathroom, breakfast, free parking.",
+ "description": "B&B in a villa with garden, between the countryside and the sea of Trani. Rooms with private bathroom, breakfast, free parking.",
  "image": [
-  "https://www.ilpoderetrani.com/shared/img/hp/hp01.webp",
-  "https://www.ilpoderetrani.com/shared/img/hp/hp03.webp"
+  "https://www.ilpoderetrani.com/shared/img/hp/hp03.webp",
+  "https://www.ilpoderetrani.com/shared/img/hp/hp05.webp"
  ],
  "telephone": "+39 339 437 0387",
  "email": "ilpoderetrani@gmail.com",
@@ -303,11 +312,6 @@ body{padding-bottom:72px}
   "addressCountry": "IT"
  },
  "amenityFeature": [
-  {
-   "@type": "LocationFeatureSpecification",
-   "name": "Swimming pool",
-   "value": true
-  },
   {
    "@type": "LocationFeatureSpecification",
    "name": "Free parking",
@@ -338,7 +342,7 @@ body{padding-bottom:72px}
 </script>
 </head>
 <body>
-<div class="top"><span>Trani ✦ Puglia ✦ The pleasure of being somewhere else</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../es/" hreflang="es" lang="es">Español</a></span></div>
+<div class="top"><span>Trani ✦ Puglia ✦ The pleasure of being somewhere else</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><span class="social top-soc"><a href="https://www.instagram.com/ilpodere_trani/" target="_blank" rel="noopener" aria-label="Il Podere on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>ilpodere_trani</span></a><a href="https://www.facebook.com/ilpodere" target="_blank" rel="noopener" aria-label="Il Podere on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 3.9v2.4H8v3h2.5V21"/></svg><span>ilpodere</span></a></span><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../es/" hreflang="es" lang="es">Español</a></span></div>
 <header>
 <a class="logo" href="#top"><img class="logo-img" src="../../shared/img/logo-verde.png" alt="" width="360" height="285"><span class="logo-t"><b>Il Podere</b><small>Trani · Puglia</small></span><span class="sr">Il Podere, back to top</span></a>
 <nav aria-label="Main">
@@ -351,7 +355,7 @@ body{padding-bottom:72px}
 <main id="top">
 <section class="hero"><div class="wrap">
 <div>
-<span class="kick">B&amp;B with pool · Trani, Puglia</span>
+<span class="kick">Countryside B&amp;B · Trani, Puglia</span>
 <h1>Time to<br>feel <em>good.</em></h1>
 <p class="lead">A villa surrounded by greenery, southern light and the sea of Trani. At Il Podere every stay is an invitation to slow down, find some space and enjoy the simple things.</p>
 <p class="from-price">Rooms with private bathroom <b>from €<span data-minprice>100</span> per night</b></p>
@@ -360,8 +364,7 @@ body{padding-bottom:72px}
 </div>
 <div class="archwrap">
 <div class="arch" id="slider" aria-roledescription="carousel" aria-label="Photos of the property">
-<div class="slide on"><img fetchpriority="high" src="../../shared/img/hp/hp01.webp" alt="The villa lit up at night, with the pool in the foreground" width="700" height="500"></div>
-<div class="slide"><img src="../../shared/img/hp/hp03.webp" alt="The villa's pink façade among flowering oleanders" width="700" height="500" loading="lazy"></div>
+<div class="slide on"><img fetchpriority="high" src="../../shared/img/hp/hp03.webp" alt="The villa's pink façade among flowering oleanders" width="700" height="500"></div>
 <div class="slide"><img src="../../shared/img/hp/hp02.webp" alt="The garden lawn with the porch and hedges" width="700" height="500" loading="lazy"></div>
 <div class="slide"><img src="../../shared/img/hp/hp05.webp" alt="The entrance avenue between two rows of oleanders" width="700" height="500" loading="lazy"></div>
 <div class="slide"><img src="../../shared/img/hp/hp04.webp" alt="The stone porch with a bench and geraniums" width="700" height="500" loading="lazy"></div>
@@ -373,7 +376,7 @@ body{padding-bottom:72px}
 </div></section>
 
 <section class="ask" id="richiesta" aria-labelledby="ask-t"><div class="askcard">
-<div><h2 id="ask-t">Your next escape to Puglia</h2><p>Choose your dates: we reply on WhatsApp with availability and price, usually the same day. You book directly with us, with no online payment.</p></div>
+<div><h2 id="ask-t">Your next escape to Puglia</h2><p>Choose your dates: we reply on WhatsApp with availability and price, usually the same day. You book directly with us, with no online payment. We're open from 1 May to 31 October.</p></div>
 <form class="form" id="ask-form">
 <label>Arrival<input type="date" name="a" required></label>
 <label>Departure<input type="date" name="p" required></label>
@@ -386,45 +389,46 @@ body{padding-bottom:72px}
 <section class="villa" id="villa"><div class="wrap">
 <div><span class="kick">The villa</span><h2>A place to<br><em>find yourself again.</em></h2>
 <p>Some places you remember for how they make you feel. Il Podere stands on a farm estate beside a historic villa, among olive trees, vineyards, orchards and avenues of oleanders: family hospitality for those looking for peace and a special base for discovering Puglia.</p>
-<p>Breakfast with fresh local produce, a day by the pool, a walk in the garden, then sunset at the harbour. In the evening it's back to the garden for a barbecue, the wood-fired oven, the hammock and a game of table football. You set the pace.</p>
+<p>Breakfast with fresh local produce, a day at the beach, a walk in the garden, then sunset at the harbour. In the evening it's back to the garden for a barbecue, the wood-fired oven, the hammock and a game of table football. You set the pace.</p>
 <p class="sign">Simply, Puglia.</p></div>
 <figure><img src="../../shared/img/hp/hp05.webp" alt="The entrance avenue between flowering oleanders, with the villa in the background" width="700" height="500" loading="lazy"><figcaption>The pleasure of slowing down<small>Between the countryside and the sea</small></figcaption></figure>
 </div></section>
 
 <section class="serv" id="servizi"><div class="wrap">
-<div class="head"><div><span class="kick">Amenities</span><h2>Pool, garden, breakfast.<br><em>And everything else, taken care of.</em></h2></div><p>For couples, families and small groups, with the freedom to enjoy Trani and the surrounding area.</p></div>
-<div class="feat"><article><div class="ph"><img src="../../shared/img/hp/hp01.webp" alt="The pool lit up in the evening in front of the villa" width="700" height="500" loading="lazy"></div><h3>Swimming pool</h3><p>Shared, with sun loungers and umbrellas, surrounded by the garden.</p></article><article><div class="ph txt"><p><span class="big">39</span>Airbnb reviews mention breakfast as a highlight</p></div><h3>Buffet breakfast</h3><p>Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce and, in season, fruit from the estate.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven lit, with the grill" width="700" height="500" loading="lazy"></div><h3>Garden, vegetable plot and wood-fired oven</h3><p>Barbecue, hammock and produce from the vegetable garden and orchard.</p></article></div>
+<div class="head"><div><span class="kick">Amenities</span><h2>Garden, breakfast, wood-fired oven.<br><em>And everything else, taken care of.</em></h2></div><p>For couples, families and small groups, with the freedom to enjoy Trani and the surrounding area.</p></div>
+<div class="feat"><article><div class="ph"><img src="../../shared/img/hp/hp02.webp" alt="The garden lawn with the porch and hedges" width="700" height="500" loading="lazy"></div><h3>Garden and porch</h3><p>The lawn, the shady porch and table football, for time outdoors.</p></article><article><div class="ph txt"><p><span class="big">39</span>Airbnb reviews mention breakfast as a highlight</p></div><h3>Buffet breakfast</h3><p>Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce and, in season, fruit from the estate.</p></article><article><div class="ph"><img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven lit, with the grill" width="700" height="500" loading="lazy"></div><h3>Garden, vegetable plot and wood-fired oven</h3><p>Barbecue, hammock and produce from the vegetable garden and orchard.</p></article></div>
 <ul class="prat" aria-label="Practical amenities"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 16.5v-9h3.3a2.7 2.7 0 0 1 0 5.4H9.5"/></svg><b>Free parking</b><span>On the property</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 12.8a8.5 8.5 0 0 1 11.6 0"/><path d="M9.4 16a4 4 0 0 1 5.2 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/></svg><b>Free Wi-Fi</b><span>And a workspace</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h-6M14 6h2.5l-1 3"/></svg><b>Bicycles</b><span>Trani centre in 8–10 minutes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-11M3 14.5h18v4M21 14.5v-3a2.5 2.5 0 0 0-2.5-2.5H11v5.5"/><circle cx="7" cy="11" r="1.8"/></svg><b>In your room</b><span>Private bathroom, TV, ceiling fan, hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></svg><b>Patio and courtyard</b><span>Outdoor spaces to spend time together</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M9 11v5M15 11v5"/></svg><b>Cot and luggage</b><span>Cot for little ones, luggage storage</span></li></ul>
 </div></section>
 
 <section class="rooms-s" id="camere"><div class="wrap">
 <div class="head"><span class="kick">Rooms</span><h2>Spaces to live in. <em>Memories to take home.</em></h2>
-<p>Rooms with private bathroom <b>from €<span data-minprice>100</span> per night</b>: the price is per room, not per person. Triple and quadruple rooms already include the extra beds (€<span data-extrabed>15</span> each). Same price all year round. Open the calendar to see free dates, then message us on WhatsApp.</p></div>
-<div class="rooms" id="rooms"><article class="room" id="room-doppia"><img class="room-img" src="../../shared/img/hp/hp14.webp" alt="Double Room" loading="lazy"><div class="room-body"><h3>Double Room</h3><p class="room-meta">2 guests · 1 double bed</p><p>Exposed stone, wooden ceiling and a French window onto the garden. Private bathroom.</p><p class="room-from"> <strong>€100</strong> per night, per room</p></div></article><article class="room" id="room-tripla"><img class="room-img" src="../../shared/img/hp/hp09.webp" alt="Triple Room" loading="lazy"><div class="room-body"><h3>Triple Room</h3><p class="room-meta">3 guests · 1 double bed + 1 extra bed</p><p>Spacious, with ceiling fan, TV and direct access to the patio. Price includes one extra bed.</p><p class="room-from"> <strong>€115</strong> per night, per room</p></div></article><article class="room" id="room-quadrupla"><img class="room-img" src="../../shared/img/hp/hp08.webp" alt="Quadruple Room" loading="lazy"><div class="room-body"><h3>Quadruple Room</h3><p class="room-meta">4 guests · 1 double bed + 2 extra beds</p><p>Made for families and small groups, with plenty of space and a private bathroom. Price includes two extra beds.</p><p class="room-from"> <strong>€130</strong> per night, per room</p></div></article></div>
+<p>Six rooms, all with private bathroom, <b>from €<span data-minprice>100</span> per night</b>: the price is per room, not per person. Triple and quadruple rooms already include the extra beds (€<span data-extrabed>15</span> each). Same price all season, from 1 May to 31 October. Only the quadruple room has air conditioning (€10 per day, flat rate for longer stays). Open the calendar to see free dates, then message us on WhatsApp.</p></div>
+<div class="rooms" id="rooms"><article class="room" id="room-doppia-singoli"><img class="room-img" src="../../shared/img/hp/hp08.webp" alt="Twin room" loading="lazy"><div class="room-body"><h3>Twin room</h3><p class="room-meta">2 guests · 2 single beds</p><p>Two single beds, private bathroom and ceiling fan.</p><p class="room-from"> <strong>€100</strong> per night, per room</p></div></article><article class="room" id="room-matrimoniale"><img class="room-img" src="../../shared/img/hp/hp14.webp" alt="Double room" loading="lazy"><div class="room-body"><h3>Double room</h3><p class="room-meta">2 guests · 1 double bed</p><p>Double bed, private bathroom and ceiling fan.</p><p class="room-from"> <strong>€100</strong> per night, per room</p></div></article><article class="room" id="room-matrimoniale-ampia"><img class="room-img" src="../../shared/img/hp/hp06.webp" alt="Large double room" loading="lazy"><div class="room-body"><h3>Large double room</h3><p class="room-meta">2 guests · 1 double bed</p><p>Our most spacious double, with private bathroom and ceiling fan.</p><p class="room-from"> <strong>€100</strong> per night, per room</p></div></article><article class="room" id="room-tripla-terrazzo"><img class="room-img" src="../../shared/img/hp/hp09.webp" alt="Triple room with terrace" loading="lazy"><div class="room-body"><h3>Triple room with terrace</h3><p class="room-meta">3 guests · 3 beds</p><p>With a terrace, private bathroom and ceiling fan. Price includes one extra bed.</p><p class="room-from"> <strong>€115</strong> per night, per room</p></div></article><article class="room" id="room-tripla-giardino"><img class="room-img" src="../../shared/img/hp/hp16.webp" alt="Triple room with garden view" loading="lazy"><div class="room-body"><h3>Triple room with garden view</h3><p class="room-meta">3 guests · 3 beds</p><p>Overlooking the garden, with private bathroom and ceiling fan. Price includes one extra bed.</p><p class="room-from"> <strong>€115</strong> per night, per room</p></div></article><article class="room" id="room-quadrupla"><img class="room-img" src="../../shared/img/hp/hp17.webp" alt="Quadruple room with garden view" loading="lazy"><div class="room-body"><h3>Quadruple room with garden view</h3><p class="room-meta">4 guests · 4 beds</p><p>For families and small groups, overlooking the garden, with private bathroom. The only room with air conditioning: €10 per day, flat rate for longer stays. Price includes two extra beds.</p><p class="room-from"> <strong>€130</strong> per night, per room</p></div></article></div>
 </div></section>
 
-<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Reviews</span><h2>What our <em>guests say.</em></h2><div class="osp" id="ospiti-box"><div class="osp-score"><strong>4.85</strong><span>out of 5 · 121 reviews on Airbnb</span></div><div class="osp-cat"><div><span>Cleanliness</span><i style="--w:98%"></i><b>4.9</b></div><div><span>Accuracy</span><i style="--w:98%"></i><b>4.9</b></div><div><span>Check-in</span><i style="--w:100%"></i><b>5.0</b></div><div><span>Communication</span><i style="--w:100%"></i><b>5.0</b></div><div><span>Location</span><i style="--w:90%"></i><b>4.5</b></div><div><span>Value</span><i style="--w:98%"></i><b>4.9</b></div></div><div class="osp-temi"><h3>What guests mention</h3><div><span>Hospitality</span><i style="--w:100%"></i><b>104</b></div><div><span>Pool</span><i style="--w:52%"></i><b>54</b></div><div><span>Breakfast</span><i style="--w:38%"></i><b>39</b></div><div><span>Outdoor spaces</span><i style="--w:37%"></i><b>38</b></div><div><span>Location</span><i style="--w:35%"></i><b>36</b></div><div><span>Cleanliness</span><i style="--w:28%"></i><b>29</b></div><small>Number of reviews mentioning each topic</small></div></div><div class="quotes" id="quotes"><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>The owner was incredibly friendly and made us feel very welcome from the moment we arrived. […] Cycling around the area felt like being part of an Italian movie.</blockquote><figcaption><b>Aleksandra</b><span>Airbnb · July 2026</span></figcaption></figure><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>A charming villa with a stunning pool and vineyards all around. We also got to enjoy fresh produce from the garden, including eggplants, grapes, wine, and kaki, which was a real highlight.</blockquote><figcaption><b>Chiara</b><span>Airbnb · October 2025</span></figcaption></figure><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>The place lets you feel as free as at home and, at the same time, pampered as in a hotel: just what we were looking for.</blockquote><figcaption><b>Serena</b><span>Airbnb · July 2023 · translated from Italian</span></figcaption></figure></div><p class="quotes-all"><a id="quotes-link" target="_blank" rel="noopener">Read all reviews on Airbnb ↗</a></p></div></section>
+<section class="ospiti" id="ospiti"><div class="wrap"><span class="kick">Reviews</span><h2>What our <em>guests say.</em></h2><div class="osp" id="ospiti-box"><div class="osp-score"><strong>4.85</strong><span>out of 5 · 121 reviews on Airbnb</span></div><div class="osp-cat"><div><span>Cleanliness</span><i style="--w:98%"></i><b>4.9</b></div><div><span>Accuracy</span><i style="--w:98%"></i><b>4.9</b></div><div><span>Check-in</span><i style="--w:100%"></i><b>5.0</b></div><div><span>Communication</span><i style="--w:100%"></i><b>5.0</b></div><div><span>Location</span><i style="--w:90%"></i><b>4.5</b></div><div><span>Value</span><i style="--w:98%"></i><b>4.9</b></div></div><div class="osp-temi"><h3>What guests mention</h3><div><span>Hospitality</span><i style="--w:100%"></i><b>104</b></div><div><span>Breakfast</span><i style="--w:38%"></i><b>39</b></div><div><span>Outdoor spaces</span><i style="--w:37%"></i><b>38</b></div><div><span>Location</span><i style="--w:35%"></i><b>36</b></div><div><span>Cleanliness</span><i style="--w:28%"></i><b>29</b></div><small>Number of reviews mentioning each topic</small></div></div><div class="quotes" id="quotes"><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>The owner was incredibly friendly and made us feel very welcome from the moment we arrived. […] Cycling around the area felt like being part of an Italian movie.</blockquote><figcaption><b>Aleksandra</b><span>Airbnb · July 2026</span></figcaption></figure><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>A charming villa with […] vineyards all around. We also got to enjoy fresh produce from the garden, including eggplants, grapes, wine, and kaki, which was a real highlight.</blockquote><figcaption><b>Chiara</b><span>Airbnb · October 2025</span></figcaption></figure><figure><div class="stars" role="img" aria-label="5/5">★★★★★</div><blockquote>The place lets you feel as free as at home and, at the same time, pampered as in a hotel: just what we were looking for.</blockquote><figcaption><b>Serena</b><span>Airbnb · July 2023 · translated from Italian</span></figcaption></figure></div><p class="quotes-all"><a id="quotes-link" target="_blank" rel="noopener">Read all reviews on Airbnb ↗</a></p></div></section>
 
 <section class="gal-s" id="galleria"><div class="wrap">
 <div class="head"><div><span class="kick">Photos</span><h2>Il Podere, <em>as it is.</em></h2></div><p>A look at the property: the rooms, the outdoor spaces and the feel of a holiday in Trani. Tap a photo to enlarge it.</p></div>
 <div class="gal" id="gal">
-<img src="../../shared/img/hp/hp01.webp" alt="The villa lit up at night and the pool" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp03.webp" alt="The villa's pink façade among the oleanders" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp05.webp" alt="The avenue of oleanders" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp14.webp" alt="Double room with a French window onto the garden" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp09.webp" alt="Room with a double and a single bed and a stone wall" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp02.webp" alt="The garden lawn and the porch" width="700" height="500" loading="lazy">
 <img src="../../shared/img/hp/hp15.webp" alt="The wood-fired oven alight, with the grill" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp06.webp" alt="Double room with a wooden ceiling and fan" width="700" height="500" loading="lazy">
 <img class="w" src="../../shared/img/hp/hp04.webp" alt="The stone porch with a bench and geraniums" width="700" height="500" loading="lazy">
-<img data-more hidden src="../../shared/img/hp/hp06.webp" alt="Double room with a wooden ceiling and fan" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp08.webp" alt="Room with several beds and a desk" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp16.webp" alt="Room with a double bed and single beds, window onto the garden" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp17.webp" alt="Room with a French window onto the garden" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp07.webp" alt="The porch with a swing seat" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp10.webp" alt="Wrought-iron chairs in the flowering courtyard" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp11.webp" alt="A corner of the garden among purple flowers" width="700" height="500" loading="lazy">
 <img data-more hidden src="../../shared/img/hp/hp12.webp" alt="Potted succulents in the garden" width="700" height="500" loading="lazy">
-<img data-more hidden class="w" src="../../shared/img/hp/hp13.webp" alt="Guests playing table football in the garden" width="700" height="500" loading="lazy">
+<img data-more hidden src="../../shared/img/hp/hp13.webp" alt="Guests playing table football in the garden" width="700" height="500" loading="lazy">
 </div>
-<p class="gal-more"><button type="button" class="btn ghost" id="gal-btn" aria-controls="gal" aria-expanded="false">Show 7 more photos</button></p>
+<p class="gal-more"><button type="button" class="btn ghost" id="gal-btn" aria-controls="gal" aria-expanded="false">Show 8 more photos</button></p>
 </div></section>
 
 <section class="trani" id="trani"><div class="wrap">
@@ -450,15 +454,15 @@ body{padding-bottom:72px}
 <span class="kick">Frequently asked questions</span><h2>Before you <em>write to us.</em></h2>
 <div class="faq-list">
 <details><summary>Is there parking?</summary><p>Yes, free, inside the property.</p></details>
-<details><summary>Is the pool private or shared?</summary><p>It is shared by Il Podere's guests, with sun loungers and umbrellas.</p></details>
+<details><summary>When are you open?</summary><p>From 1 May to 31 October. The property is closed the rest of the year.</p></details>
 <details><summary>What is breakfast like?</summary><p>A buffet with croissants, Apulian focaccia, fruit, cereals and coffee, with local produce and, in season, fruit from our garden.</p></details>
 <details><summary>What are check-in and check-out times?</summary><p>We arrange check-in and check-out with you on WhatsApp or by email, to suit your travel plans.</p></details>
-<details><summary>Is there air conditioning?</summary><p>The rooms have ceiling fans. If air conditioning matters to you, ask us on WhatsApp before booking.</p></details>
+<details><summary>Is there air conditioning?</summary><p>Only the quadruple room with garden view has air conditioning, for an extra €10 per day (ask us for a flat rate on longer stays). The other rooms have ceiling fans.</p></details>
 <details><summary>Are pets allowed?</summary><p>Please write to us before booking and we'll tell you whether it is possible for your dates.</p></details>
 <details><summary>Is there Wi-Fi?</summary><p>Yes, free, with a desk if you need to work.</p></details>
 <details><summary>Can I reach the centre without a car?</summary><p>Yes: we lend bicycles, and Trani centre is an 8–10 minute ride away.</p></details>
 <details><summary>Travelling with children?</summary><p>A cot is available on request; there are outdoor spaces to play and rooms with up to 4 beds.</p></details>
-<details><summary>How much does it cost?</summary><p>€<span data-minprice>100</span> per night per room; each extra bed costs €<span data-extrabed>15</span> per night. The price is the same all year round, August included; only the local tourist tax is added.</p></details>
+<details><summary>How much does it cost?</summary><p>€<span data-minprice>100</span> per night per room; each extra bed costs €<span data-extrabed>15</span> per night. The price is the same all season, August included; only the local tourist tax is added.</p></details>
 <details><summary>How do I book, and why book direct?</summary><p>Message us on WhatsApp with your dates and number of guests: we reply with availability and price, usually the same day. Booking direct, you talk to us straight away, with no online payment and no booking-platform service fees.</p></details>
 <details><summary>Is there a tourist tax?</summary><p>Yes: €1.50 per night per guest over 16, paid at the property.</p></details>
 </div>
@@ -468,13 +472,13 @@ body{padding-bottom:72px}
 <div><span class="kick">Contact</span><h2>Your holiday<br><em>starts here.</em></h2>
 <p>Have dates in mind, or want to know which room suits you best? Write to us directly: we'll tell you about availability and terms, usually the same day.</p>
 <a class="btn" href="#richiesta">Check availability</a></div>
-<div class="ccard"><span class="kick">Il Podere · Trani</span><h3>See you in Puglia.</h3><div class="where-info contact-list"><div><b>WhatsApp / phone</b><a href="tel:+393394370387">+39 339 437 0387</a></div><div><b>Email</b><a href="mailto:ilpoderetrani@gmail.com">ilpoderetrani@gmail.com</a></div><div><b>Address</b>Via Lama delle Campane, 8 · 76125 Trani (BT), Italy</div></div><a class="wa-btn" data-wa></a></div>
+<div class="ccard"><span class="kick">Il Podere · Trani</span><h3>See you in Puglia.</h3><div class="where-info contact-list"><div><b>WhatsApp / phone</b><a href="tel:+393394370387">+39 339 437 0387</a></div><div><b>Email</b><a href="mailto:ilpoderetrani@gmail.com">ilpoderetrani@gmail.com</a></div><div><b>Address</b>Via Lama delle Campane, 8 · 76125 Trani (BT), Italy</div></div><p class="social-row"><b>Follow us</b><span class="social "><a href="https://www.instagram.com/ilpodere_trani/" target="_blank" rel="noopener" aria-label="Il Podere on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>ilpodere_trani</span></a><a href="https://www.facebook.com/ilpodere" target="_blank" rel="noopener" aria-label="Il Podere on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 3.9v2.4H8v3h2.5V21"/></svg><span>ilpodere</span></a></span></p><a class="wa-btn" data-wa></a></div>
 </div></section>
 </main>
 
 <footer>
 <div class="cols">
-<div><img class="logo-foot" src="../../shared/img/logo-verde.png" alt="Drawing of the villa's façade" width="360" height="285"><h3>Il Podere</h3><p>Time that is truly yours, between green countryside and the charm of the sea. Bed &amp; Breakfast in Trani (BT), Puglia, Italy.</p></div>
+<div><img class="logo-foot" src="../../shared/img/logo-verde.png" alt="Drawing of the villa's façade" width="360" height="285"><h3>Il Podere</h3><p>Time that is truly yours, between green countryside and the charm of the sea. Bed &amp; Breakfast in Trani (BT), Puglia, Italy.</p><span class="social foot-soc"><a href="https://www.instagram.com/ilpodere_trani/" target="_blank" rel="noopener" aria-label="Il Podere on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>ilpodere_trani</span></a><a href="https://www.facebook.com/ilpodere" target="_blank" rel="noopener" aria-label="Il Podere on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 3.9v2.4H8v3h2.5V21"/></svg><span>ilpodere</span></a></span></div>
 <div><h3>Explore</h3><ul><li><a href="#villa">The villa</a></li><li><a href="#servizi">Amenities</a></li><li><a href="#camere">Rooms and prices</a></li><li><a href="#ospiti">Reviews</a></li><li><a href="#galleria">Photos</a></li><li><a href="#trani">Trani and around</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contatti">Contact</a></li><li><a href="../" hreflang="it" lang="it">Versione italiana</a></li><li><a href="../es/" hreflang="es" lang="es">Versión en español</a></li></ul></div>
 </div>
 <div class="legal">© Il Podere · Trani · <span id="cin">CIN IT110009B400076757</span> · Tourist tax: €1.50 per night per guest over 16, paid at the property<br>Requests open WhatsApp: nothing is booked automatically. No tracking. · Proposal H<br><a class="back-link" href="../../proposte/">← All proposals (Italian)</a></div>
@@ -487,13 +491,12 @@ body{padding-bottom:72px}
 const P=window.PODERE;
 P.fotoBase='../../shared/img/';
 P.voti.forEach(v=>v.voto=v.voto.replace(',','.'));P.ospiti.voto=P.ospiti.voto.replace(',','.');
-const f={doppia:'hp/hp14.webp',tripla:'hp/hp09.webp',quadrupla:'hp/hp08.webp'};P.camere.forEach(c=>{if(f[c.id])c.foto=f[c.id]});
 window.PODERE_T={
   lang:'en', locale:'en-GB', dec:'.',
   mesi:['January','February','March','April','May','June','July','August','September','October','November','December'],
   gg:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-  mesePrec:'Previous month', meseSucc:'Next month', occupato:'Booked',
-  legenda:'<span class="dot free"></span>Available <span class="dot busy"></span>Booked (×) · price per night',
+  mesePrec:'Previous month', meseSucc:'Next month', occupato:'Booked', chiuso:'Closed',
+  legenda:'<span class="dot free"></span>Available <span class="dot busy"></span>Booked or closed (×) · price per night · open 1 May to 31 October',
   ospiti:'guests', da:'', aNotte:'per night, per room', vediCal:'See calendar and prices', nascondiCal:'Hide calendar',
   su:'out of', recensioni:'reviews', votiAggiornati:'Ratings updated',
   scriviciWa:'Message us on WhatsApp', chiediWa:'Ask on WhatsApp',
@@ -501,13 +504,13 @@ window.PODERE_T={
   mappa:'Map', indirizzo:'Address', comeArrivare:'Get directions →', telefono:'WhatsApp / phone', email:'Email',
   suRecAirbnb:(su,n)=>`out of ${su} · ${n} reviews on Airbnb`, citano:'What guests mention', citanoNota:'Number of reviews mentioning each topic',
   apriMenu:'Open menu', chiudiMenu:'Close menu', chiudi:'Close',
-  slide:['The villa at night','The villa among the oleanders','The garden','The entrance avenue','The stone porch'],
+  slide:['The villa among the oleanders','The garden','The entrance avenue','The stone porch'],
   foto:'Photo',
   ospitiTxt:(a,b)=>`${a} ${a==='1'?'adult':'adults'}`+(b?` and ${b} ${b===1?'child':'children'}`:''),
   msgForm:(da,a,osp)=>`Hello, is there availability at Il Podere from ${da} to ${a} for ${osp}? Could you tell me the price? Thank you.`,
   msgCameraDate:(n,da,a)=>`Hello, is the ${n} at Il Podere available from ${da} to ${a}? Could you tell me the price? Thank you.`,
-  chiama:'Call',
-  galMore:'Show 7 more photos', galLess:'Show fewer photos', tradotta:'translated from Italian'
+  chiusoMsg:'We\'re open from 1 May to 31 October: please choose dates in that period.',
+  galMore:'Show 8 more photos', galLess:'Show fewer photos', tradotta:'translated from Italian'
 };
 P.messaggioWhatsapp="Hello, I'd like to know about availability and prices at Il Podere.";
 P.votiAggiornati='December 2026';
@@ -517,24 +520,26 @@ P.arrivo=[
   {titolo:'Parking',testo:'Free, inside the property'},
   {titolo:'Check-in',testo:'Arranged with us on WhatsApp or by email'}];
 P.servizi=[
-  {t:'Swimming pool',d:'Shared, with sun loungers and umbrellas'},
   {t:'Buffet breakfast',d:'Croissants, Apulian focaccia, fruit, cereals and coffee, with local produce'},
   {t:'Bicycles',d:'To reach Trani centre in 8–10 minutes'},
   {t:'Barbecue, vegetable garden and hammock',d:'With produce from the garden and orchard'},
   {t:'Free parking',d:'Inside the property'},
   {t:'Wi-Fi and workspace',d:'Free Wi-Fi and a dedicated desk'},
-  {t:'In your room',d:'Private bathroom, TV, ceiling fan, hairdryer'},
+  {t:'In your room',d:'Private bathroom, TV, ceiling fan (air conditioning in the quadruple), hairdryer'},
   {t:'Patio, courtyard, cot and luggage storage',d:'Outdoor spaces and services for families'}];
 const C={
-  doppia:{nome:'Double Room',letti:'1 double bed',descrizione:'Exposed stone, wooden ceiling and a French window onto the garden. Private bathroom.'},
-  tripla:{nome:'Triple Room',letti:'1 double bed + 1 extra bed',descrizione:'Spacious, with ceiling fan, TV and direct access to the patio. Price includes one extra bed.'},
-  quadrupla:{nome:'Quadruple Room',letti:'1 double bed + 2 extra beds',descrizione:'Made for families and small groups, with plenty of space and a private bathroom. Price includes two extra beds.'}};
+  'doppia-singoli':{nome:'Twin room',letti:'2 single beds',descrizione:'Two single beds, private bathroom and ceiling fan.'},
+  'matrimoniale':{nome:'Double room',letti:'1 double bed',descrizione:'Double bed, private bathroom and ceiling fan.'},
+  'matrimoniale-ampia':{nome:'Large double room',letti:'1 double bed',descrizione:'Our most spacious double, with private bathroom and ceiling fan.'},
+  'tripla-terrazzo':{nome:'Triple room with terrace',letti:'3 beds',descrizione:'With a terrace, private bathroom and ceiling fan. Price includes one extra bed.'},
+  'tripla-giardino':{nome:'Triple room with garden view',letti:'3 beds',descrizione:'Overlooking the garden, with private bathroom and ceiling fan. Price includes one extra bed.'},
+  'quadrupla':{nome:'Quadruple room with garden view',letti:'4 beds',descrizione:'For families and small groups, overlooking the garden, with private bathroom. The only room with air conditioning: €10 per day, flat rate for longer stays. Price includes two extra beds.'}};
 P.camere.forEach(c=>Object.assign(c,C[c.id]||{}));
-const nomi={'Pulizia':'Cleanliness','Precisione':'Accuracy','Check-in':'Check-in','Comunicazione':'Communication','Posizione':'Location','Qualità/prezzo':'Value','Ospitalità':'Hospitality','Piscina':'Pool','Colazione':'Breakfast',"Spazi all'aperto":'Outdoor spaces'};
+const nomi={'Pulizia':'Cleanliness','Precisione':'Accuracy','Check-in':'Check-in','Comunicazione':'Communication','Posizione':'Location','Qualità/prezzo':'Value','Ospitalità':'Hospitality','Colazione':'Breakfast',"Spazi all'aperto":'Outdoor spaces'};
 P.ospiti.categorie.forEach(c=>c.n=nomi[c.n]||c.n);P.ospiti.temi.forEach(t=>t.n=nomi[t.n]||t.n);
 P.ospiti.citazioni=[
   {testo:'The owner was incredibly friendly and made us feel very welcome from the moment we arrived. […] Cycling around the area felt like being part of an Italian movie.',nome:'Aleksandra',voto:5,quando:'July 2026',tradotta:false},
-  {testo:'A charming villa with a stunning pool and vineyards all around. We also got to enjoy fresh produce from the garden, including eggplants, grapes, wine, and kaki, which was a real highlight.',nome:'Chiara',voto:5,quando:'October 2025',tradotta:false},
+  {testo:'A charming villa with […] vineyards all around. We also got to enjoy fresh produce from the garden, including eggplants, grapes, wine, and kaki, which was a real highlight.',nome:'Chiara',voto:5,quando:'October 2025',tradotta:false},
   {testo:'The place lets you feel as free as at home and, at the same time, pampered as in a hotel: just what we were looking for.',nome:'Serena',voto:5,quando:'July 2023',tradotta:true}];
 })();
 </script>
@@ -548,7 +553,7 @@ P.ospiti.citazioni=[
 (function(){
   const D=window.PODERE;
   const T=Object.assign({
-    slide:['La villa di sera','La villa tra gli oleandri','Il giardino','Il viale d\'ingresso','Il portico in pietra'],
+    slide:['La villa tra gli oleandri','Il giardino','Il viale d\'ingresso','Il portico in pietra'],
     foto:'Foto', locale:'it-IT',
     ospitiTxt:(a,b)=>`${a} ${a==='1'?'adulto':'adulti'}`+(b?` e ${b} ${b===1?'bambino':'bambini'}`:''),
     msgForm:(da,a,osp)=>`Buongiorno, vorrei sapere se c'è disponibilità a Il Podere dal ${da} al ${a} per ${osp}, e il prezzo. Grazie.`,
@@ -566,8 +571,16 @@ P.ospiti.citazioni=[
 
   /* richiesta disponibilità -> WhatsApp */
   const f=document.getElementById('ask-form');
-  const oggi=new Date().toISOString().slice(0,10);f.a.min=oggi;f.p.min=oggi;
-  f.a.addEventListener('change',()=>{f.p.min=f.a.value||oggi;if(f.p.value&&f.p.value<=f.a.value)f.p.value=''});
+  /* date solo nella stagione di apertura (data.js: apertura): arrivo fino al penultimo giorno, partenza dal secondo */
+  const d0=new Date(),oggi=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}-${String(d0.getDate()).padStart(2,'0')}`;
+  const AP=D.apertura,aperto=window.podereAperto,primo=window.poderePrimoAperto(oggi);
+  const addG=(v,n)=>{const x=new Date(v+'T12:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+  f.a.min=primo;f.a.max=addG((+primo.slice(0,4)+1)+'-'+AP.al,-1);f.p.min=addG(primo,1);f.p.max=(+primo.slice(0,4)+1)+'-'+AP.al;
+  const chk=()=>{const a=f.a.value,p=f.p.value;
+    f.a.setCustomValidity(a&&(!aperto(a)||a.slice(5)===AP.al)?T.chiusoMsg:'');
+    f.p.setCustomValidity(p&&(!aperto(p)||p.slice(5)===AP.dal||(a&&p.slice(0,4)!==a.slice(0,4)))?T.chiusoMsg:'')};
+  f.a.addEventListener('change',()=>{if(f.a.value){f.p.min=addG(f.a.value,1);f.p.max=f.a.value.slice(0,4)+'-'+AP.al;if(f.p.value&&f.p.value<=f.a.value)f.p.value=''}chk();if(f.a.validationMessage)f.a.reportValidity()});
+  f.p.addEventListener('change',()=>{chk();if(f.p.validationMessage)f.p.reportValidity()});
   const fmt=v=>new Date(v+'T12:00').toLocaleDateString(T.locale,{day:'numeric',month:'long',year:'numeric'});
   f.addEventListener('submit',e=>{e.preventDefault();
     const t=T.msgForm(fmt(f.a.value),fmt(f.p.value),T.ospitiTxt(f.ad.value,+f.bi.value));
@@ -579,9 +592,9 @@ P.ospiti.citazioni=[
     const c=D.camere.find(x=>w.closest('.room').id==='room-'+x.id);
     if(c)w.href=window.waUrl(T.msgCameraDate(c.nome,fmt(f.a.value),fmt(f.p.value)));
   }));
-  /* barra fissa su mobile: chiama + WhatsApp; sparisce sui contatti */
+  /* barra fissa su mobile: solo WhatsApp; sparisce sui contatti */
   const mb=document.createElement('nav');mb.className='mbar';mb.setAttribute('aria-label','WhatsApp');
-  mb.innerHTML=`<a class="call" href="tel:${D.telefono.replace(/\s/g,'')}">${(window.PODERE_T||{}).chiama||'Chiama'}</a><a class="wa" href="${window.waUrl()}" target="_blank" rel="noopener">WhatsApp</a>`;
+  mb.innerHTML=`<a class="wa" href="${window.waUrl()}" target="_blank" rel="noopener">WhatsApp</a>`;
   document.body.appendChild(mb);
   const ct=document.getElementById('contatti');
   if(ct&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>mb.classList.toggle('off',e.isIntersecting),{threshold:.2}).observe(ct);
