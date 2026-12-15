@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.ilpoderetrani.com/proposta-h/">
 <link rel="alternate" hreflang="en" href="https://www.ilpoderetrani.com/proposta-h/en/">
 <link rel="alternate" hreflang="es" href="https://www.ilpoderetrani.com/proposta-h/es/">
+<link rel="alternate" hreflang="cs" href="https://www.ilpoderetrani.com/proposta-h/cs/">
 <meta name="description" content="Il Podere: bed &amp; breakfast en una villa histórica cerca del mar de Trani, en Puglia, con jardín, desayuno y aparcamiento gratuito. Abierto del 1 de mayo al 31 de octubre. Consulta la disponibilidad por WhatsApp.">
 <link rel="preload" as="image" href="../../shared/img/hp/hp03.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,13 +49,6 @@ section{padding:6rem 6vw}
 .wa-btn,.wa-float{font-family:var(--sans)!important;font-weight:600}
 .wa-btn{font-size:.9375rem}
 
-/* striscia in alto */
-.top{background:var(--green-d);color:#e9e1d2;font-size:.875rem;display:flex;justify-content:space-between;align-items:center;padding:.45rem 4vw;gap:1rem}
-.top a{text-decoration:none;white-space:nowrap;font-weight:600}
-.top-r{display:flex;gap:.6rem 1.4rem;align-items:center}
-.top-r .lang + .lang{margin-left:-.8rem}
-.top a.lang{border:1px solid #e9e1d266;border-radius:99px;padding:.15rem .8rem}
-.top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:italic 400 .95rem var(--serif)}
 
 /* barra con stemma centrale */
 header{position:sticky;top:0;z-index:40;background:var(--paper);height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line)}
@@ -228,7 +222,6 @@ footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 .social a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;text-decoration:none;font-weight:600}
 .social svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .social a:hover{color:var(--terra)}
-.top .social{gap:.2rem .9rem}.top .social a{min-height:0}.top .social svg{width:1.15rem;height:1.15rem}.top .social span{display:none}
 .social-row{display:flex;align-items:center;gap:.4rem 1.2rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.9rem;margin:0!important;max-width:none}
 .social-row b{font-family:var(--sans);margin-right:.4rem}
 footer .foot-soc{margin-top:1rem}
@@ -270,7 +263,6 @@ footer .foot-soc{margin-top:1rem}
  .trips{grid-template-columns:1fr}
 }
 @media(max-width:600px){
- .top span:first-child{display:none}.top{justify-content:center}
  .rooms{grid-template-columns:1fr}
  .askcard{padding:1.4rem 1.2rem}
  .ccard{padding:1.6rem}
@@ -279,7 +271,6 @@ footer .foot-soc{margin-top:1rem}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){
 .wa-float{display:none!important}
-.top-r a[href^="tel:"]{display:none}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr;gap:.5rem;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#f7f1e6;border-top:1px solid rgba(29,59,51,.15);transition:transform .25s}
 .mbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none}
 .mbar .wa{background:#1f7a4d;color:#fff}
@@ -287,6 +278,19 @@ footer .foot-soc{margin-top:1rem}
 body{padding-bottom:72px}
 }
 @media(min-width:761px){.mbar{display:none}}
+/* selettore lingua nell'header */
+.lang-sw{position:relative;margin-left:1.2rem;z-index:3}
+.lang-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .75rem;border:1px solid #2b272140;border-radius:99px;background:none;color:inherit;font:600 .875rem/1 var(--sans);letter-spacing:.04em;cursor:pointer}
+.lang-btn:hover{border-color:var(--ink)}
+.flag{display:block;flex:none;width:1.4rem;height:.95rem;border-radius:2px;box-shadow:0 0 0 1px #0002}
+.caret{width:.75rem;height:.75rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.lang-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.lang-list{position:absolute;right:0;top:calc(100% + .5rem);min-width:11.5rem;margin:0;padding:.35rem;list-style:none;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 30px #2a1f1a26}
+.lang-list a{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.5rem .7rem;text-decoration:none;font-size:.9375rem;color:var(--ink)}
+.lang-list a:hover{background:var(--sand)}
+.lang-list a[aria-current]{font-weight:600}
+.lang-list a[aria-current]::after{content:"✓";margin-left:auto;color:var(--green)}
+@media(max-width:1140px){.lang-sw{margin:0 .6rem 0 auto}}
 </style>
 <script type="application/ld+json">
 {
@@ -342,7 +346,6 @@ body{padding-bottom:72px}
 </script>
 </head>
 <body>
-<div class="top"><span>Trani ✦ Puglia ✦ El placer de sentirse en otro lugar</span><span class="top-r"><a href="tel:+393394370387">+39 339 437 0387</a><span class="social top-soc"><a href="https://www.instagram.com/ilpodere_trani/" target="_blank" rel="noopener" aria-label="Il Podere en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>ilpodere_trani</span></a><a href="https://www.facebook.com/ilpodere" target="_blank" rel="noopener" aria-label="Il Podere en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 3.9v2.4H8v3h2.5V21"/></svg><span>ilpodere</span></a></span><a class="lang" href="../" hreflang="it" lang="it">Italiano</a><a class="lang" href="../en/" hreflang="en" lang="en">English</a></span></div>
 <header>
 <a class="logo" href="#top"><img class="logo-img" src="../../shared/img/logo-verde.png" alt="" width="360" height="285"><span class="logo-t"><b>Il Podere</b><small>Trani · Puglia</small></span><span class="sr">Il Podere, volver arriba</span></a>
 <nav aria-label="Principal">
@@ -350,6 +353,7 @@ body{padding-bottom:72px}
 <span class="gap" aria-hidden="true"></span>
 <a href="#galleria">Fotos</a><a href="#trani">Trani</a><a class="cta" href="#richiesta">Consultar disponibilidad</a>
 </nav>
+<div class="lang-sw"><button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list" aria-label="Idioma: Español"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg><span>ES</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><ul class="lang-list" id="lang-list" hidden><li><a href="../" hreflang="it" lang="it"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#009246" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce2b37" d="M2 0h1v2H2z"/></svg>Italiano</a></li><li><a href="../en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="gblen"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#gblen)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>English</a></li><li><a href="./" hreflang="es" lang="es" aria-current="page"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg>Español</a></li><li><a href="../cs/" hreflang="cs" lang="cs"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#d7141a" d="M0 0h3v2H0z"/><path fill="#fff" d="M0 0h3v1H0z"/><path fill="#11457e" d="M0 0l1.5 1L0 2z"/></svg>Čeština</a></li></ul></div>
 </header>
 
 <main id="top">
@@ -479,7 +483,7 @@ body{padding-bottom:72px}
 <footer>
 <div class="cols">
 <div><img class="logo-foot" src="../../shared/img/logo-verde.png" alt="Dibujo de la fachada de la villa" width="360" height="285"><h3>Il Podere</h3><p>El placer de vivir tu tiempo, entre la calma del verde y el encanto del mar. Bed &amp; Breakfast en Trani (BT), Puglia, Italia.</p><span class="social foot-soc"><a href="https://www.instagram.com/ilpodere_trani/" target="_blank" rel="noopener" aria-label="Il Podere en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>ilpodere_trani</span></a><a href="https://www.facebook.com/ilpodere" target="_blank" rel="noopener" aria-label="Il Podere en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.4-1.6 1.7-1.6h1.4V4.3c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 3.9v2.4H8v3h2.5V21"/></svg><span>ilpodere</span></a></span></div>
-<div><h3>Explora</h3><ul><li><a href="#villa">La villa</a></li><li><a href="#servizi">Servicios</a></li><li><a href="#camere">Habitaciones y precios</a></li><li><a href="#ospiti">Reseñas</a></li><li><a href="#galleria">Fotos</a></li><li><a href="#trani">Trani y alrededores</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contatti">Contacto</a></li><li><a href="../" hreflang="it" lang="it">Versione italiana</a></li><li><a href="../en/" hreflang="en" lang="en">English version</a></li></ul></div>
+<div><h3>Explora</h3><ul><li><a href="#villa">La villa</a></li><li><a href="#servizi">Servicios</a></li><li><a href="#camere">Habitaciones y precios</a></li><li><a href="#ospiti">Reseñas</a></li><li><a href="#galleria">Fotos</a></li><li><a href="#trani">Trani y alrededores</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contatti">Contacto</a></li><li><a href="../" hreflang="it" lang="it">Versione italiana</a></li><li><a href="../en/" hreflang="en" lang="en">English version</a></li><li><a href="../cs/" hreflang="cs" lang="cs">Česká verze</a></li></ul></div>
 </div>
 <div class="legal">© Il Podere · Trani · <span id="cin">CIN IT110009B400076757</span> · Tasa turística: 1,50 € por noche por huésped mayor de 16 años, a pagar en el alojamiento<br>La solicitud abre WhatsApp: no se realiza ninguna reserva automática. Sin rastreo. · Propuesta H<br><a class="back-link" href="../../proposte/">← Todas las propuestas (en italiano)</a></div>
 </footer>
@@ -547,7 +551,7 @@ P.ospiti.citazioni=[
 <script src="../../shared/widgets.js"></script>
 <script src="../../shared/where.js"></script>
 <script src="../../shared/extra.js"></script>
-<script src="../../shared/nav.js"></script>
+<script src="../../shared/nav.js?v=2"></script>
 <script>
 (function(){
   const D=window.PODERE;

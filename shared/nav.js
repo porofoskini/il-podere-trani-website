@@ -19,6 +19,15 @@
     addEventListener("scroll", upd, { passive: true }); upd();
   }
 
+  /* selettore lingua a tendina */
+  const lb = document.querySelector(".lang-btn"), ll = lb && document.getElementById(lb.getAttribute("aria-controls"));
+  if (lb && ll) {
+    const setL = open => { ll.hidden = !open; lb.setAttribute("aria-expanded", open); };
+    lb.onclick = e => { e.stopPropagation(); setL(ll.hidden); if (!ll.hidden) ll.querySelector("a").focus(); };
+    document.addEventListener("click", e => { if (!e.target.closest(".lang-sw")) setL(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !ll.hidden) { setL(false); lb.focus(); } });
+  }
+
   const sel = ".gal img,.gal6 img,.photos img,.room-img,.split img,.about img";
   const open = src => {
     const lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
