@@ -2,3 +2,7 @@
 .impeccable/
 logo_podere.jpeg
 foto/
+
+# Chiave del Service Account Google (segreta) e guida locale al sync del listino
+sito-web-podere-trani-*.json
+GUIDA-SYNC-LISTINO.md
