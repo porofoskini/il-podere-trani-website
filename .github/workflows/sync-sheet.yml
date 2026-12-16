@@ -1,0 +1,45 @@
+name: Sincronizza listino da Google Sheet
+
+on:
+  schedule:
+    # Ogni notte alle 03:15 UTC (04:15/05:15 ora italiana)
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync-sheet]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Leggi Google Sheet e aggiorna shared/data.js
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: node tools/sync-from-sheet.js
+
+      - name: Rigenera HTML statico (prerender)
+        run: node tools/prerender.js proposta-h/index.html proposta-h/en/index.html proposta-h/es/index.html proposta-h/cs/index.html
+
+      - name: Commit e push se ci sono modifiche
+        run: |
+          if git diff --quiet; then
+            echo "Nessuna modifica al listino."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add shared/data.js proposta-h/index.html proposta-h/en/index.html proposta-h/es/index.html proposta-h/cs/index.html
+          git commit -m "Aggiorna listino da Google Sheet"
+          git push

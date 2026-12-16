@@ -19,6 +19,7 @@ window.PODERE = {
   apertura: { dal: "04-28", al: "10-31" },
   // Soggiorno minimo in notti: 2 di base, oppure per periodo (vale per tutte le camere).
   minimoSoggiorno: 2,
+  /* SYNC:MIN_STAY:START */
   minSoggiornoPeriodi: [
     { dal: "04-28", al: "06-01", notti: 2 },
     { dal: "06-02", al: "07-04", notti: 3 },
@@ -28,9 +29,10 @@ window.PODERE = {
     { dal: "09-06", al: "09-19", notti: 3 },
     { dal: "09-20", al: "10-31", notti: 2 }
   ],
+  /* SYNC:MIN_STAY:END */
   social: {
     instagram: "https://www.instagram.com/ilpodere_trani/",
-    facebook: "https://www.facebook.com/ilpodere"
+    facebook: "https://www.facebook.com/ilPodereTrani"
   },
   tassaSoggiorno: "€ 1,50 a notte per ospite oltre i 16 anni, da pagare in struttura",
   fotoBase: "../shared/img/",
@@ -88,74 +90,70 @@ window.PODERE = {
   // Con terrazzo: + € 10 a notte rispetto alle camere senza terrazzo.
   prezzoCamera: 65,
   lettoAggiunto: 15,
-  stagioniBase: (function () {
-    const fasce = [
-      { dal: "04-29", al: "05-02", base: 70, terrazzo: 80 },
-      { dal: "05-03", al: "06-10", base: 65, terrazzo: 75 },
-      { dal: "06-11", al: "07-01", base: 70, terrazzo: 80 },
-      { dal: "07-02", al: "07-22", base: 75, terrazzo: 85 },
-      { dal: "07-23", al: "08-05", base: 85, terrazzo: 95 },
-      { dal: "08-06", al: "08-22", base: 90, terrazzo: 100 },
-      { dal: "08-23", al: "09-05", base: 85, terrazzo: 95 },
-      { dal: "09-06", al: "09-19", base: 80, terrazzo: 90 },
-      { dal: "09-20", al: "10-31", base: 70, terrazzo: 80 }
-    ];
-    return fasce;
-  })(),
+  /* SYNC:PRICES:START */
+  stagioniBase: [
+    { dal: "04-29", al: "05-02", base: 70, terrazzo: 80 },
+    { dal: "05-03", al: "06-10", base: 65, terrazzo: 75 },
+    { dal: "06-11", al: "07-01", base: 70, terrazzo: 80 },
+    { dal: "07-02", al: "07-22", base: 75, terrazzo: 85 },
+    { dal: "07-23", al: "08-05", base: 85, terrazzo: 95 },
+    { dal: "08-06", al: "08-22", base: 90, terrazzo: 100 },
+    { dal: "08-23", al: "09-05", base: 85, terrazzo: 95 },
+    { dal: "09-06", al: "09-19", base: 80, terrazzo: 90 },
+    { dal: "09-20", al: "10-31", base: 70, terrazzo: 80 }
+  ],
+  /* SYNC:PRICES:END */
+  /* SYNC:OCCUPATE:START */
+  occupatePerCamera: {},
+  /* SYNC:OCCUPATE:END */
 
   // Sei camere, tutte con bagno privato. Solo la quadrupla ha l'aria condizionata
   // (supplemento ariaCondizionata € al giorno, forfait per soggiorni lunghi); le altre il ventilatore a soffitto.
   ariaCondizionata: 10,
-  camere: (function () {
-    const fasce = [
-      { dal: "04-29", al: "05-02", base: 70, terrazzo: 80 },
-      { dal: "05-03", al: "06-10", base: 65, terrazzo: 75 },
-      { dal: "06-11", al: "07-01", base: 70, terrazzo: 80 },
-      { dal: "07-02", al: "07-22", base: 75, terrazzo: 85 },
-      { dal: "07-23", al: "08-05", base: 85, terrazzo: 95 },
-      { dal: "08-06", al: "08-22", base: 90, terrazzo: 100 },
-      { dal: "08-23", al: "09-05", base: 85, terrazzo: 95 },
-      { dal: "09-06", al: "09-19", base: 80, terrazzo: 90 },
-      { dal: "09-20", al: "10-31", base: 70, terrazzo: 80 }
-    ];
-    const prezziPer = (conTerrazzo, extra = 0) => ({
-      base: (conTerrazzo ? 80 : 70) + extra,
-      stagioni: fasce.map(f => ({ dal: f.dal, al: f.al, prezzo: (conTerrazzo ? f.terrazzo : f.base) + extra })),
-      weekend: 0,
-      speciali: {},
-      occupate: []
-    });
-    return [
-      { id: "doppia-singoli", nome: "Camera doppia con letti singoli", ospiti: 2, letti: "2 letti singoli",
-        foto: "camere/doppia-singoli-1.webp",
-        fotoList: ["camere/doppia-singoli-1.webp", "camere/doppia-singoli-2.webp", "camere/doppia-singoli-3.webp"],
-        descrizione: "Due letti singoli, bagno privato e ventilatore a soffitto.",
-        prezzi: prezziPer(false, 0) },
-      { id: "matrimoniale", nome: "Camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
-        foto: "camere/matrimoniale-1.webp",
-        fotoList: ["camere/matrimoniale-1.webp", "camere/matrimoniale-2.webp", "camere/matrimoniale-3.webp"],
-        descrizione: "Letto matrimoniale, bagno privato e ventilatore a soffitto.",
-        prezzi: prezziPer(false, 0) },
-      { id: "matrimoniale-ampia", nome: "Ampia camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
-        foto: "camere/matrimoniale-ampia-1.webp",
-        fotoList: ["camere/matrimoniale-ampia-1.webp", "camere/matrimoniale-ampia-2.webp", "camere/matrimoniale-ampia-3.webp", "camere/matrimoniale-ampia-4.webp"],
-        descrizione: "La nostra matrimoniale più grande, con bagno privato e ventilatore a soffitto. Su richiesta possiamo aggiungere un letto/persona (€ 15 a notte).",
-        prezzi: prezziPer(false, 0) },
-      { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "3 posti letto",
-        foto: "camere/tripla-terrazzo-1.webp",
-        fotoList: ["camere/tripla-terrazzo-1.webp", "camere/tripla-terrazzo-2.webp", "camere/tripla-terrazzo-3.webp", "camere/tripla-terrazzo-4.webp"],
-        descrizione: "Con terrazzo privato, bagno e ventilatore a soffitto. Il prezzo include già il terzo posto letto (+ € 15).",
-        prezzi: prezziPer(true, 15) },
-      { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "3 posti letto",
-        foto: "camere/tripla-giardino-1.webp",
-        fotoList: ["camere/tripla-giardino-1.webp", "camere/tripla-giardino-2.webp"],
-        descrizione: "Affacciata sul giardino, con bagno privato e ventilatore a soffitto. Il prezzo include già il terzo posto letto (+ € 15).",
-        prezzi: prezziPer(false, 15) },
-      { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "4 posti letto",
-        foto: "camere/quadrupla-1.webp",
-        fotoList: ["camere/quadrupla-1.webp", "camere/quadrupla-2.webp", "camere/quadrupla-3.webp", "camere/quadrupla-4.webp"],
-        descrizione: "Pensata per famiglie o piccoli gruppi, affacciata sul giardino e con bagno privato. È l'unica camera con aria condizionata (€ 10 al giorno, forfait per soggiorni più lunghi). Il prezzo include già il 3° e 4° posto letto (+ € 30); su richiesta un altro letto aggiunto a € 15 a notte.",
-        prezzi: prezziPer(false, 30) }
-    ];
-  })()
+  camere: []
 };
+(function (D) {
+  const fasce = D.stagioniBase || [];
+  const occ = D.occupatePerCamera || {};
+  const base0 = fasce[0] ? fasce[0].base : 70;
+  const terr0 = fasce[0] ? fasce[0].terrazzo : 80;
+  const prezziPer = (id, conTerrazzo, extra = 0) => ({
+    base: (conTerrazzo ? terr0 : base0) + extra,
+    stagioni: fasce.map(f => ({ dal: f.dal, al: f.al, prezzo: (conTerrazzo ? f.terrazzo : f.base) + extra })),
+    weekend: 0,
+    speciali: {},
+    occupate: occ[id] || []
+  });
+  D.camere = [
+    { id: "doppia-singoli", nome: "Camera doppia con letti singoli", ospiti: 2, letti: "2 letti singoli",
+      foto: "camere/doppia-singoli-1.webp",
+      fotoList: ["camere/doppia-singoli-1.webp", "camere/doppia-singoli-2.webp", "camere/doppia-singoli-3.webp"],
+      descrizione: "Due letti singoli, bagno privato e ventilatore a soffitto.",
+      prezzi: prezziPer("doppia-singoli", false, 0) },
+    { id: "matrimoniale", nome: "Camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
+      foto: "camere/matrimoniale-1.webp",
+      fotoList: ["camere/matrimoniale-1.webp", "camere/matrimoniale-2.webp", "camere/matrimoniale-3.webp"],
+      descrizione: "Letto matrimoniale, bagno privato e ventilatore a soffitto.",
+      prezzi: prezziPer("matrimoniale", false, 0) },
+    { id: "matrimoniale-ampia", nome: "Ampia camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
+      foto: "camere/matrimoniale-ampia-1.webp",
+      fotoList: ["camere/matrimoniale-ampia-1.webp", "camere/matrimoniale-ampia-2.webp", "camere/matrimoniale-ampia-3.webp", "camere/matrimoniale-ampia-4.webp"],
+      descrizione: "La nostra matrimoniale più grande, con bagno privato e ventilatore a soffitto. Su richiesta possiamo aggiungere un letto/persona (€ 15 a notte).",
+      prezzi: prezziPer("matrimoniale-ampia", false, 0) },
+    { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "3 posti letto",
+      foto: "camere/tripla-terrazzo-1.webp",
+      fotoList: ["camere/tripla-terrazzo-1.webp", "camere/tripla-terrazzo-2.webp", "camere/tripla-terrazzo-3.webp", "camere/tripla-terrazzo-4.webp"],
+      descrizione: "Con terrazzo privato, bagno e ventilatore a soffitto. Il prezzo include già il terzo posto letto (+ € 15).",
+      prezzi: prezziPer("tripla-terrazzo", true, 15) },
+    { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "3 posti letto",
+      foto: "camere/tripla-giardino-1.webp",
+      fotoList: ["camere/tripla-giardino-1.webp", "camere/tripla-giardino-2.webp"],
+      descrizione: "Affacciata sul giardino, con bagno privato e ventilatore a soffitto. Il prezzo include già il terzo posto letto (+ € 15).",
+      prezzi: prezziPer("tripla-giardino", false, 15) },
+    { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "4 posti letto",
+      foto: "camere/quadrupla-1.webp",
+      fotoList: ["camere/quadrupla-1.webp", "camere/quadrupla-2.webp", "camere/quadrupla-3.webp", "camere/quadrupla-4.webp"],
+      descrizione: "Pensata per famiglie o piccoli gruppi, affacciata sul giardino e con bagno privato. È l'unica camera con aria condizionata (€ 10 al giorno, forfait per soggiorni più lunghi). Il prezzo include già il 3° e 4° posto letto (+ € 30); su richiesta un altro letto aggiunto a € 15 a notte.",
+      prezzi: prezziPer("quadrupla", false, 30) }
+  ];
+})(window.PODERE);
