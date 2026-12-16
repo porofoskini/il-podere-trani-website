@@ -12,8 +12,8 @@ window.PODERE = {
   mappaQuery: "Via Lama delle Campane 8, 76125 Trani",
   arrivo: [
     { titolo: "Centro di Trani", testo: "3 minuti in auto, 8–10 in bicicletta" },
-    { titolo: "Parcheggio", testo: "Gratuito, dentro la struttura" },
-    { titolo: "Check-in", testo: "Da concordare con noi via WhatsApp o email" }
+    { titolo: "Parcheggio", testo: "Gratuito, dentro la proprietà" },
+    { titolo: "Check-in", testo: "Ci mettiamo d'accordo su WhatsApp o via email" }
   ],
   // Periodo di apertura (MM-GG): fuori da queste date calendari e moduli sono bloccati.
   apertura: { dal: "05-01", al: "10-31" },
@@ -38,13 +38,13 @@ window.PODERE = {
 
   // Servizi: fonte annuncio Airbnb (da confermare con il cliente).
   servizi: [
-    { t: "Colazione a buffet", d: "Cornetti, focaccia pugliese, frutta, cereali e caffè, con prodotti locali" },
-    { t: "Biciclette", d: "Per raggiungere il centro di Trani in 8–10 minuti" },
-    { t: "Barbecue, orto e amaca", d: "Con i prodotti dell'orto e del frutteto" },
-    { t: "Parcheggio gratuito", d: "Dentro la struttura" },
-    { t: "Wi-Fi e spazio di lavoro", d: "Wi-Fi gratuito e una postazione dedicata" },
+    { t: "Colazione a buffet", d: "Cornetti, focaccia pugliese, frutta, cereali e caffè" },
+    { t: "Biciclette", d: "Prendile pure: in 8–10 minuti sei in centro a Trani" },
+    { t: "Barbecue, orto e amaca", d: "Con i prodotti dell'orto e del frutteto quando sono di stagione" },
+    { t: "Parcheggio gratuito", d: "Dentro la proprietà, al sicuro" },
+    { t: "Wi-Fi e tavolo per lavorare", d: "Wi-Fi gratuito e un posto tranquillo per il pc, se serve" },
     { t: "In camera", d: "Bagno privato, TV, ventilatore a soffitto (aria condizionata nella quadrupla), asciugacapelli" },
-    { t: "Patio, cortile, culla e deposito bagagli", d: "Spazi all'aperto e servizi per le famiglie" }
+    { t: "Giardino, patio, culla e bagagli", d: "Prato all'aperto, culla su richiesta e deposito valigie" }
   ],
 
   // Recensioni Airbnb (aggiornate a dicembre 2026).
@@ -95,16 +95,16 @@ window.PODERE = {
       descrizione: "Letto matrimoniale, bagno privato e ventilatore a soffitto.",
       prezzi: { base: 100, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
     { id: "matrimoniale-ampia", nome: "Ampia camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale", foto: "hp/hp06.webp",
-      descrizione: "La matrimoniale più spaziosa, con bagno privato e ventilatore a soffitto. Su richiesta un lettino aggiunto: € 15 al giorno.",
+      descrizione: "La nostra matrimoniale più grande, con bagno privato e ventilatore a soffitto. Su richiesta possiamo aggiungere un lettino (€ 15 al giorno).",
       prezzi: { base: 100, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
     { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "3 posti letto", foto: "hp/hp09.webp",
-      descrizione: "Con terrazzo, bagno privato e ventilatore a soffitto. Prezzo con un letto aggiunto.",
+      descrizione: "Con terrazzo privato, bagno e ventilatore a soffitto. Il prezzo include già un letto aggiunto.",
       prezzi: { base: 115, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
     { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "3 posti letto", foto: "hp/hp16.webp",
-      descrizione: "Affacciata sul giardino, con bagno privato e ventilatore a soffitto. Prezzo con un letto aggiunto.",
+      descrizione: "Affacciata sul giardino, con bagno privato e ventilatore a soffitto. Il prezzo include già un letto aggiunto.",
       prezzi: { base: 115, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
     { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "4 posti letto", foto: "hp/hp17.webp",
-      descrizione: "Per famiglie e piccoli gruppi, affacciata sul giardino, con bagno privato. L'unica con aria condizionata: € 10 al giorno, forfait per soggiorni più lunghi. Prezzo con due letti aggiunti. Su richiesta un lettino aggiunto: € 15 al giorno.",
+      descrizione: "Pensata per famiglie o piccoli gruppi, affacciata sul giardino e con bagno privato. È l'unica camera con aria condizionata (€ 10 al giorno, forfait per soggiorni più lunghi). Il prezzo include due letti aggiunti; su richiesta un altro lettino a € 15 al giorno.",
       prezzi: { base: 130, stagioni: [], weekend: 0, speciali: {}, occupate: [] } }
   ]
 };
