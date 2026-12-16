@@ -5,7 +5,7 @@
     mesi: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
     gg: ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],
     mesePrec: "Mese precedente", meseSucc: "Mese successivo", occupato: "Occupato", chiuso: "Chiuso",
-    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato o chiuso (×) · prezzo a notte · aperti dal 1° maggio al 31 ottobre',
+    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato o chiuso (×) · prezzo a notte · aperti dal 28 aprile al 31 ottobre',
     ospiti: "ospiti", da: "da", aNotte: "a notte", vediCal: "Vedi calendario e prezzi", nascondiCal: "Nascondi calendario",
     fotoPrec: "Foto precedente", fotoSucc: "Foto successiva"
   }, window.PODERE_T || {});
@@ -24,11 +24,26 @@
     return data;
   };
 
+  /* Soggiorno minimo in notti per la data di arrivo ISO (da data.js: minimoSoggiorno / minSoggiornoPeriodi). */
+  window.podereMinNotti = function (data) {
+    const D = window.PODERE || {};
+    const base = D.minimoSoggiorno || 2;
+    const per = D.minSoggiornoPeriodi || [];
+    for (const s of per) {
+      const k = s.dal.length === 5 ? data.slice(5) : data;
+      if (k >= s.dal && k <= s.al) return s.notti;
+    }
+    return base;
+  };
+
   function prezzoGiorno(p, data, dow) {
     if (!aperto(data) || p.occupate.includes(data)) return null;
     if (p.speciali && p.speciali[data] != null) return p.speciali[data];
     let v = p.base;
-    for (const s of p.stagioni) if (data >= s.dal && data <= s.al) v = s.prezzo;
+    for (const s of p.stagioni) {
+      const k = s.dal.length === 5 ? data.slice(5) : data;
+      if (k >= s.dal && k <= s.al) v = s.prezzo;
+    }
     if (p.weekend && (dow === 4 || dow === 5)) v += p.weekend;
     return v;
   }
