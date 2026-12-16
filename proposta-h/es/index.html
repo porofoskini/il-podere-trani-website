@@ -78,8 +78,7 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
 .slide.on{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover}
-.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}
-.arch .cap{position:absolute;left:1.5rem;right:1.5rem;bottom:5rem;z-index:3;color:#fff;font:italic 400 1.15rem/1.3 var(--serif);text-shadow:0 1px 8px #0008}
+.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,#0008);pointer-events:none}
 .dots{position:absolute;left:.9rem;bottom:2.4rem;z-index:4;display:flex}
 .dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;background:transparent}
@@ -88,7 +87,7 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .archwrap{position:relative}
 
 /* richiesta disponibilità */
-.ask{padding:0 6vw;margin-top:-4.3rem;position:relative;z-index:6}
+.ask{padding:0 6vw;margin-top:-1.5rem;position:relative;z-index:6}
 .askcard{max-width:1160px;margin:auto;background:var(--paper);box-shadow:0 18px 40px #2a1f1a1f;padding:1.6rem 2rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
 .askcard h2{font-size:1.6rem;font-weight:500;margin:0}
 .askcard h2 + p{font-size:.9375rem;color:var(--mute);margin-top:.3rem;max-width:17rem;line-height:1.45}
@@ -104,10 +103,12 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .villa p{margin-bottom:1rem;color:#3b362f}
 .villa .sign{font:italic 400 1.3rem var(--serif);color:var(--terra);display:flex;align-items:center;gap:1rem;margin-top:1.6rem}
 .villa .sign::before{content:"";width:3rem;height:1px;background:currentColor}
-.villa figure{position:relative}
-.villa figure img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;border-radius:0 220px 0 0;display:block}
-.villa figcaption{position:absolute;left:-2rem;bottom:2rem;background:var(--paper);padding:1rem 1.4rem;box-shadow:0 10px 26px #0002;font:500 1.3rem/1.2 var(--serif)}
-.villa figcaption small{display:block;font:400 .875rem var(--sans);color:var(--mute);margin-top:.2rem}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;gap:.7rem;aspect-ratio:4/4.4}
+.mosaic img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.mosaic img:nth-child(1){grid-area:1/1/5/2}
+.mosaic img:nth-child(2){grid-area:1/2/3/3;border-radius:0 120px 0 0}
+.mosaic img:nth-child(3){grid-area:3/2/7/3}
+.mosaic img:nth-child(4){grid-area:5/1/7/2}
 
 /* servizi */
 .serv .head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
@@ -261,11 +262,9 @@ footer .foot-soc{margin-top:1rem}
  .ask{margin-top:0}
  .serv .head p,.gal-s .head p,.trani .head p{justify-self:start}
  .arch{aspect-ratio:4/3.6}
- .arch .cap{bottom:2.6rem}
  .dots{bottom:0}
  .stamp{right:.4rem;top:auto;bottom:-1.6rem;width:88px;height:88px;font-size:.92rem}
  .form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}
- .villa figcaption{left:1rem}
  .gal{grid-template-columns:1fr 1fr}
  .quotes{columns:auto;display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-6vw;padding:0 6vw .8rem 0}
  .quotes figure{scroll-snap-align:start;margin:0}
@@ -337,7 +336,7 @@ body{padding-bottom:72px}
  .room-media{aspect-ratio:16/11;border-radius:110px 110px 0 0}
  .room-body{padding:1.3rem 1.2rem 1.4rem}
  .room h3{font-size:1.55rem}
- .villa figure img{aspect-ratio:4/3.6;border-radius:0 140px 0 0}
+ .mosaic{aspect-ratio:1;gap:.5rem}.mosaic img:nth-child(2){border-radius:0 90px 0 0}
 }
 
 .lang-list a[aria-current]{font-weight:600}
@@ -424,7 +423,6 @@ body{padding-bottom:72px}
 <div class="slide"><img src="../../shared/img/hp/hp02.webp" alt="El césped del jardín con el porche y los setos" width="700" height="500" loading="lazy"></div>
 <div class="slide"><img src="../../shared/img/hp/hp05.webp" alt="La avenida de entrada entre dos hileras de adelfas" width="700" height="500" loading="lazy"></div>
 <div class="slide"><img src="../../shared/img/hp/hp04.webp" alt="El porche de piedra con banco y geranios" width="700" height="500" loading="lazy"></div>
-<p class="cap" id="cap-t" aria-live="polite">La villa entre las adelfas</p>
 <div class="dots" role="group" aria-label="Elige una foto"></div>
 </div>
 <div class="stamp" aria-hidden="true">De mayo<br>a octubre<br>en Trani</div>
@@ -443,11 +441,16 @@ body{padding-bottom:72px}
 </div></section>
 
 <section class="villa" id="villa"><div class="wrap">
-<div><span class="kick">La villa</span><h2>Campo a dos pasos<br><em>del mar.</em></h2>
+<div><span class="kick">La villa</span><h2>Olivos, viña<br><em>y un gran jardín.</em></h2>
 <p>Il Podere es una villa de campo rodeada de olivos, viña, frutales y huerto, justo a las afueras de Trani: el puerto, la catedral y el mar están a pocos minutos en bici. Lo que cosechamos lo compartimos con quienes se alojan con nosotros.</p>
 <p>Por la mañana tienes el desayuno listo, con cruasanes, focaccia de Puglia y fruta de temporada. De día bajas a la ciudad o al mar; por la tarde vuelves al fresco del jardín, entre barbacoa, horno de leña, hamaca y una partida de futbolín.</p>
 <p class="sign">Max y Nicol</p></div>
-<figure><img src="../../shared/img/hp/hp10.webp" alt="El patio con sillas de hierro forjado entre buganvillas en flor" width="700" height="500" loading="lazy"><figcaption>El patio<small>Un rincón fresco del jardín</small></figcaption></figure>
+<div class="mosaic">
+<img src="../../shared/img/hp/vialetto.webp" alt="Camino de entrada entre vegetación con arcoíris" width="874" height="1024" loading="lazy">
+<img src="../../shared/img/hp/hp12.webp" alt="Plantas suculentas en maceta en el jardín" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/hp10.webp" alt="El patio con sillas de hierro forjado entre buganvillas en flor" width="700" height="500" loading="lazy">
+<img src="../../shared/img/hp/colazione.webp" alt="Bandeja de desayuno sobre el césped con focaccia de Puglia, cruasán, fruta, cereales y café" width="1024" height="732" loading="lazy">
+</div>
 </div></section>
 
 <section class="serv" id="servizi"><div class="wrap">
@@ -560,7 +563,6 @@ window.PODERE_T={
   mappa:'Mapa', indirizzo:'Dirección', comeArrivare:'Cómo llegar →', telefono:'WhatsApp / teléfono', email:'Email',
   suRecAirbnb:(su,n)=>`de ${su} · ${n} reseñas en Airbnb`, citano:'Lo que mencionan los huéspedes', citanoNota:'Número de reseñas que mencionan cada tema',
   apriMenu:'Abrir menú', chiudiMenu:'Cerrar menú', chiudi:'Cerrar', fotoPrec:'Foto anterior', fotoSucc:'Foto siguiente',
-  slide:['La villa entre las adelfas','El jardín','La avenida de entrada','El porche de piedra'],
   foto:'Foto',
   ospitiTxt:(a,b)=>`${a} ${a==='1'?'adulto':'adultos'}`+(b?` y ${b} ${b===1?'niño':'niños'}`:''),
   msgForm:(da,a,osp)=>`Hola, ¿hay disponibilidad en Il Podere del ${da} al ${a} para ${osp}? ¿Me podéis indicar el precio? Gracias.`,
@@ -611,23 +613,21 @@ P.ospiti.citazioni=[
 <script src="../../shared/widgets.js"></script>
 <script src="../../shared/where.js"></script>
 <script src="../../shared/extra.js"></script>
-<script src="../../shared/nav.js?v=3"></script>
+<script src="../../shared/nav.js?v=4"></script>
 <script>
 (function(){
   const D=window.PODERE;
   const T=Object.assign({
-    slide:['La villa tra gli oleandri','Il giardino','Il viale d\'ingresso','Il portico in pietra'],
     foto:'Foto', locale:'it-IT',
     ospitiTxt:(a,b)=>`${a} ${a==='1'?'adulto':'adulti'}`+(b?` e ${b} ${b===1?'bambino':'bambini'}`:''),
     msgForm:(da,a,osp)=>`Buongiorno, vorrei sapere se c'è disponibilità a Il Podere dal ${da} al ${a} per ${osp}, e il prezzo. Grazie.`,
     galMore:'Mostra altre 8 foto', galLess:'Mostra meno foto', tradotta:'tradotta da Airbnb'
   },window.PODERE_T||{});
   /* slideshow nell'arco */
-  const hero=document.getElementById('slider'),slides=[...hero.querySelectorAll('.slide')],cap=document.getElementById('cap-t'),dots=hero.querySelector('.dots');
-  const titoli=T.slide;
+  const hero=document.getElementById('slider'),slides=[...hero.querySelectorAll('.slide')],dots=hero.querySelector('.dots');
   let i=0,timer=null;
   slides.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',T.foto+' '+(k+1));b.onclick=()=>{go(k);restart()};dots.appendChild(b)});
-  function go(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));cap.textContent=titoli[i];[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))}
+  function go(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i))}
   function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(i+1),5500)}
   /* swipe col dito (e trascinamento col mouse) */
   let sx=null,sy=0;

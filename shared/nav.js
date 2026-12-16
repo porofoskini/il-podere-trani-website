@@ -28,7 +28,7 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !ll.hidden) { setL(false); lb.focus(); } });
   }
 
-  const sel = ".gal img,.gal6 img,.photos img,.room-img,.split img,.about img";
+  const sel = ".gal img,.mosaic img,.gal6 img,.photos img,.room-img,.split img,.about img";
   const open = src => {
     const media = src.closest(".room-media");
     if (media && media.dataset.swiped) return;
@@ -39,8 +39,8 @@
         items = list.map(u => ({ src: u, alt: src.alt }));
         idx = +(src.dataset.index || 0);
       }
-    } else if (src.closest(".gal")) {
-      const imgs = [...src.closest(".gal").querySelectorAll("img:not([hidden])")];
+    } else if (src.closest(".gal,.mosaic")) {
+      const imgs = [...src.closest(".gal,.mosaic").querySelectorAll("img:not([hidden])")];
       if (imgs.length > 1) {
         items = imgs.map(im => ({ src: im.src, alt: im.alt }));
         idx = Math.max(0, imgs.indexOf(src));
