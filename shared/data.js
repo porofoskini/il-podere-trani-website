@@ -44,7 +44,7 @@ window.PODERE = {
     { t: "Parcheggio gratuito", d: "Dentro la proprietà, al sicuro" },
     { t: "Wi-Fi e tavolo per lavorare", d: "Wi-Fi gratuito e un posto tranquillo per il pc, se serve" },
     { t: "In camera", d: "Bagno privato, TV, ventilatore a soffitto (aria condizionata nella quadrupla), asciugacapelli" },
-    { t: "Giardino, patio, culla e bagagli", d: "Prato all'aperto, culla su richiesta e deposito valigie" }
+    { t: "Giardino, patio, culla e bagagli", d: "Prato all'aperto, culla su richiesta e deposito bagagli gratuito nel parcheggio" }
   ],
 
   // Recensioni Airbnb (aggiornate a dicembre 2026).
