@@ -82,7 +82,9 @@ window.PODERE = {
   // (supplemento ariaCondizionata € al giorno, forfait per soggiorni lunghi); le altre il ventilatore a soffitto.
   ariaCondizionata: 10,
   camere: [
-    { id: "doppia-singoli", nome: "Camera doppia con letti singoli", ospiti: 2, letti: "2 letti singoli", foto: "hp/hp08.webp",
+    { id: "doppia-singoli", nome: "Camera doppia con letti singoli", ospiti: 2, letti: "2 letti singoli",
+      foto: "camere/doppia-singoli-1.webp",
+      fotoList: ["camere/doppia-singoli-1.webp", "camere/doppia-singoli-2.webp", "camere/doppia-singoli-3.webp"],
       descrizione: "Due letti singoli, bagno privato e ventilatore a soffitto.",
       prezzi: {
         base: 100,                         // euro a notte
@@ -91,19 +93,29 @@ window.PODERE = {
         speciali: {},                      // prezzo per giorno singolo, es. { "2027-08-15": 150 }
         occupate: []                       // giorni non disponibili, es. ["2027-08-14"]
       } },
-    { id: "matrimoniale", nome: "Camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale", foto: "hp/hp14.webp",
+    { id: "matrimoniale", nome: "Camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
+      foto: "camere/matrimoniale-1.webp",
+      fotoList: ["camere/matrimoniale-1.webp", "camere/matrimoniale-2.webp", "camere/matrimoniale-3.webp"],
       descrizione: "Letto matrimoniale, bagno privato e ventilatore a soffitto.",
       prezzi: { base: 100, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
-    { id: "matrimoniale-ampia", nome: "Ampia camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale", foto: "hp/hp06.webp",
+    { id: "matrimoniale-ampia", nome: "Ampia camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
+      foto: "camere/matrimoniale-ampia-1.webp",
+      fotoList: ["camere/matrimoniale-ampia-1.webp", "camere/matrimoniale-ampia-2.webp", "camere/matrimoniale-ampia-3.webp", "camere/matrimoniale-ampia-4.webp"],
       descrizione: "La nostra matrimoniale più grande, con bagno privato e ventilatore a soffitto. Su richiesta possiamo aggiungere un lettino (€ 15 al giorno).",
       prezzi: { base: 100, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
-    { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "3 posti letto", foto: "hp/hp09.webp",
+    { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "3 posti letto",
+      foto: "camere/tripla-terrazzo-1.webp",
+      fotoList: ["camere/tripla-terrazzo-1.webp", "camere/tripla-terrazzo-2.webp", "camere/tripla-terrazzo-3.webp", "camere/tripla-terrazzo-4.webp"],
       descrizione: "Con terrazzo privato, bagno e ventilatore a soffitto. Il prezzo include già un letto aggiunto.",
       prezzi: { base: 115, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
-    { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "3 posti letto", foto: "hp/hp16.webp",
+    { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "3 posti letto",
+      foto: "camere/tripla-giardino-1.webp",
+      fotoList: ["camere/tripla-giardino-1.webp", "camere/tripla-giardino-2.webp"],
       descrizione: "Affacciata sul giardino, con bagno privato e ventilatore a soffitto. Il prezzo include già un letto aggiunto.",
       prezzi: { base: 115, stagioni: [], weekend: 0, speciali: {}, occupate: [] } },
-    { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "4 posti letto", foto: "hp/hp17.webp",
+    { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "4 posti letto",
+      foto: "camere/quadrupla-1.webp",
+      fotoList: ["camere/quadrupla-1.webp", "camere/quadrupla-2.webp", "camere/quadrupla-3.webp", "camere/quadrupla-4.webp"],
       descrizione: "Pensata per famiglie o piccoli gruppi, affacciata sul giardino e con bagno privato. È l'unica camera con aria condizionata (€ 10 al giorno, forfait per soggiorni più lunghi). Il prezzo include due letti aggiunti; su richiesta un altro lettino a € 15 al giorno.",
       prezzi: { base: 130, stagioni: [], weekend: 0, speciali: {}, occupate: [] } }
   ]

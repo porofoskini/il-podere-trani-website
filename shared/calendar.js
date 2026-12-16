@@ -6,7 +6,8 @@
     gg: ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],
     mesePrec: "Mese precedente", meseSucc: "Mese successivo", occupato: "Occupato", chiuso: "Chiuso",
     legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato o chiuso (×) · prezzo a notte · aperti dal 1° maggio al 31 ottobre',
-    ospiti: "ospiti", da: "da", aNotte: "a notte", vediCal: "Vedi calendario e prezzi", nascondiCal: "Nascondi calendario"
+    ospiti: "ospiti", da: "da", aNotte: "a notte", vediCal: "Vedi calendario e prezzi", nascondiCal: "Nascondi calendario",
+    fotoPrec: "Foto precedente", fotoSucc: "Foto successiva"
   }, window.PODERE_T || {});
   const MESI = T.mesi, GG = T.gg;
   const iso = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -78,9 +79,18 @@
   /* Renderizza le card camere nel contenitore. */
   window.renderCamere = function (container) {
     const D = window.PODERE;
-    container.innerHTML = D.camere.map(c => `
+    container.innerHTML = D.camere.map(c => {
+      const imgs = (c.fotoList && c.fotoList.length ? c.fotoList : [c.foto]).map(f => D.fotoBase + f);
+      const multi = imgs.length > 1;
+      const json = JSON.stringify(imgs).replace(/"/g, "&quot;");
+      return `
       <article class="room" id="room-${c.id}">
-        <img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy">
+        <div class="room-media">
+          <img class="room-img" src="${imgs[0]}" alt="${c.nome}" loading="lazy" data-photos="${json}" data-index="0">
+          ${multi ? `<button type="button" class="rm-nav rm-prev" aria-label="${T.fotoPrec}">‹</button>
+          <button type="button" class="rm-nav rm-next" aria-label="${T.fotoSucc}">›</button>
+          <span class="rm-count" aria-live="polite">1 / ${imgs.length}</span>` : ""}
+        </div>
         <div class="room-body">
           <h3>${c.nome}</h3>
           <p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p>
@@ -89,7 +99,8 @@
           <button type="button" class="room-toggle" aria-expanded="false">${T.vediCal}</button>
           <div class="room-cal" hidden></div>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
     container.querySelectorAll(".room").forEach((art, i) => {
       const btn = art.querySelector(".room-toggle"), box = art.querySelector(".room-cal");
       btn.onclick = () => {
@@ -99,6 +110,30 @@
         btn.textContent = open ? T.nascondiCal : T.vediCal;
         if (open && !box.dataset.ready) { calendario(box, D.camere[i]); box.dataset.ready = 1; }
       };
+      const media = art.querySelector(".room-media"), img = art.querySelector(".room-img"), cnt = art.querySelector(".rm-count");
+      const imgs = JSON.parse(img.dataset.photos || "[]");
+      if (imgs.length > 1) {
+        let idx = 0, sx = null, sy = 0;
+        const setImg = n => {
+          idx = (n + imgs.length) % imgs.length;
+          img.src = imgs[idx];
+          img.dataset.index = idx;
+          if (cnt) cnt.textContent = `${idx + 1} / ${imgs.length}`;
+        };
+        art.querySelector(".rm-prev").onclick = e => { e.stopPropagation(); setImg(idx - 1); };
+        art.querySelector(".rm-next").onclick = e => { e.stopPropagation(); setImg(idx + 1); };
+        media.addEventListener("pointerdown", e => { if (!e.target.closest("button")) { sx = e.clientX; sy = e.clientY; } });
+        media.addEventListener("pointerup", e => {
+          if (sx === null) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+            media.dataset.swiped = "1";
+            setImg(idx + (dx < 0 ? 1 : -1));
+            setTimeout(() => { delete media.dataset.swiped; }, 50);
+          }
+        });
+        media.addEventListener("pointercancel", () => { sx = null; });
+      }
     });
   };
 })();

@@ -67,7 +67,7 @@ function render(file) {
   s = s.replace(/<span id="cin">[^<]*<\/span>/, `<span id="cin">CIN ${D.cin}</span>`);
 
   s = setInner(s, '<div class="rooms" id="rooms">', D.camere.map(c =>
-    `<article class="room" id="room-${c.id}"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p>${c.descrizione}</p><p class="room-from">${T.da} <strong>€${min(c.prezzi)}</strong> ${T.aNotte}</p></div></article>`).join(""));
+    `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p>${c.descrizione}</p><p class="room-from">${T.da} <strong>€${min(c.prezzi)}</strong> ${T.aNotte}</p></div></article>`).join(""));
 
   s = setInner(s, '<ul data-servizi="li">', D.servizi.map(x => `<li><b>${x.t}</b>${x.d}</li>`).join(""));
 
