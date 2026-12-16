@@ -33,7 +33,7 @@ window.PODERE = {
   votiAggiornati: "dicembre 2026",
   voti: [
     { piattaforma: "Airbnb",      voto: "4,86", su: 5, recensioni: 570, url: "https://www.airbnb.it/rooms/7087647" }, // media pesata dei 5 annunci (7263808 4,85/121, 7225922 4,92/86, 7087647 4,9/183, 7264024 4,83/103, 7225714 4,77/77),
-    { piattaforma: "Booking.com", voto: "9,0", su: 10, recensioni: 4,   url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" }
+    { piattaforma: "Booking.com", voto: "9,2", su: 10, recensioni: 16,  url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" }
   ],
 
   // Servizi: fonte annuncio Airbnb (da confermare con il cliente).
@@ -44,7 +44,7 @@ window.PODERE = {
     { t: "Parcheggio gratuito", d: "Dentro la proprietà, al sicuro" },
     { t: "Wi-Fi e tavolo per lavorare", d: "Wi-Fi gratuito e un posto tranquillo per il pc, se serve" },
     { t: "In camera", d: "Bagno privato, TV, ventilatore a soffitto (aria condizionata nella quadrupla), asciugacapelli" },
-    { t: "Giardino, patio, culla e bagagli", d: "Prato all'aperto, culla su richiesta e deposito bagagli gratuito" }
+    { t: "Giardino, patio, culla e bagagli", d: "Prato all'aperto, culla gratuita su richiesta e deposito bagagli gratuito" }
   ],
 
   // Recensioni Airbnb (aggiornate a dicembre 2026).
