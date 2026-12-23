@@ -1,198 +1,248 @@
 #!/usr/bin/env node
 /*
- * Sincronizza listino, soggiorno minimo e date occupate da un Google Sheet privato
- * verso shared/data.js, senza dipendenze esterne (Node 20+).
+ * Porta il listino dal Google Sheet privato a shared/data.js (Node 20+, nessuna dipendenza).
+ * Se nel foglio c'è anche un solo errore non scrive nulla ed elenca tutte le righe da correggere.
  *
- * Variabili d'ambiente richieste:
- *   GOOGLE_SERVICE_ACCOUNT_JSON  JSON della chiave del Service Account Google
- *   GOOGLE_SHEET_ID              ID del Google Sheet (dalla URL /spreadsheets/d/<ID>/edit)
+ * Linguette (intestazioni nella riga 1, l'ordine delle colonne non conta):
+ *   Prezzi            dal | al | una colonna per ogni camera (vedi ROOM_IDS)
+ *   Soggiorno minimo  dal | al | notti
+ *   Occupate          camera | dal | al   (al = ultima notte occupata; vuoto = una sola notte)
+ *   Impostazioni      voce | valore       (vedi VOCI)
  *
- * Test locale offline:
- *   node tools/sync-from-sheet.js --from-json <file.json>
+ * Variabili d'ambiente: GOOGLE_SERVICE_ACCOUNT_JSON, GOOGLE_SHEET_ID
+ * Prova senza Google:   node tools/sync-from-sheet.js --from-json <file.json> [--check]
+ *   (--check controlla soltanto, senza scrivere)
  */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const root = path.resolve(__dirname, "..");
-const dataFile = path.join(root, "shared/data.js");
-const ROOM_IDS = [
-  "doppia-singoli",
-  "matrimoniale",
-  "matrimoniale-ampia",
-  "tripla-terrazzo",
-  "tripla-giardino",
-  "quadrupla"
-];
+const dataFile = path.resolve(__dirname, "../shared/data.js");
+const ROOM_IDS = ["doppia-singoli", "matrimoniale", "matrimoniale-ampia", "tripla-terrazzo", "tripla-giardino", "quadrupla"];
+const VOCI = ["apertura_dal", "apertura_al", "letto_aggiunto", "aria_condizionata"];
+const FOGLI = { prezzi: "Prezzi", minStay: "Soggiorno minimo", occupate: "Occupate", impostazioni: "Impostazioni" };
 
-const b64url = buf => Buffer.from(buf).toString("base64url");
+/* ---------- lettura da Google ---------- */
+const b64url = x => Buffer.from(x).toString("base64url");
 
 async function getAccessToken(sa) {
   const now = Math.floor(Date.now() / 1000);
-  const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claim = b64url(JSON.stringify({
+  const unsigned = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." + b64url(JSON.stringify({
     iss: sa.client_email,
     scope: "https://www.googleapis.com/auth/spreadsheets.readonly",
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600
   }));
-  const unsigned = `${header}.${claim}`;
-  const sig = crypto.sign("RSA-SHA256", Buffer.from(unsigned), sa.private_key);
-  const jwt = `${unsigned}.${b64url(sig)}`;
-
+  const jwt = `${unsigned}.${b64url(crypto.sign("RSA-SHA256", Buffer.from(unsigned), sa.private_key))}`;
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: jwt
-    })
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: jwt })
   });
   if (!res.ok) throw new Error(`Auth Google fallita (${res.status}): ${await res.text()}`);
-  const json = await res.json();
-  return json.access_token;
+  return (await res.json()).access_token;
 }
 
-async function fetchRange(sheetId, token, range, optional = false) {
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(range)}`;
+async function fetchTab(sheetId, token, nome) {
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${encodeURIComponent(`'${nome}'!A1:Z`)}`;
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-  if (!res.ok) {
-    if (optional && res.status === 400) return [];
-    throw new Error(`Lettura range "${range}" fallita (${res.status}): ${await res.text()}`);
-  }
-  const json = await res.json();
-  return json.values || [];
+  if (!res.ok) throw new Error(`Lettura del foglio "${nome}" fallita (${res.status}; 400 = linguetta mancante o nome diverso): ${await res.text()}`);
+  return (await res.json()).values || [];
 }
 
-function normMmGg(raw) {
-  const s = String(raw || "").trim();
-  if (/^\d{2}-\d{2}$/.test(s)) return s;
-  const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-]\d{2,4})?$/);
-  if (!m) throw new Error(`Formato data MM-GG o GG/MM non valido: "${s}"`);
+/* ---------- celle ---------- */
+const testo = v => String(v == null ? "" : v).trim();
+
+function dataValida(y, m, g) {
+  const d = new Date(Date.UTC(y, m - 1, g));
+  return d.getUTCMonth() === m - 1 && d.getUTCDate() === g;
+}
+
+/* GG/MM -> MM-GG. Solo con la barra: col trattino non si distinguono giorno e mese. */
+function giornoMese(raw) {
+  const m = testo(raw).match(/^(\d{1,2})\/(\d{1,2})$/);
+  if (!m || !dataValida(2028, +m[2], +m[1])) throw new Error(`data "${testo(raw)}" non valida: scrivila come GG/MM, es. 28/04`);
   return `${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }
 
-function normIsoDate(raw) {
-  const s = String(raw || "").trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-  const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-  if (!m) throw new Error(`Formato data ISO o GG/MM/AAAA non valido: "${s}"`);
-  return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+/* GG/MM/AAAA (o AAAA-MM-GG) -> AAAA-MM-GG */
+function dataIntera(raw) {
+  const s = testo(raw);
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) {
+    const i = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (i) m = [s, i[3], i[2].padStart(2, "0"), i[1].padStart(2, "0")];
+  }
+  if (!m || !dataValida(+m[1], +m[2], +m[3])) throw new Error(`data "${s}" non valida: scrivila come GG/MM/AAAA, es. 15/07/2027`);
+  return `${m[1]}-${m[2]}-${m[3]}`;
 }
 
-function normNum(raw) {
-  const n = Number(String(raw || "").replace(/[^\d.,-]/g, "").replace(",", "."));
-  if (!Number.isFinite(n) || n <= 0) throw new Error(`Numero non valido: "${raw}"`);
-  return Math.round(n);
+function intero(raw, min, max) {
+  const m = testo(raw).match(/^€?\s*(\d+)(?:[.,]0{1,2})?\s*€?$/);
+  const n = m ? +m[1] : NaN;
+  if (!(n >= min && n <= max)) throw new Error(`"${testo(raw)}" non valido: serve un numero intero tra ${min} e ${max}`);
+  return n;
 }
 
-function parsePrezzi(rows) {
-  return rows
-    .filter(r => r && r.length >= 4 && String(r[0]).trim())
-    .map(r => ({
-      dal: normMmGg(r[0]),
-      al: normMmGg(r[1]),
-      base: normNum(r[2]),
-      terrazzo: normNum(r[3])
-    }));
+/* ---------- righe ---------- */
+/* Trasforma una linguetta in oggetti {colonna: valore, riga}, saltando solo le righe del tutto vuote. */
+function tabella(rows, foglio, colonne, err) {
+  const testa = (rows[0] || []).map(h => testo(h).toLowerCase());
+  const mancanti = colonne.filter(c => !testa.includes(c));
+  const doppie = colonne.filter(c => testa.indexOf(c) !== testa.lastIndexOf(c));
+  if (mancanti.length) err.push(`Foglio "${foglio}", riga 1: mancano le colonne ${mancanti.join(", ")}`);
+  if (doppie.length) err.push(`Foglio "${foglio}", riga 1: colonne ripetute ${doppie.join(", ")}`);
+  if (mancanti.length || doppie.length) return [];
+  return rows.slice(1)
+    .map((r, i) => Object.assign({ riga: i + 2 }, Object.fromEntries(colonne.map(c => [c, testo(r[testa.indexOf(c)])]))))
+    .filter(r => colonne.some(c => r[c]));
 }
 
-function parseMinStay(rows) {
-  return rows
-    .filter(r => r && r.length >= 3 && String(r[0]).trim())
-    .map(r => ({
-      dal: normMmGg(r[0]),
-      al: normMmGg(r[1]),
-      notti: normNum(r[2])
-    }));
+/* Legge un campo; se è sbagliato annota foglio, riga e colonna e continua. */
+function lettore(foglio, err) {
+  return (r, col, fn) => {
+    try { return fn(r[col]); }
+    catch (e) { err.push(`Foglio "${foglio}", riga ${r.riga}, colonna "${col}": ${e.message}`); return null; }
+  };
 }
 
-function parseOccupate(rows) {
-  const map = {};
-  for (const r of rows) {
-    if (!r || r.length < 2 || !String(r[0]).trim() || !String(r[1]).trim()) continue;
-    const cam = String(r[0]).trim().toLowerCase();
-    const dt = normIsoDate(r[1]);
-    const targets = (cam === "tutte" || cam === "*") ? ROOM_IDS : [cam];
-    for (const id of targets) {
-      if (!ROOM_IDS.includes(id)) throw new Error(`ID camera sconosciuto in Occupate: "${cam}"`);
-      if (!map[id]) map[id] = [];
-      if (!map[id].includes(dt)) map[id].push(dt);
+const it = d => d.split("-").reverse().join("/");
+function giornoDopo(mmgg) {
+  const d = new Date(Date.UTC(2028, +mmgg.slice(0, 2) - 1, +mmgg.slice(3) + 1));
+  return d.toISOString().slice(5, 10);
+}
+
+/* Le fasce devono coprire tutta l'apertura, senza buchi né sovrapposizioni. */
+function controllaCopertura(fasce, apertura, foglio, err) {
+  const f = [...fasce].sort((a, b) => a.dal < b.dal ? -1 : a.dal > b.dal ? 1 : 0);
+  const buco = (da, a) => err.push(`Foglio "${foglio}": nessuna fascia ${da === a ? "per il " + it(da) : `dal ${it(da)} al ${it(a)}`}`);
+  const giornoPrima = d => new Date(Date.UTC(2028, +d.slice(0, 2) - 1, +d.slice(3) - 1)).toISOString().slice(5, 10);
+  for (let i = 1; i < f.length; i++) {
+    if (f[i].dal <= f[i - 1].al) err.push(`Foglio "${foglio}", righe ${f[i - 1].riga} e ${f[i].riga}: fasce sovrapposte (${it(f[i].dal)})`);
+  }
+  let atteso = apertura.dal;
+  for (const x of f) {
+    if (x.al < atteso) continue;
+    if (x.dal > apertura.al) break;
+    if (x.dal > atteso) buco(atteso, giornoPrima(x.dal));
+    if (x.al >= apertura.al) return;
+    atteso = giornoDopo(x.al);
+  }
+  buco(atteso, apertura.al);
+}
+
+/* ---------- foglio -> dati ---------- */
+function interpreta(sheet) {
+  const err = [];
+
+  const imp = {};
+  const leggiImp = lettore(FOGLI.impostazioni, err);
+  const righeImp = tabella(sheet.impostazioni || [], FOGLI.impostazioni, ["voce", "valore"], err);
+  for (const r of righeImp) {
+    const voce = r.voce.toLowerCase();
+    if (!VOCI.includes(voce)) { err.push(`Foglio "${FOGLI.impostazioni}", riga ${r.riga}: voce "${r.voce}" sconosciuta (ammesse: ${VOCI.join(", ")})`); continue; }
+    if (voce in imp) { err.push(`Foglio "${FOGLI.impostazioni}", riga ${r.riga}: voce "${voce}" ripetuta`); continue; }
+    imp[voce] = leggiImp(r, "valore", voce.startsWith("apertura") ? giornoMese : v => intero(v, 0, 500));
+  }
+  if (righeImp.length || !err.length) {
+    for (const v of VOCI) if (!(v in imp)) err.push(`Foglio "${FOGLI.impostazioni}": manca la voce "${v}"`);
+  }
+  let apertura = null;
+  if (imp.apertura_dal && imp.apertura_al) {
+    if (imp.apertura_dal < imp.apertura_al) apertura = { dal: imp.apertura_dal, al: imp.apertura_al };
+    else err.push(`Foglio "${FOGLI.impostazioni}": apertura_dal deve venire prima di apertura_al`);
+  }
+
+  const fasce = (rows, foglio, colonne, valori) => {
+    const leggi = lettore(foglio, err);
+    const prima = err.length;
+    const out = tabella(rows || [], foglio, ["dal", "al", ...colonne], err).map(r => {
+      const x = { riga: r.riga, dal: leggi(r, "dal", giornoMese), al: leggi(r, "al", giornoMese), ...valori(r, leggi) };
+      if (x.dal && x.al && x.dal > x.al) err.push(`Foglio "${foglio}", riga ${r.riga}: "dal" viene dopo "al"`);
+      return x;
+    });
+    if (err.length === prima) {
+      if (!out.length) err.push(`Foglio "${foglio}": nessuna riga`);
+      else if (apertura) controllaCopertura(out, apertura, foglio, err);
+    }
+    return out.sort((a, b) => (a.dal || "") < (b.dal || "") ? -1 : 1);
+  };
+  const listino = fasce(sheet.prezzi, FOGLI.prezzi, ROOM_IDS, (r, leggi) => ({
+    prezzi: Object.fromEntries(ROOM_IDS.map(id => [id, leggi(r, id, v => intero(v, 10, 2000))]))
+  }));
+  const minStay = fasce(sheet.minStay, FOGLI.minStay, ["notti"], (r, leggi) => ({ notti: leggi(r, "notti", v => intero(v, 1, 30)) }));
+
+  const occ = {};
+  const leggiOcc = lettore(FOGLI.occupate, err);
+  for (const r of tabella(sheet.occupate || [], FOGLI.occupate, ["camera", "dal", "al"], err)) {
+    const cam = r.camera.toLowerCase();
+    const ids = cam === "tutte" ? ROOM_IDS : [cam];
+    if (!ROOM_IDS.includes(ids[0])) err.push(`Foglio "${FOGLI.occupate}", riga ${r.riga}: camera "${r.camera}" sconosciuta (ammesse: ${ROOM_IDS.join(", ")}, tutte)`);
+    const dal = leggiOcc(r, "dal", dataIntera);
+    const al = r.al ? leggiOcc(r, "al", dataIntera) : dal;
+    if (!dal || !al || !ROOM_IDS.includes(ids[0])) continue;
+    const notti = (Date.parse(al) - Date.parse(dal)) / 864e5;
+    if (notti < 0) { err.push(`Foglio "${FOGLI.occupate}", riga ${r.riga}: "dal" viene dopo "al"`); continue; }
+    if (notti > 366) { err.push(`Foglio "${FOGLI.occupate}", riga ${r.riga}: periodo più lungo di un anno, controlla le date`); continue; }
+    for (let i = 0; i <= notti; i++) {
+      const d = new Date(Date.parse(dal) + i * 864e5).toISOString().slice(0, 10);
+      ids.forEach(id => (occ[id] = occ[id] || new Set()).add(d));
     }
   }
-  for (const id of Object.keys(map)) map[id].sort();
-  return map;
+
+  if (err.length) {
+    const e = new Error(`Il foglio ha ${err.length} errori: il sito non è stato modificato.`);
+    e.errori = err;
+    throw e;
+  }
+  const occupate = Object.fromEntries(ROOM_IDS.filter(id => occ[id]).map(id => [id, [...occ[id]].sort()]));
+  return { apertura, lettoAggiunto: imp.letto_aggiunto, ariaCondizionata: imp.aria_condizionata, listino, minStay, occupate };
 }
 
+/* ---------- dati -> shared/data.js ---------- */
 function replaceBlock(src, tag, body) {
-  const start = `/* SYNC:${tag}:START */`;
-  const end = `/* SYNC:${tag}:END */`;
-  const i = src.indexOf(start);
-  const j = src.indexOf(end);
-  if (i < 0 || j < 0 || j <= i) throw new Error(`Marker ${tag} non trovato in shared/data.js`);
+  const start = `/* SYNC:${tag}:START */`, end = `/* SYNC:${tag}:END */`;
+  const i = src.indexOf(start), j = src.indexOf(end);
+  if (i < 0 || j <= i) throw new Error(`Marker ${tag} non trovato in shared/data.js`);
   return src.slice(0, i + start.length) + "\n" + body + "\n  " + src.slice(j);
 }
 
-async function main() {
-  let prezziRows, minStayRows, occupateRows;
-  const idx = process.argv.indexOf("--from-json");
-  if (idx >= 0 && process.argv[idx + 1]) {
-    const mock = JSON.parse(fs.readFileSync(path.resolve(process.argv[idx + 1]), "utf8"));
-    prezziRows = mock.prezzi || [];
-    minStayRows = mock.minStay || [];
-    occupateRows = mock.occupate || [];
-  } else {
-    const saRaw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
-    const sheetId = process.env.GOOGLE_SHEET_ID;
-    if (!saRaw || !sheetId) {
-      throw new Error("Imposta GOOGLE_SERVICE_ACCOUNT_JSON e GOOGLE_SHEET_ID");
-    }
-    const token = await getAccessToken(JSON.parse(saRaw));
-    [prezziRows, minStayRows, occupateRows] = await Promise.all([
-      fetchRange(sheetId, token, "Prezzi!A2:D100"),
-      fetchRange(sheetId, token, "Soggiorno minimo!A2:C100"),
-      fetchRange(sheetId, token, "Occupate!A2:B500", true)
-    ]);
-  }
-
-  const fasce = parsePrezzi(prezziRows);
-  const minStay = parseMinStay(minStayRows);
-  const occupate = parseOccupate(occupateRows);
-
-  if (!fasce.length) throw new Error("Nessuna riga valida nel foglio Prezzi");
-  if (!minStay.length) throw new Error("Nessuna riga valida nel foglio Soggiorno minimo");
-
-  const minBase = Math.min(...fasce.map(f => f.base));
-  let src = fs.readFileSync(dataFile, "utf8");
-
-  src = replaceBlock(
-    src,
-    "MIN_STAY",
-    "  minSoggiornoPeriodi: [\n" +
-      minStay.map(s => `    { dal: "${s.dal}", al: "${s.al}", notti: ${s.notti} }`).join(",\n") +
-      "\n  ],"
-  );
-  src = replaceBlock(
-    src,
-    "PRICES",
-    "  stagioniBase: [\n" +
-      fasce.map(f => `    { dal: "${f.dal}", al: "${f.al}", base: ${f.base}, terrazzo: ${f.terrazzo} }`).join(",\n") +
-      "\n  ],"
-  );
-  src = replaceBlock(
-    src,
-    "OCCUPATE",
-    `  occupatePerCamera: ${JSON.stringify(occupate)},`
-  );
-  src = src.replace(/prezzoCamera:\s*\d+,/, `prezzoCamera: ${minBase},`);
-
-  fs.writeFileSync(dataFile, src);
-  console.log(`ok sync-from-sheet: ${fasce.length} fasce prezzi, ${minStay.length} fasce soggiorno minimo, ${Object.keys(occupate).length} camere con date occupate`);
+function applica(src, d) {
+  src = replaceBlock(src, "APERTURA", `  apertura: { dal: "${d.apertura.dal}", al: "${d.apertura.al}" },`);
+  src = replaceBlock(src, "SUPPLEMENTI", `  lettoAggiunto: ${d.lettoAggiunto},\n  ariaCondizionata: ${d.ariaCondizionata},`);
+  src = replaceBlock(src, "MIN_STAY", "  minSoggiornoPeriodi: [\n" +
+    d.minStay.map(s => `    { dal: "${s.dal}", al: "${s.al}", notti: ${s.notti} }`).join(",\n") + "\n  ],");
+  src = replaceBlock(src, "PRICES", "  listino: [\n" +
+    d.listino.map(f => `    { dal: "${f.dal}", al: "${f.al}", prezzi: { ${ROOM_IDS.map(id => `"${id}": ${f.prezzi[id]}`).join(", ")} } }`).join(",\n") + "\n  ],");
+  return replaceBlock(src, "OCCUPATE", `  occupatePerCamera: ${JSON.stringify(d.occupate)},`);
 }
 
-main().catch(err => {
-  console.error(err.message || err);
-  process.exit(1);
-});
+async function main() {
+  const idx = process.argv.indexOf("--from-json");
+  let sheet;
+  if (idx >= 0) {
+    sheet = JSON.parse(fs.readFileSync(path.resolve(process.argv[idx + 1] || ""), "utf8"));
+  } else {
+    const { GOOGLE_SERVICE_ACCOUNT_JSON: sa, GOOGLE_SHEET_ID: id } = process.env;
+    if (!sa || !id) throw new Error("Imposta GOOGLE_SERVICE_ACCOUNT_JSON e GOOGLE_SHEET_ID");
+    const token = await getAccessToken(JSON.parse(sa));
+    const chiavi = Object.keys(FOGLI);
+    const righe = await Promise.all(chiavi.map(k => fetchTab(id, token, FOGLI[k])));
+    sheet = Object.fromEntries(chiavi.map((k, i) => [k, righe[i]]));
+  }
+  const d = interpreta(sheet);
+  if (!process.argv.includes("--check")) fs.writeFileSync(dataFile, applica(fs.readFileSync(dataFile, "utf8"), d));
+  console.log(`ok: ${d.listino.length} fasce prezzi, ${d.minStay.length} fasce soggiorno minimo, ${Object.keys(d.occupate).length} camere con date occupate`);
+}
+
+if (require.main === module) {
+  main().catch(e => {
+    /* "::error::" fa comparire il messaggio in evidenza nella pagina del run su GitHub */
+    const pre = process.env.GITHUB_ACTIONS ? "::error::" : "";
+    [e.message || String(e), ...(e.errori || [])].forEach(m => console.error(pre + String(m).replace(/\r?\n/g, " ")));
+    process.exit(1);
+  });
+}
+module.exports = { interpreta, applica, ROOM_IDS };

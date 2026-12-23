@@ -5,7 +5,7 @@
     mesi: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
     gg: ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"],
     mesePrec: "Mese precedente", meseSucc: "Mese successivo", occupato: "Occupato", chiuso: "Chiuso",
-    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato o chiuso (×) · prezzo a notte · aperti dal 28 aprile al 31 ottobre',
+    legenda: '<span class="dot free"></span>Disponibile <span class="dot busy"></span>Occupato o chiuso (×) · prezzo a notte · aperti ' + window.podereTesti("it").apertura,
     ospiti: "ospiti", da: "da", aNotte: "a notte", vediCal: "Vedi calendario e prezzi", nascondiCal: "Nascondi calendario",
     fotoPrec: "Foto precedente", fotoSucc: "Foto successiva"
   }, window.PODERE_T || {});

@@ -15,6 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..");
 
@@ -23,12 +24,14 @@ function load(page) {
   ctx.window.window = ctx.window;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(root, "shared/data.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, "shared/listino.js"), "utf8"), ctx);
   const m = page.match(/<script id="podere-override">([\s\S]*?)<\/script>/);
   if (m) {
     vm.runInContext("var PODERE = window.PODERE;", ctx);
     vm.runInContext(m[1], ctx);
   }
-  return { D: ctx.window.PODERE, T0: ctx.window.PODERE_T || {} };
+  const T0 = ctx.window.PODERE_T || {};
+  return { D: ctx.window.PODERE, T0, L: ctx.window.podereTesti(T0.lang || "it") };
 }
 
 /* Sostituisce il contenuto dell'elemento che si apre con `open` (tag esatto), contando i tag annidati. */
@@ -49,7 +52,7 @@ function setInner(s, open, html) {
 
 function render(file) {
   let s = fs.readFileSync(file, "utf8");
-  const { D, T0 } = load(s);
+  const { D, T0, L } = load(s);
   const T = Object.assign({
     da: "da", aNotte: "a notte", ospiti: "ospiti", vediCal: "Vedi calendario e prezzi",
     su: "su", recensioni: "recensioni", votiAggiornati: "Voti aggiornati a",
@@ -65,6 +68,20 @@ function render(file) {
   s = s.replace(/<span data-minprice>[^<]*<\/span>/g, `<span data-minprice>${Math.min(...D.camere.map(c => min(c.prezzi)))}</span>`);
   s = s.replace(/<span data-extrabed>[^<]*<\/span>/g, `<span data-extrabed>${D.lettoAggiunto}</span>`);
   s = s.replace(/<span id="cin">[^<]*<\/span>/, `<span id="cin">CIN ${D.cin}</span>`);
+
+  /* testi legati al listino: apertura, soggiorno minimo, supplementi (shared/listino.js) */
+  s = s.replace(/(<span data-listino="(\w+)">)[^<]*<\/span>/g, (_, apri, k) => {
+    if (!L[k]) throw new Error(`data-listino sconosciuto: ${k}`);
+    return `${apri}${L[k]}</span>`;
+  });
+  s = setInner(s, '<div class="stamp" aria-hidden="true">', L.timbro);
+  /* nella meta description l'apertura è l'ultima frase */
+  s = s.replace(/(<meta name="description" content="[^"]*?(?:Aperto|Open|Abierto|Otevřeno) )[^"]*(">)/, (_, a, b) => `${a}${L.apertura}.${b}`);
+  const tutti = D.camere.flatMap(c => c.prezzi.stagioni.map(x => x.prezzo));
+  s = s.replace(/"priceRange": "[^"]*"/, `"priceRange": "€${Math.min(...tutti)}–€${Math.max(...tutti)}"`);
+  /* versione = impronta del file, così il browser non tiene in cache i prezzi vecchi */
+  s = s.replace(/(shared\/((?:data|listino|calendar)\.js)\?v=)\w+/g, (_, a, f) =>
+    a + crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "shared", f))).digest("hex").slice(0, 8));
 
   s = setInner(s, '<div class="rooms" id="rooms">', D.camere.map(c =>
     `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p>${c.descrizione}</p><p class="room-from">${T.da} <strong>€${min(c.prezzi)}</strong> ${T.aNotte}</p></div></article>`).join(""));
