@@ -44,12 +44,16 @@ window.PODERE = {
   whatsapp: "393394370387",
   messaggioWhatsapp: "Buongiorno, vorrei informazioni su disponibilità e prezzi a Il Podere.",
 
-  // Voti delle piattaforme (aggiornare a mano ogni tanto).
-  votiAggiornati: "dicembre 2026",
+  // Voti: si modificano nel Google Sheet, linguetta Voti (una riga per annuncio). Media, totale e
+  // mese di aggiornamento li calcola il sync; il mese cambia solo quando cambia un voto o un numero.
+  /* SYNC:VOTI:START */
+  votiAggiornati: "2026-12",
+  votiFoglio: [["airbnb",4.77,77],["airbnb",4.83,103],["airbnb",4.85,121],["airbnb",4.9,183],["airbnb",4.92,86],["booking",9.2,16]],
   voti: [
-    { piattaforma: "Airbnb",      voto: "4,86", su: 5, recensioni: 570, url: "https://www.airbnb.it/rooms/7087647" }, // media pesata dei 5 annunci (7263808 4,85/121, 7225922 4,92/86, 7087647 4,9/183, 7264024 4,83/103, 7225714 4,77/77),
-    { piattaforma: "Booking.com", voto: "9,2", su: 10, recensioni: 16,  url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" }
+    { piattaforma: "Airbnb", voto: "4,86", su: 5, recensioni: 570, annunci: 5, url: "https://www.airbnb.it/rooms/7087647" },
+    { piattaforma: "Booking.com", voto: "9,2", su: 10, recensioni: 16, annunci: 1, url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" }
   ],
+  /* SYNC:VOTI:END */
 
   // Servizi: fonte annuncio Airbnb (da confermare con il cliente).
   servizi: [

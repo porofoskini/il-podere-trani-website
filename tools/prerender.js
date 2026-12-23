@@ -55,7 +55,7 @@ function render(file) {
   const { D, T0, L } = load(s);
   const T = Object.assign({
     da: "da", aNotte: "a notte", ospiti: "ospiti", vediCal: "Vedi calendario e prezzi",
-    su: "su", recensioni: "recensioni", votiAggiornati: "Voti aggiornati a",
+    su: "su", recensioni: "recensioni",
     suRecAirbnb: (su, n) => `su ${su} · ${n} recensioni su Airbnb`, citano: "Cosa citano gli ospiti",
     citanoNota: "Numero di recensioni che citano il tema", tradotta: "tradotta da Airbnb",
     mappa: "Mappa", indirizzo: "Indirizzo", comeArrivare: "Come arrivare →", telefono: "WhatsApp / telefono",
@@ -80,7 +80,7 @@ function render(file) {
   const tutti = D.camere.flatMap(c => c.prezzi.stagioni.map(x => x.prezzo));
   s = s.replace(/"priceRange": "[^"]*"/, `"priceRange": "€${Math.min(...tutti)}–€${Math.max(...tutti)}"`);
   /* versione = impronta del file, così il browser non tiene in cache i prezzi vecchi */
-  s = s.replace(/(shared\/((?:data|listino|calendar)\.js)\?v=)\w+/g, (_, a, f) =>
+  s = s.replace(/(shared\/((?:data|listino|calendar|widgets)\.js)\?v=)\w+/g, (_, a, f) =>
     a + crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "shared", f))).digest("hex").slice(0, 8));
 
   s = setInner(s, '<div class="rooms" id="rooms">', D.camere.map(c =>
@@ -90,7 +90,7 @@ function render(file) {
 
   s = setInner(s, '<div class="ratings">', D.voti.map(v =>
     `<a class="rating" href="${v.url}" target="_blank" rel="noopener"><span class="rating-seal">${v.voto}</span><span><b>${v.piattaforma}</b><span class="rating-sub">${T.su} ${v.su} · ${v.recensioni} ${T.recensioni}</span></span></a>`).join("") +
-    `<span class="ratings-note">${T.votiAggiornati} ${D.votiAggiornati}</span>`);
+    `<span class="ratings-note">${L.notaVoti}</span>`);
 
   const o = D.ospiti, maxT = Math.max(...o.temi.map(t => t.c));
   s = setInner(s, '<div class="osp" id="ospiti-box">',

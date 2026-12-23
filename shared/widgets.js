@@ -2,7 +2,7 @@
 (function () {
   const D = window.PODERE;
   const T = Object.assign({
-    su: "su", recensioni: "recensioni", votiAggiornati: "Voti aggiornati a",
+    su: "su", recensioni: "recensioni",
     scriviciWa: "Scrivici su WhatsApp", chiediWa: "Chiedi su WhatsApp",
     msgCamera: nome => `Buongiorno, vorrei informazioni sulla ${nome} a Il Podere (date: ...).`
   }, window.PODERE_T || {});
@@ -20,7 +20,7 @@
       <a class="rating" href="${v.url}" target="_blank" rel="noopener">
         <span class="rating-seal">${v.voto}</span>
         <span><b>${v.piattaforma}</b><span class="rating-sub">${T.su} ${v.su} · ${v.recensioni} ${T.recensioni}</span></span>
-      </a>`).join("") + `<span class="ratings-note">${T.votiAggiornati} ${D.votiAggiornati}</span>`;
+      </a>`).join("") + `<span class="ratings-note">${window.podereTesti(T.lang || "it").notaVoti}</span>`;
   });
 
   /* Pulsante flottante */

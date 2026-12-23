@@ -8,6 +8,7 @@
  *   Soggiorno minimo  dal | al | notti
  *   Occupate          camera | dal | al   (al = ultima notte occupata; vuoto = una sola notte)
  *   Impostazioni      voce | valore       (vedi VOCI)
+ *   Voti              piattaforma | annuncio | voto | recensioni   (una riga per annuncio; "annuncio" è solo un promemoria)
  *
  * Variabili d'ambiente: GOOGLE_SERVICE_ACCOUNT_JSON, GOOGLE_SHEET_ID
  * Prova senza Google:   node tools/sync-from-sheet.js --from-json <file.json> [--check]
@@ -21,7 +22,11 @@ const crypto = require("crypto");
 const dataFile = path.resolve(__dirname, "../shared/data.js");
 const ROOM_IDS = ["doppia-singoli", "matrimoniale", "matrimoniale-ampia", "tripla-terrazzo", "tripla-giardino", "quadrupla"];
 const VOCI = ["apertura_dal", "apertura_al", "letto_aggiunto", "aria_condizionata"];
-const FOGLI = { prezzi: "Prezzi", minStay: "Soggiorno minimo", occupate: "Occupate", impostazioni: "Impostazioni" };
+const FOGLI = { prezzi: "Prezzi", minStay: "Soggiorno minimo", occupate: "Occupate", impostazioni: "Impostazioni", voti: "Voti" };
+const PIATTAFORME = {
+  airbnb: { nome: "Airbnb", su: 5, decimali: 2, url: "https://www.airbnb.it/rooms/7087647" },
+  booking: { nome: "Booking.com", su: 10, decimali: 1, url: "https://www.booking.com/hotel/it/il-podere-trani1.it.html" }
+};
 
 /* ---------- lettura da Google ---------- */
 const b64url = x => Buffer.from(x).toString("base64url");
@@ -83,6 +88,13 @@ function intero(raw, min, max) {
   const m = testo(raw).match(/^€?\s*(\d+)(?:[.,]0{1,2})?\s*€?$/);
   const n = m ? +m[1] : NaN;
   if (!(n >= min && n <= max)) throw new Error(`"${testo(raw)}" non valido: serve un numero intero tra ${min} e ${max}`);
+  return n;
+}
+
+function decimale(raw, min, max) {
+  const s = testo(raw);
+  const n = /^\d+(?:[.,]\d{1,2})?$/.test(s) ? +s.replace(",", ".") : NaN;
+  if (!(n >= min && n <= max)) throw new Error(`"${s}" non valido: serve un voto tra ${min} e ${max}, es. ${max === 5 ? "4,85" : "9,2"}`);
   return n;
 }
 
@@ -192,13 +204,26 @@ function interpreta(sheet) {
     }
   }
 
+  const voti = [];
+  const leggiVoti = lettore(FOGLI.voti, err);
+  const primaVoti = err.length;
+  for (const r of tabella(sheet.voti || [], FOGLI.voti, ["piattaforma", "voto", "recensioni"], err)) {
+    const id = r.piattaforma.toLowerCase().replace(/\.com$/, "");
+    const p = Object.hasOwn(PIATTAFORME, id) && PIATTAFORME[id];
+    if (!p) { err.push(`Foglio "${FOGLI.voti}", riga ${r.riga}: piattaforma "${r.piattaforma}" sconosciuta (ammesse: ${Object.keys(PIATTAFORME).join(", ")})`); continue; }
+    voti.push([id, leggiVoti(r, "voto", v => decimale(v, 1, p.su)), leggiVoti(r, "recensioni", v => intero(v, 1, 100000))]);
+  }
+  if (err.length === primaVoti) {
+    for (const id of Object.keys(PIATTAFORME)) if (!voti.some(v => v[0] === id)) err.push(`Foglio "${FOGLI.voti}": manca una riga per ${id}`);
+  }
+
   if (err.length) {
     const e = new Error(`Il foglio ha ${err.length} errori: il sito non è stato modificato.`);
     e.errori = err;
     throw e;
   }
   const occupate = Object.fromEntries(ROOM_IDS.filter(id => occ[id]).map(id => [id, [...occ[id]].sort()]));
-  return { apertura, lettoAggiunto: imp.letto_aggiunto, ariaCondizionata: imp.aria_condizionata, listino, minStay, occupate };
+  return { apertura, lettoAggiunto: imp.letto_aggiunto, ariaCondizionata: imp.aria_condizionata, listino, minStay, occupate, voti };
 }
 
 /* ---------- dati -> shared/data.js ---------- */
@@ -209,7 +234,24 @@ function replaceBlock(src, tag, body) {
   return src.slice(0, i + start.length) + "\n" + body + "\n  " + src.slice(j);
 }
 
-function applica(src, d) {
+/* Voto = media degli annunci pesata sul numero di recensioni. La data cambia solo se nel foglio cambia un voto o un numero. */
+function bloccoVoti(src, voti, oggi) {
+  const righe = JSON.stringify([...voti].sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+  const prima = (src.match(/votiFoglio: (\[.*\]),/) || [])[1];
+  const data = (src.match(/votiAggiornati: "(\d{4}-\d{2})"/) || [])[1];
+  const mese = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit" }).format(oggi).slice(0, 7);
+  const schede = Object.entries(PIATTAFORME).map(([id, p]) => {
+    const r = voti.filter(v => v[0] === id), tot = r.reduce((s, v) => s + v[2], 0);
+    /* conti in centesimi interi, così gli arrotondamenti a metà sono esatti */
+    const k = 10 ** (2 - p.decimali), centesimi = r.reduce((s, v) => s + Math.round(v[1] * 100) * v[2], 0);
+    const media = (Math.round(centesimi / (tot * k)) * k / 100).toFixed(p.decimali).replace(".", ",");
+    return `    { piattaforma: "${p.nome}", voto: "${media}", su: ${p.su}, recensioni: ${tot}, annunci: ${r.length}, url: "${p.url}" }`;
+  });
+  return `  votiAggiornati: "${data && prima === righe ? data : mese}",\n  votiFoglio: ${righe},\n  voti: [\n${schede.join(",\n")}\n  ],`;
+}
+
+function applica(src, d, oggi = new Date()) {
+  src = replaceBlock(src, "VOTI", bloccoVoti(src, d.voti, oggi));
   src = replaceBlock(src, "APERTURA", `  apertura: { dal: "${d.apertura.dal}", al: "${d.apertura.al}" },`);
   src = replaceBlock(src, "SUPPLEMENTI", `  lettoAggiunto: ${d.lettoAggiunto},\n  ariaCondizionata: ${d.ariaCondizionata},`);
   src = replaceBlock(src, "MIN_STAY", "  minSoggiornoPeriodi: [\n" +
