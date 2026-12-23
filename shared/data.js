@@ -1,7 +1,7 @@
 /*
  * DATI DEL SITO — unico file che il cliente deve modificare.
  * Prezzi = euro a notte. Date in formato AAAA-MM-GG.
- * Prezzi e camere confermati dal cliente; foto delle camere e letti di triple/quadrupla da confermare.
+ * Prezzi e camere confermati dal cliente; letti di triple/quadrupla ricavati dalle foto, da confermare.
  */
 window.PODERE = {
   nome: "Il Podere",
@@ -54,7 +54,7 @@ window.PODERE = {
     { t: "Colazione a buffet", d: "Cornetti, focaccia pugliese, frutta, cereali e caffè" },
     { t: "Biciclette", d: "Prendile pure: in 8–10 minuti sei in centro a Trani" },
     { t: "Barbecue, orto e amaca", d: "Con i prodotti dell'orto e del frutteto quando sono di stagione" },
-    { t: "Parcheggio gratuito", d: "Dentro la proprietà, al sicuro" },
+    { t: "Parcheggio gratuito", d: "Dentro la proprietà" },
     { t: "Wi-Fi e tavolo per lavorare", d: "Wi-Fi gratuito e un posto tranquillo per il pc, se serve" },
     { t: "In camera", d: "Bagno privato, TV, ventilatore a soffitto (aria condizionata nella quadrupla), asciugacapelli" },
     { t: "Giardino, patio, culla e bagagli", d: "Prato all'aperto, culla gratuita su richiesta e deposito bagagli gratuito" }
@@ -128,32 +128,32 @@ window.PODERE = {
     { id: "doppia-singoli", nome: "Camera doppia con letti singoli", ospiti: 2, letti: "2 letti singoli",
       foto: "camere/doppia-singoli-1.webp",
       fotoList: ["camere/doppia-singoli-1.webp", "camere/doppia-singoli-2.webp", "camere/doppia-singoli-3.webp"],
-      descrizione: "Due letti singoli, bagno privato e ventilatore a soffitto.",
+      descrizione: "Per chi viaggia insieme e preferisce letti separati. In camera c'è una scrivania.",
       prezzi: prezziPer("doppia-singoli", false, 0) },
     { id: "matrimoniale", nome: "Camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
       foto: "camere/matrimoniale-1.webp",
       fotoList: ["camere/matrimoniale-1.webp", "camere/matrimoniale-2.webp", "camere/matrimoniale-3.webp"],
-      descrizione: "Letto matrimoniale, bagno privato e ventilatore a soffitto.",
+      descrizione: "Il letto è contro una parete di pietra chiara; c'è anche una scrivania.",
       prezzi: prezziPer("matrimoniale", false, 0) },
     { id: "matrimoniale-ampia", nome: "Ampia camera matrimoniale", ospiti: 2, letti: "1 letto matrimoniale",
       foto: "camere/matrimoniale-ampia-1.webp",
       fotoList: ["camere/matrimoniale-ampia-1.webp", "camere/matrimoniale-ampia-2.webp", "camere/matrimoniale-ampia-3.webp", "camere/matrimoniale-ampia-4.webp"],
-      descrizione: "La nostra matrimoniale più grande, con bagno privato e ventilatore a soffitto. Su richiesta possiamo aggiungere un letto/persona (€ 15 a notte).",
+      descrizione: "La matrimoniale più grande, con armadio e scrivania. Su richiesta aggiungiamo un letto (€ 15 a notte).",
       prezzi: prezziPer("matrimoniale-ampia", false, 0) },
-    { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "3 posti letto",
+    { id: "tripla-terrazzo", nome: "Camera tripla con terrazzo", ospiti: 3, letti: "1 letto matrimoniale e 1 singolo",
       foto: "camere/tripla-terrazzo-1.webp",
       fotoList: ["camere/tripla-terrazzo-1.webp", "camere/tripla-terrazzo-2.webp", "camere/tripla-terrazzo-3.webp", "camere/tripla-terrazzo-4.webp"],
-      descrizione: "Con terrazzo privato, bagno e ventilatore a soffitto. Il prezzo include già il terzo posto letto (+ € 15).",
+      descrizione: "Terrazzo privato con panca e tavolino tra le piante. Prezzo per 3 persone.",
       prezzi: prezziPer("tripla-terrazzo", true, 15) },
-    { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "3 posti letto",
+    { id: "tripla-giardino", nome: "Camera tripla con vista giardino", ospiti: 3, letti: "1 letto matrimoniale e 1 singolo",
       foto: "camere/tripla-giardino-1.webp",
       fotoList: ["camere/tripla-giardino-1.webp", "camere/tripla-giardino-2.webp"],
-      descrizione: "Affacciata sul giardino, con bagno privato e ventilatore a soffitto. Il prezzo include già il terzo posto letto (+ € 15).",
+      descrizione: "La portafinestra si apre sul giardino. Prezzo per 3 persone.",
       prezzi: prezziPer("tripla-giardino", false, 15) },
-    { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "4 posti letto",
+    { id: "quadrupla", nome: "Camera quadrupla con vista giardino", ospiti: 4, letti: "1 letto matrimoniale e 1 letto a castello",
       foto: "camere/quadrupla-1.webp",
       fotoList: ["camere/quadrupla-1.webp", "camere/quadrupla-2.webp", "camere/quadrupla-3.webp", "camere/quadrupla-4.webp"],
-      descrizione: "Pensata per famiglie o piccoli gruppi, affacciata sul giardino e con bagno privato. È l'unica camera con aria condizionata (€ 10 al giorno, forfait per soggiorni più lunghi). Il prezzo include già il 3° e 4° posto letto (+ € 30); su richiesta un altro letto aggiunto a € 15 a notte.",
+      descrizione: "La camera per le famiglie, affacciata sul giardino. È l'unica con aria condizionata (€ 10 al giorno, forfait per soggiorni lunghi). Prezzo per 4 persone; un altro letto, su richiesta, costa € 15 a notte.",
       prezzi: prezziPer("quadrupla", false, 30) }
   ];
 })(window.PODERE);
