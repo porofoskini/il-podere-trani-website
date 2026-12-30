@@ -416,7 +416,7 @@
     "giorno": "{giorno} de {mese}",
     "periodo": "del {dal} al {al}",
     "euro": "{n} €",
-    "lettino": "Cama supletoria bajo petición: {letto} por noche",
+    "lettino": "Una o más camas supletorias bajo petición: {letto} por noche cada una",
     "congiunzione": " y ",
     "notti": {
       "one": "{n} noche",

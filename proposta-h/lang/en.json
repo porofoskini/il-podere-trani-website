@@ -416,7 +416,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "{dal} to {al}",
     "euro": "€{n}",
-    "lettino": "Extra single bed on request: {letto} per night",
+    "lettino": "One or more extra beds on request: {letto} each per night",
     "congiunzione": " and ",
     "notti": {
       "one": "{n} night",

@@ -418,7 +418,7 @@
     "giorno": "{giorno}. {mese}",
     "periodo": "od {dal} do {al}",
     "euro": "{n} €",
-    "lettino": "Přistýlka na vyžádání: {letto} za noc",
+    "lettino": "Jedna nebo více přistýlek na vyžádání: {letto} za noc za každou",
     "congiunzione": " a ",
     "notti": {
       "one": "{n} noc",
