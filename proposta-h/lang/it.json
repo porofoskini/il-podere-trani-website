@@ -20,7 +20,7 @@
   "hero": {
     "occhiello": "B&amp;B in campagna · Trani, Puglia",
     "titolo": "Relax in campagna,<br><em>accoglienza di casa.</em>",
-    "testo": "Siamo Massi e Nicol, due host con anni di esperienza nel settore. Il B&amp;B è immerso nel verde di ulivi e frutteti e dista 5 minuti in auto dal centro e dalla spiaggia, oppure 15 minuti in bicicletta: le bici sono gratuitamente a vostra disposizione. Lasciatevi coccolare dalla nostra ospitalità, fatta di vino, olio, frutta di stagione e tanti sorrisi.",
+    "testo": "Siamo Massi e Nicol, due host con anni di esperienza nel settore. Il B&amp;B è immerso nel verde di ulivi e frutteti e dista 5 minuti in auto dal centro e dalla spiaggia, oppure 15 minuti in bicicletta: le bici sono a vostra disposizione gratuitamente. Lasciatevi coccolare dalla nostra ospitalità, fatta di vino, olio, frutta di stagione e tanti sorrisi.",
     "chiedi": "Chiedi disponibilità",
     "carosello": "carosello",
     "fotoStruttura": "Foto della struttura",
@@ -137,7 +137,7 @@
     },
     "frutta": {
       "nome": "Frutta",
-      "testo": "Uva, cachi e quello che matura sugli alberi"
+      "testo": "Uva, pesche, albicocche e quello che matura sugli alberi"
     },
     "ortaggi": {
       "nome": "Ortaggi",
