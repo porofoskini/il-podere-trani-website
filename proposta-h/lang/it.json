@@ -189,33 +189,27 @@
     "elenco": {
       "doppia-singoli": {
         "nome": "Camera doppia con letti singoli",
-        "letti": "2 letti singoli",
-        "descrizione": "Per chi viaggia insieme e preferisce letti separati. In camera c'è una scrivania."
+        "letti": "2 letti singoli"
       },
       "matrimoniale": {
         "nome": "Camera matrimoniale",
-        "letti": "1 letto matrimoniale",
-        "descrizione": "Il letto è contro una parete di pietra chiara; c'è anche una scrivania."
+        "letti": "1 letto matrimoniale"
       },
       "matrimoniale-ampia": {
         "nome": "Ampia camera matrimoniale",
-        "letti": "1 letto matrimoniale",
-        "descrizione": "La matrimoniale più grande, con armadio e scrivania. Su richiesta aggiungiamo un letto ({letto} a notte)."
+        "letti": "1 letto matrimoniale"
       },
       "tripla-terrazzo": {
         "nome": "Camera tripla con terrazzo",
-        "letti": "1 letto matrimoniale e 1 singolo",
-        "descrizione": "Terrazzo privato con panca e tavolino tra le piante. Prezzo per 3 persone."
+        "letti": "1 letto matrimoniale e 1 singolo"
       },
       "tripla-giardino": {
         "nome": "Camera tripla con vista giardino",
-        "letti": "1 letto matrimoniale e 1 singolo",
-        "descrizione": "La portafinestra si apre sul giardino. Prezzo per 3 persone."
+        "letti": "1 letto matrimoniale e 1 singolo"
       },
       "quadrupla": {
         "nome": "Camera quadrupla con vista giardino",
-        "letti": "1 letto matrimoniale e 1 letto a castello",
-        "descrizione": "La camera per le famiglie, affacciata sul giardino. È l'unica con aria condizionata ({aria} al giorno, forfait per soggiorni lunghi). Prezzo per 4 persone; un altro letto, su richiesta, costa {letto} a notte."
+        "letti": "1 letto matrimoniale e 1 letto a castello"
       }
     }
   },
@@ -226,20 +220,14 @@
       "facciata-villa": "La facciata rosa della villa tra gli oleandri",
       "viale-oleandri": "Il viale tra gli oleandri",
       "colazione": "Vassoio della colazione sull'erba con focaccia pugliese, cornetto, frutta, cereali e caffè",
-      "camera-tripla": "Camera tripla con letto matrimoniale, singolo e parete in pietra",
       "giardino-prato": "Il prato del giardino e il porticato",
       "forno-a-legna": "Il forno a legna acceso con la griglia",
       "portico-gerani": "Il portico in pietra con panca e gerani",
-      "matrimoniale-ampia-1": "Ampia camera matrimoniale con parete in pietra e armadio in legno",
-      "quadrupla-1": "Camera quadrupla con letto matrimoniale e letto a castello",
       "portico-dondolo": "Il porticato con poltrona a dondolo",
       "vialetto": "Il vialetto d'ingresso nel verde con l'arcobaleno",
       "patio-fiori-viola": "Angolo del giardino tra i fiori viola",
       "piante-grasse": "Piante grasse in vaso nel giardino",
       "calcio-balilla": "Ospiti che giocano a calcio balilla in giardino",
-      "camera-portafinestra": "Camera con letto matrimoniale e portafinestra sul giardino",
-      "camera-tripla-giardino": "Camera tripla con letto matrimoniale, letto singolo e portafinestra aperta",
-      "letto-asciugamani-cigni": "Letto matrimoniale con asciugamani piegati a forma di cigno",
       "patio-bouganville": "Il patio con le sedie in ferro battuto tra le bouganville in fiore",
       "tripla-terrazzo-3": "Il patio con tavolino e panca tra le piante"
     }
@@ -265,11 +253,15 @@
         },
         {
           "luogo": "Bisceglie",
-          "tempo": "circa 15 min in auto"
+          "tempo": "10 min in auto"
         },
         {
           "luogo": "Barletta",
           "tempo": "circa 20 min in auto"
+        },
+        {
+          "luogo": "Saline di Margherita di Savoia",
+          "tempo": "circa 30 min in auto"
         },
         {
           "luogo": "Bari e aeroporto",
@@ -297,12 +289,20 @@
           "tempo": "circa 1 ora"
         },
         {
+          "luogo": "Matera",
+          "tempo": "circa 1 ora e 20"
+        },
+        {
+          "luogo": "Grotte di Castellana",
+          "tempo": "circa 1 ora e 20"
+        },
+        {
           "luogo": "Alberobello",
           "tempo": "circa 1 ora e 30"
         },
         {
-          "luogo": "Matera",
-          "tempo": "circa 1 ora e 20"
+          "luogo": "Gargano",
+          "tempo": "circa 1 ora e 30"
         }
       ]
     },
@@ -371,8 +371,6 @@
     "foto": "Foto",
     "fotoPrec": "Foto precedente",
     "fotoSucc": "Foto successiva",
-    "galMore": "Mostra altre 11 foto",
-    "galLess": "Mostra meno foto",
     "apriMenu": "Apri il menu",
     "chiudiMenu": "Chiudi il menu",
     "chiudi": "Chiudi",
@@ -418,6 +416,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "dal {dal} al {al}",
     "euro": "€ {n}",
+    "lettino": "Lettino aggiuntivo su richiesta: {letto} a notte",
     "congiunzione": " e ",
     "notti": {
       "one": "{n} notte",

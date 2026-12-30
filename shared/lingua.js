@@ -42,6 +42,7 @@
     return {
       apertura: periodo(D.apertura),
       letto: euro(D.lettoAggiunto),
+      lettino: fmt(l.lettino, { letto: euro(D.lettoAggiunto) }),
       aria: euro(D.ariaCondizionata),
       minimo: fmt(l.minimo, { elenco }),
       minimoBreve: fmt(min === max ? l.minimoBreveUnico : l.minimoBreve, { notti: notti(min), max, maxNotti: notti(max) }),
@@ -79,7 +80,7 @@
   D.camere.forEach(c => {
     const x = J.camere.elenco[c.id];
     if (!x) throw new Error(`Manca la camera "${c.id}" in lang/${J.codice}.json`);
-    Object.assign(c, x, { descrizione: fmt(x.descrizione, L) });
+    Object.assign(c, x);
   });
   window.podereFmt = fmt;
 })();

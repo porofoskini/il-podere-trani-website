@@ -150,18 +150,6 @@
     }
   }
 
-  /* Galleria: prime 7 foto, poi tutte. */
-  function initGallery() {
-    const btn = $('gal-btn');
-    btn.onclick = () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      document.querySelectorAll('#gal [data-more]').forEach(img => { img.hidden = !open; });
-      btn.setAttribute('aria-expanded', open);
-      btn.textContent = open ? T.galLess : T.galMore;
-      if (!open) $('galleria').scrollIntoView();
-    };
-  }
-
   /* Recensioni da lang/<lingua>.json: prime 6, poi tutte. */
   function initReviews() {
     const quotes = $('quotes'), btn = $('q-btn');
@@ -182,7 +170,6 @@
   initRequestForm();
   initRoomLinks();
   initMobileBar();
-  initGallery();
   initReviews();
   $('cin').textContent = 'CIN ' + D.cin;
 })();

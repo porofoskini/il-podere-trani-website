@@ -189,33 +189,27 @@
     "elenco": {
       "doppia-singoli": {
         "nome": "Habitación doble con camas individuales",
-        "letti": "2 camas individuales",
-        "descrizione": "Para quienes viajan juntos y prefieren camas separadas. Tiene escritorio."
+        "letti": "2 camas individuales"
       },
       "matrimoniale": {
         "nome": "Habitación de matrimonio",
-        "letti": "1 cama de matrimonio",
-        "descrizione": "La cama está junto a una pared de piedra clara; también hay un escritorio."
+        "letti": "1 cama de matrimonio"
       },
       "matrimoniale-ampia": {
         "nome": "Amplia habitación de matrimonio",
-        "letti": "1 cama de matrimonio",
-        "descrizione": "La de matrimonio más grande, con armario y escritorio. Si nos lo pides, añadimos una cama ({letto} por noche)."
+        "letti": "1 cama de matrimonio"
       },
       "tripla-terrazzo": {
         "nome": "Habitación triple con terraza",
-        "letti": "1 cama de matrimonio y 1 individual",
-        "descrizione": "Terraza privada con banco y mesita entre las plantas. Precio para 3 personas."
+        "letti": "1 cama de matrimonio y 1 individual"
       },
       "tripla-giardino": {
         "nome": "Habitación triple con vista al jardín",
-        "letti": "1 cama de matrimonio y 1 individual",
-        "descrizione": "La puerta acristalada se abre al jardín. Precio para 3 personas."
+        "letti": "1 cama de matrimonio y 1 individual"
       },
       "quadrupla": {
         "nome": "Habitación cuádruple con vista al jardín",
-        "letti": "1 cama de matrimonio y 1 litera",
-        "descrizione": "La habitación para familias, con vistas al jardín. Es la única con aire acondicionado ({aria} al día, tarifa fija para estancias largas). Precio para 4 personas; otra cama, si la pides, cuesta {letto} por noche."
+        "letti": "1 cama de matrimonio y 1 litera"
       }
     }
   },
@@ -226,20 +220,14 @@
       "facciata-villa": "La fachada rosa de la villa entre las adelfas",
       "viale-oleandri": "La avenida de adelfas",
       "colazione": "Bandeja de desayuno sobre el césped con focaccia de Puglia, cruasán, fruta, cereales y café",
-      "camera-tripla": "Habitación triple con cama de matrimonio, cama individual y pared de piedra",
       "giardino-prato": "El césped del jardín y el porche",
       "forno-a-legna": "El horno de leña encendido, con la parrilla",
       "portico-gerani": "El porche de piedra con banco y geranios",
-      "matrimoniale-ampia-1": "Amplia habitación de matrimonio con pared de piedra y armario de madera",
-      "quadrupla-1": "Habitación cuádruple con cama de matrimonio y litera",
       "portico-dondolo": "El porche con balancín",
       "vialetto": "Camino de entrada entre vegetación con arcoíris",
       "patio-fiori-viola": "Un rincón del jardín entre flores moradas",
       "piante-grasse": "Plantas suculentas en maceta en el jardín",
       "calcio-balilla": "Huéspedes jugando al futbolín en el jardín",
-      "camera-portafinestra": "Habitación con cama de matrimonio y puerta acristalada al jardín",
-      "camera-tripla-giardino": "Habitación triple con cama de matrimonio, cama individual y puerta acristalada abierta",
-      "letto-asciugamani-cigni": "Cama de matrimonio con toallas dobladas en forma de cisne",
       "patio-bouganville": "El patio con sillas de hierro forjado entre buganvillas en flor",
       "tripla-terrazzo-3": "El patio con mesita y banco entre las plantas"
     }
@@ -265,11 +253,15 @@
         },
         {
           "luogo": "Bisceglie",
-          "tempo": "unos 15 min en coche"
+          "tempo": "10 min en coche"
         },
         {
           "luogo": "Barletta",
           "tempo": "unos 20 min en coche"
+        },
+        {
+          "luogo": "Salinas de Margherita di Savoia",
+          "tempo": "unos 30 min en coche"
         },
         {
           "luogo": "Bari y el aeropuerto",
@@ -297,12 +289,20 @@
           "tempo": "aprox. 1 hora"
         },
         {
+          "luogo": "Matera",
+          "tempo": "aprox. 1 h 20"
+        },
+        {
+          "luogo": "Grutas de Castellana",
+          "tempo": "aprox. 1 h 20"
+        },
+        {
           "luogo": "Alberobello",
           "tempo": "aprox. 1 h 30"
         },
         {
-          "luogo": "Matera",
-          "tempo": "aprox. 1 h 20"
+          "luogo": "Gargano",
+          "tempo": "aprox. 1 h 30"
         }
       ]
     },
@@ -371,8 +371,6 @@
     "foto": "Foto",
     "fotoPrec": "Foto anterior",
     "fotoSucc": "Foto siguiente",
-    "galMore": "Ver 11 fotos más",
-    "galLess": "Ver menos fotos",
     "apriMenu": "Abrir menú",
     "chiudiMenu": "Cerrar menú",
     "chiudi": "Cerrar",
@@ -418,6 +416,7 @@
     "giorno": "{giorno} de {mese}",
     "periodo": "del {dal} al {al}",
     "euro": "{n} €",
+    "lettino": "Cama supletoria bajo petición: {letto} por noche",
     "congiunzione": " y ",
     "notti": {
       "one": "{n} noche",

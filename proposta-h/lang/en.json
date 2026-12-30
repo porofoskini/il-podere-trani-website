@@ -189,33 +189,27 @@
     "elenco": {
       "doppia-singoli": {
         "nome": "Twin room",
-        "letti": "2 single beds",
-        "descrizione": "For people travelling together who prefer separate beds. There's a desk in the room."
+        "letti": "2 single beds"
       },
       "matrimoniale": {
         "nome": "Double room",
-        "letti": "1 double bed",
-        "descrizione": "The bed stands against a pale stone wall; there's also a desk."
+        "letti": "1 double bed"
       },
       "matrimoniale-ampia": {
         "nome": "Large double room",
-        "letti": "1 double bed",
-        "descrizione": "Our largest double, with a wardrobe and a desk. We can add an extra bed on request ({letto} per night)."
+        "letti": "1 double bed"
       },
       "tripla-terrazzo": {
         "nome": "Triple room with terrace",
-        "letti": "1 double bed and 1 single",
-        "descrizione": "Private terrace with a bench and small table among the plants. Price for 3 guests."
+        "letti": "1 double bed and 1 single"
       },
       "tripla-giardino": {
         "nome": "Triple room with garden view",
-        "letti": "1 double bed and 1 single",
-        "descrizione": "The French window opens onto the garden. Price for 3 guests."
+        "letti": "1 double bed and 1 single"
       },
       "quadrupla": {
         "nome": "Quadruple room with garden view",
-        "letti": "1 double bed and 1 bunk bed",
-        "descrizione": "The family room, overlooking the garden. It's the only one with air conditioning ({aria} per day, flat rate for longer stays). Price for 4 guests; one more bed, on request, is {letto} per night."
+        "letti": "1 double bed and 1 bunk bed"
       }
     }
   },
@@ -226,20 +220,14 @@
       "facciata-villa": "The villa's pink façade among the oleanders",
       "viale-oleandri": "The avenue of oleanders",
       "colazione": "Breakfast tray on the lawn with Apulian focaccia, croissant, fruit, cereal and coffee",
-      "camera-tripla": "Triple room with double and single bed and a stone wall",
       "giardino-prato": "The garden lawn and the porch",
       "forno-a-legna": "The wood-fired oven alight, with the grill",
       "portico-gerani": "The stone porch with a bench and geraniums",
-      "matrimoniale-ampia-1": "Large double room with stone wall and wooden wardrobe",
-      "quadrupla-1": "Quadruple room with double bed and bunk bed",
       "portico-dondolo": "The porch with a swing seat",
       "vialetto": "The entrance path among greenery with a rainbow",
       "patio-fiori-viola": "A corner of the garden among purple flowers",
       "piante-grasse": "Potted succulents in the garden",
       "calcio-balilla": "Guests playing table football in the garden",
-      "camera-portafinestra": "Room with a double bed and French window onto the garden",
-      "camera-tripla-giardino": "Triple room with a double bed, a single bed and the French window open",
-      "letto-asciugamani-cigni": "Double bed with towels folded into swans",
       "patio-bouganville": "The patio with wrought-iron chairs among flowering bougainvillea",
       "tripla-terrazzo-3": "The patio with a small table and bench among the plants"
     }
@@ -265,11 +253,15 @@
         },
         {
           "luogo": "Bisceglie",
-          "tempo": "about 15 min by car"
+          "tempo": "10 min by car"
         },
         {
           "luogo": "Barletta",
           "tempo": "about 20 min by car"
+        },
+        {
+          "luogo": "Margherita di Savoia salt pans",
+          "tempo": "about 30 min by car"
         },
         {
           "luogo": "Bari and the airport",
@@ -297,12 +289,20 @@
           "tempo": "about 1 hour"
         },
         {
+          "luogo": "Matera",
+          "tempo": "about 1 h 20"
+        },
+        {
+          "luogo": "Castellana Caves",
+          "tempo": "about 1 h 20"
+        },
+        {
           "luogo": "Alberobello",
           "tempo": "about 1 h 30"
         },
         {
-          "luogo": "Matera",
-          "tempo": "about 1 h 20"
+          "luogo": "Gargano",
+          "tempo": "about 1 h 30"
         }
       ]
     },
@@ -371,8 +371,6 @@
     "foto": "Photo",
     "fotoPrec": "Previous photo",
     "fotoSucc": "Next photo",
-    "galMore": "Show 11 more photos",
-    "galLess": "Show fewer photos",
     "apriMenu": "Open menu",
     "chiudiMenu": "Close menu",
     "chiudi": "Close",
@@ -418,6 +416,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "{dal} to {al}",
     "euro": "€{n}",
+    "lettino": "Extra single bed on request: {letto} per night",
     "congiunzione": " and ",
     "notti": {
       "one": "{n} night",

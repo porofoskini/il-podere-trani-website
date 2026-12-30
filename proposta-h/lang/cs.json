@@ -189,33 +189,27 @@
     "elenco": {
       "doppia-singoli": {
         "nome": "Dvoulůžkový pokoj se samostatnými lůžky",
-        "letti": "2 jednolůžka",
-        "descrizione": "Pro ty, kdo cestují spolu a chtějí spát v oddělených postelích. Na pokoji je psací stůl."
+        "letti": "2 jednolůžka"
       },
       "matrimoniale": {
         "nome": "Pokoj s manželskou postelí",
-        "letti": "1 manželská postel",
-        "descrizione": "Postel stojí u stěny ze světlého kamene; na pokoji je i psací stůl."
+        "letti": "1 manželská postel"
       },
       "matrimoniale-ampia": {
         "nome": "Prostorný pokoj s manželskou postelí",
-        "letti": "1 manželská postel",
-        "descrizione": "Náš největší pokoj s manželskou postelí, se skříní a psacím stolem. Na vyžádání přidáme přistýlku ({letto} za noc)."
+        "letti": "1 manželská postel"
       },
       "tripla-terrazzo": {
         "nome": "Třílůžkový pokoj s terasou",
-        "letti": "1 manželská postel a 1 jednolůžko",
-        "descrizione": "Vlastní terasa s lavičkou a stolkem mezi rostlinami. Cena pro 3 osoby."
+        "letti": "1 manželská postel a 1 jednolůžko"
       },
       "tripla-giardino": {
         "nome": "Třílůžkový pokoj s výhledem do zahrady",
-        "letti": "1 manželská postel a 1 jednolůžko",
-        "descrizione": "Francouzské okno vede do zahrady. Cena pro 3 osoby."
+        "letti": "1 manželská postel a 1 jednolůžko"
       },
       "quadrupla": {
         "nome": "Čtyřlůžkový pokoj s výhledem do zahrady",
-        "letti": "1 manželská postel a 1 palanda",
-        "descrizione": "Rodinný pokoj s výhledem do zahrady. Jako jediný má klimatizaci ({aria} za den, u delších pobytů paušál). Cena pro 4 osoby; další přistýlka na vyžádání stojí {letto} za noc."
+        "letti": "1 manželská postel a 1 palanda"
       }
     }
   },
@@ -226,20 +220,14 @@
       "facciata-villa": "Růžové průčelí vily mezi oleandry",
       "viale-oleandri": "Alej oleandrů",
       "colazione": "Podnos se snídaní na trávníku s apulskou focaccií, croissantem, ovocem, cereáliemi a kávou",
-      "camera-tripla": "Třílůžkový pokoj s manželskou a jednolůžkovou postelí a kamennou stěnou",
       "giardino-prato": "Trávník zahrady a podloubí",
       "forno-a-legna": "Hořící pec na dřevo s grilem",
       "portico-gerani": "Kamenné podloubí s lavičkou a muškáty",
-      "matrimoniale-ampia-1": "Prostorný pokoj s manželskou postelí, kamennou stěnou a dřevěnou skříní",
-      "quadrupla-1": "Čtyřlůžkový pokoj s manželskou a patrovou postelí",
       "portico-dondolo": "Podloubí s houpacím křeslem",
       "vialetto": "Vstupní cesta v zeleni s duhou",
       "patio-fiori-viola": "Kout zahrady mezi fialovými květy",
       "piante-grasse": "Sukulenty v květináči na zahradě",
       "calcio-balilla": "Hosté hrají stolní fotbal na zahradě",
-      "camera-portafinestra": "Pokoj s manželskou postelí a francouzským oknem do zahrady",
-      "camera-tripla-giardino": "Třílůžkový pokoj s manželskou postelí, jednolůžkovou postelí a otevřeným francouzským oknem",
-      "letto-asciugamani-cigni": "Manželská postel s ručníky složenými do tvaru labutí",
       "patio-bouganville": "Patio s kovanými židlemi mezi kvetoucími bugenviliemi",
       "tripla-terrazzo-3": "Patio se stolkem a lavičkou mezi rostlinami"
     }
@@ -265,11 +253,15 @@
         },
         {
           "luogo": "Bisceglie",
-          "tempo": "asi 15 min autem"
+          "tempo": "10 min autem"
         },
         {
           "luogo": "Barletta",
           "tempo": "asi 20 min autem"
+        },
+        {
+          "luogo": "Saliny Margherita di Savoia",
+          "tempo": "asi 30 min autem"
         },
         {
           "luogo": "Bari a letiště",
@@ -297,12 +289,20 @@
           "tempo": "asi 1 hodina"
         },
         {
+          "luogo": "Matera",
+          "tempo": "asi 1 h 20 min"
+        },
+        {
+          "luogo": "Jeskyně Castellana",
+          "tempo": "asi 1 h 20 min"
+        },
+        {
           "luogo": "Alberobello",
           "tempo": "asi 1 h 30 min"
         },
         {
-          "luogo": "Matera",
-          "tempo": "asi 1 h 20 min"
+          "luogo": "Gargano",
+          "tempo": "asi 1 h 30 min"
         }
       ]
     },
@@ -373,8 +373,6 @@
     "foto": "Fotografie",
     "fotoPrec": "Předchozí fotka",
     "fotoSucc": "Další fotka",
-    "galMore": "Zobrazit dalších 11 fotografií",
-    "galLess": "Zobrazit méně fotografií",
     "apriMenu": "Otevřít menu",
     "chiudiMenu": "Zavřít menu",
     "chiudi": "Zavřít",
@@ -420,6 +418,7 @@
     "giorno": "{giorno}. {mese}",
     "periodo": "od {dal} do {al}",
     "euro": "{n} €",
+    "lettino": "Přistýlka na vyžádání: {letto} za noc",
     "congiunzione": " a ",
     "notti": {
       "one": "{n} noc",
