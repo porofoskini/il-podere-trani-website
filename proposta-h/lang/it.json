@@ -124,6 +124,7 @@
   },
   "servizi": {
     "occhiello": "Servizi",
+    "titolo": "I nostri <em>servizi.</em>",
     "prodottiTitolo": "Tutto a km 0",
     "prodottiTesto": "Condividiamo la frutta di stagione",
     "prodottiEtichetta": "I nostri prodotti",
@@ -185,7 +186,7 @@
     }
   },
   "camere": {
-    "occhiello": "Camere e prezzi",
+    "titolo": "Camere <em>e prezzi.</em>",
     "elenco": {
       "doppia-singoli": {
         "nome": "Camera doppia con letti singoli",

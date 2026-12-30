@@ -124,6 +124,7 @@
   },
   "servizi": {
     "occhiello": "Služby",
+    "titolo": "Naše <em>služby.</em>",
     "prodottiTitolo": "Vše z vlastní úrody",
     "prodottiTesto": "O sezónní ovoce se s vámi rádi podělíme",
     "prodottiEtichetta": "Naše produkty",
@@ -185,7 +186,7 @@
     }
   },
   "camere": {
-    "occhiello": "Pokoje a ceny",
+    "titolo": "Pokoje <em>a ceny.</em>",
     "elenco": {
       "doppia-singoli": {
         "nome": "Dvoulůžkový pokoj se samostatnými lůžky",

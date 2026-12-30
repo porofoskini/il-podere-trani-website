@@ -124,6 +124,7 @@
   },
   "servizi": {
     "occhiello": "Amenities",
+    "titolo": "Our <em>amenities.</em>",
     "prodottiTitolo": "All home-grown",
     "prodottiTesto": "We share our seasonal fruit with you",
     "prodottiEtichetta": "Our own produce",
@@ -185,7 +186,7 @@
     }
   },
   "camere": {
-    "occhiello": "Rooms and prices",
+    "titolo": "Rooms <em>and prices.</em>",
     "elenco": {
       "doppia-singoli": {
         "nome": "Twin room",

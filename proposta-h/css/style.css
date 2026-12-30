@@ -315,3 +315,18 @@ footer .foot-privacy{display:inline-block;padding:.6rem 0}
  .mbar.off{transform:translateY(110%)}
 }
 @media(min-width:761px){.mbar{display:none}}
+
+/* telefono e tablet: titoli, testi brevi e schede delle camere centrati; elenchi, modulo e recensioni restano a sinistra */
+@media(max-width:860px){
+ .hero .wrap>div:first-child,.askcard h2,.askcard h2 + p,.kick,h2,.trani .head,.trips h3,.trips-note,.contact .wrap>div:first-child,.ccard h3{text-align:center}
+ .hero p.lead,.hero .from-price,.trani .head p,.contact p,.trips-note{margin-left:auto;margin-right:auto;text-wrap:pretty}
+ .hero .acts,.hero .ratings{justify-content:center}
+ .hero .rating{text-align:left}
+ .dots{left:50%;transform:translateX(-50%)}
+ .room-body{align-items:center;text-align:center}
+ .prod .svc li{justify-items:center;text-align:center}
+ .prod h3,.prod h3 + p{text-align:center;margin-left:auto;margin-right:auto}
+}
+@media(max-width:600px){
+ .svc li{justify-items:center;text-align:center}
+}

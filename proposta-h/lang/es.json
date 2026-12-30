@@ -124,6 +124,7 @@
   },
   "servizi": {
     "occhiello": "Servicios",
+    "titolo": "Nuestros <em>servicios.</em>",
     "prodottiTitolo": "Todo de kilómetro 0",
     "prodottiTesto": "Compartimos la fruta de temporada",
     "prodottiEtichetta": "Nuestros productos",
@@ -185,7 +186,7 @@
     }
   },
   "camere": {
-    "occhiello": "Habitaciones y precios",
+    "titolo": "Habitaciones <em>y precios.</em>",
     "elenco": {
       "doppia-singoli": {
         "nome": "Habitación doble con camas individuales",
