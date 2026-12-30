@@ -101,7 +101,6 @@
         <div class="room-body">
           <h3>${c.nome}</h3>
           <p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p>
-          ${c.lettino ? `<p>${window.podereTesti.lettino}</p>` : ""}
           <p class="room-from">${T.da} <strong>€${minPrezzo(c.prezzi)}</strong> ${T.aNotte}</p>
           <button type="button" class="room-toggle" aria-expanded="false">${T.vediCal}</button>
           <div class="room-cal" hidden></div>

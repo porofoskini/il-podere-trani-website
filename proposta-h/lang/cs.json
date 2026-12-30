@@ -22,6 +22,7 @@
     "titolo": "Klid venkova,<br><em>přijetí jako doma.</em>",
     "testo": "Jsme Massi a Nicol, dva hostitelé s letitými zkušenostmi v oboru. Naše B&amp;B je obklopené zelení olivovníků a ovocných sadů, 5 minut autem od centra a od pláže nebo 15 minut na kole: kola máte zdarma k dispozici. Nechte se hýčkat naší pohostinností plnou vína, olivového oleje, sezónního ovoce a úsměvů.",
     "prezzo": "Pokoj pro dva <b>od {prezzoMinimo} € za noc</b>",
+    "timbro": "Další osoba či přistýlka <b>{letto}</b> za noc",
     "chiedi": "Zjistit dostupnost",
     "carosello": "karusel",
     "fotoStruttura": "Fotografie ubytování",
@@ -419,7 +420,6 @@
     "giorno": "{giorno}. {mese}",
     "periodo": "od {dal} do {al}",
     "euro": "{n} €",
-    "lettino": "Další osoba nebo přistýlka: {letto} za noc",
     "congiunzione": " a ",
     "notti": {
       "one": "{n} noc",

@@ -106,6 +106,8 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;background:transparent}
 .dots button[aria-current="true"]::before{background:#fff}
+.stamp{text-wrap:balance;position:absolute;top:1.2rem;right:-1.2rem;z-index:5;width:132px;height:132px;padding:.9rem;border-radius:50%;background:var(--sand);display:flex;flex-direction:column;justify-content:center;text-align:center;font:italic 400 1rem/1.15 var(--serif);color:var(--green);transform:rotate(8deg);box-shadow:0 8px 20px #0002}
+.stamp b{font:500 1.6rem/1.15 var(--serif);white-space:nowrap}
 .archwrap{position:relative}
 @media(max-width:1140px){.hero{padding-bottom:3rem}}
 @media(max-width:860px){
@@ -118,10 +120,12 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
  .archwrap{order:-1}
  .arch{aspect-ratio:4/2.8}
  .dots{bottom:0}
+ .stamp{top:-.2rem;right:-.6rem;width:104px;height:104px;padding:.8rem;font-size:.8125rem}
+ .stamp b{font-size:1.25rem}
 }
 @media(max-width:600px){
- .hero .ratings{gap:1rem 1.4rem}
- .hero .rating{gap:.6rem}
+ .hero .ratings{display:grid;grid-template-columns:1fr 1fr;gap:1rem .8rem}
+ .hero .ratings-note{grid-column:1/-1}
  .hero .rating-seal{width:3.6rem;height:3.6rem;font-size:1.05rem!important}
 }
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
@@ -329,4 +333,5 @@ footer .foot-privacy{display:inline-block;padding:.6rem 0}
 }
 @media(max-width:600px){
  .svc li{justify-items:center;text-align:center}
+ .hero .rating{flex-direction:column;gap:.4rem;text-align:center}
 }
