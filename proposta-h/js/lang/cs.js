@@ -21,7 +21,7 @@ window.PODERE_T={
   msgCameraDate:(n,da,a)=>`Dobrý den, je pokoj „${n}“ v Il Podere volný od ${da} do ${a}? Jaká je cena? Děkuji.`,
   chiusoMsg:'Máme otevřeno '+TX.apertura+': vyberte prosím termín v tomto období.',
   minNottiMsg:n=>`Minimální délka pobytu v tomto období je ${n} ${n<5?'noci':'nocí'}.`,
-  galMore:'Zobrazit dalších 8 fotografií', galLess:'Zobrazit méně fotografií', tradotta:'přeloženo',
+  galMore:'Zobrazit dalších 11 fotografií', galLess:'Zobrazit méně fotografií', tradotta:'přeloženo',
   barraPrezzo:p=>`<b>od <span data-minprice>${p}</span> €</b>za noc`, barraWa:'Napište nám', barraWaLabel:'Napište nám na WhatsApp'
 };
 P.messaggioWhatsapp="Dobrý den, prosím o informace o volných termínech a cenách v Il Podere.";

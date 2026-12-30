@@ -7,6 +7,6 @@ window.PODERE_T={
   msgCameraDate:(n,da,a)=>`Buongiorno, vorrei sapere se la ${n} a Il Podere è disponibile dal ${da} al ${a}, e il prezzo. Grazie.`,
   chiusoMsg:'Siamo aperti '+window.podereTesti('it').apertura+': scegli date in questo periodo.',
   minNottiMsg:n=>`In questo periodo il soggiorno minimo è di ${n} notti.`,
-  galMore:'Mostra altre 8 foto', galLess:'Mostra meno foto', tradotta:'tradotta da Airbnb',
+  galMore:'Mostra altre 11 foto', galLess:'Mostra meno foto', tradotta:'tradotta da Airbnb',
   barraPrezzo:p=>`<b>da €<span data-minprice>${p}</span></b>a notte`, barraWa:'Scrivici', barraWaLabel:'Scrivici su WhatsApp'
 };

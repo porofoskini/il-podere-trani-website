@@ -269,6 +269,7 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
  .gal-s .head h2{margin-bottom:.8rem}
  .gal-s .head p{justify-self:start}
  .gal{grid-template-columns:1fr 1fr}
+ .gal img.w{height:100%;min-height:0;aspect-ratio:2/1}
 }
 
 /* Trani e dove siamo */

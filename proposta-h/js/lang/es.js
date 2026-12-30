@@ -21,7 +21,7 @@ window.PODERE_T={
   msgCameraDate:(n,da,a)=>`Hola, ¿está disponible la ${n} en Il Podere del ${da} al ${a}? ¿Me podéis indicar el precio? Gracias.`,
   chiusoMsg:'Abrimos '+TX.apertura+': elige fechas dentro de ese periodo.',
   minNottiMsg:n=>`La estancia mínima en este periodo es de ${n} noches.`,
-  galMore:'Ver 8 fotos más', galLess:'Ver menos fotos', tradotta:'traducida',
+  galMore:'Ver 11 fotos más', galLess:'Ver menos fotos', tradotta:'traducida',
   barraPrezzo:p=>`<b>desde €<span data-minprice>${p}</span></b>por noche`, barraWa:'Escríbenos', barraWaLabel:'Escríbenos por WhatsApp'
 };
 P.messaggioWhatsapp='Hola, me gustaría saber la disponibilidad y los precios de Il Podere.';

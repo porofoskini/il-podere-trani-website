@@ -22,7 +22,7 @@ window.PODERE_T={
   msgCameraDate:(n,da,a)=>`Hello, is the ${n} at Il Podere available from ${da} to ${a}? Could you tell me the price? Thank you.`,
   chiusoMsg:'We\'re open from '+TX.apertura+': please choose dates in that period.',
   minNottiMsg:n=>`Minimum stay in this period is ${n} nights.`,
-  galMore:'Show 8 more photos', galLess:'Show fewer photos', tradotta:'translated',
+  galMore:'Show 11 more photos', galLess:'Show fewer photos', tradotta:'translated',
   barraPrezzo:p=>`<b>from €<span data-minprice>${p}</span></b>per night`, barraWa:'Message us', barraWaLabel:'Message us on WhatsApp'
 };
 P.messaggioWhatsapp="Hello, I'd like to know about availability and prices at Il Podere.";
