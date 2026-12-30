@@ -56,7 +56,7 @@ function render(file) {
     su: "su", recensioni: "recensioni",
     suRecAirbnb: (su, n) => `su ${su} · ${n} recensioni su Airbnb`, citano: "Cosa citano gli ospiti",
     citanoNota: "Numero di recensioni che citano il tema", tradotta: "tradotta da Airbnb",
-    mappa: "Mappa", indirizzo: "Indirizzo", comeArrivare: "Come arrivare →", telefono: "WhatsApp / telefono",
+    indirizzo: "Indirizzo", comeArrivare: "Come arrivare →", telefono: "WhatsApp / telefono",
     email: "Email", lang: "it"
   }, T0);
   const min = p => Math.min(p.base, ...p.stagioni.map(x => x.prezzo));
@@ -103,7 +103,7 @@ function render(file) {
     `<div><b>${T.telefono}</b><a href="tel:${D.telefono.replace(/\s/g, "")}">${D.telefono}</a></div><div><b>${T.email}</b><a href="mailto:${D.email}">${D.email}</a></div><div><b>${T.indirizzo}</b>${D.indirizzo}</div>`);
 
   s = setInner(s, '<div class="where" id="dove-box">',
-    `<iframe class="where-map" title="${T.mappa}: ${D.nome}, Trani" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&hl=${T.lang}&z=14&output=embed"></iframe>` +
+    `<div class="where-map where-ask"><p>${T.mappaNota} <a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a></p><button type="button" class="where-show">${T.mappaMostra}</button></div>` +
     `<div class="where-info"><div><b>${T.indirizzo}</b>${D.indirizzo}<br><a class="where-route" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${T.comeArrivare}</a></div>${D.arrivo.map(a => `<div><b>${a.titolo}</b>${a.testo}</div>`).join("")}</div>`);
 
   fs.writeFileSync(file, s);

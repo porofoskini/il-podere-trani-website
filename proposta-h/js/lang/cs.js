@@ -22,6 +22,7 @@ window.PODERE_T={
   chiusoMsg:'Máme otevřeno '+TX.apertura+': vyberte prosím termín v tomto období.',
   minNottiMsg:n=>`Minimální délka pobytu v tomto období je ${n} ${n<5?'noci':'nocí'}.`,
   galMore:'Zobrazit dalších 11 fotografií', galLess:'Zobrazit méně fotografií', tradotta:'přeloženo',
+  mappaMostra:"Zobrazit mapu", mappaNota:"Mapu poskytuje Google. Když ji otevřete, Google získá vaši IP adresu a může používat cookies.", mappaPrivacy:"Zásady ochrany soukromí Google",
   barraPrezzo:p=>`<b>od <span data-minprice>${p}</span> €</b>za noc`, barraWa:'Napište nám', barraWaLabel:'Napište nám na WhatsApp'
 };
 P.messaggioWhatsapp="Dobrý den, prosím o informace o volných termínech a cenách v Il Podere.";

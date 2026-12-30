@@ -22,6 +22,7 @@ window.PODERE_T={
   chiusoMsg:'Abrimos '+TX.apertura+': elige fechas dentro de ese periodo.',
   minNottiMsg:n=>`La estancia mínima en este periodo es de ${n} noches.`,
   galMore:'Ver 11 fotos más', galLess:'Ver menos fotos', tradotta:'traducida',
+  mappaMostra:"Mostrar el mapa", mappaNota:"El mapa es de Google. Si lo abres, Google recibe tu dirección IP y puede usar cookies.", mappaPrivacy:"Política de privacidad de Google",
   barraPrezzo:p=>`<b>desde €<span data-minprice>${p}</span></b>por noche`, barraWa:'Escríbenos', barraWaLabel:'Escríbenos por WhatsApp'
 };
 P.messaggioWhatsapp='Hola, me gustaría saber la disponibilidad y los precios de Il Podere.';
