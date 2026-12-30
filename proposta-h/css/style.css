@@ -313,14 +313,16 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 
 /* footer */
 footer{background:var(--sand);color:#3b362f;padding:4.5rem 6vw 6rem}
-footer .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;max-width:1160px;margin:auto}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr .6fr;gap:3rem;max-width:1160px;margin:auto}
 footer h3{font-size:1.5rem;color:var(--green);margin-bottom:1rem}
 footer a{color:var(--ink)}
 footer ul{list-style:none;padding:0}
-footer li a{display:inline-block;padding:.35rem 0;text-decoration:none}
+footer li a,footer li span{display:inline-block;padding:.35rem 0;text-decoration:none}
+footer li span{font-weight:600;color:var(--green)}
 footer li a:hover{color:var(--terra)}
 footer p{font-size:.9375rem}
 footer .legal{max-width:1160px;margin:3rem auto 0;border-top:1px solid var(--line);padding-top:1.4rem;font-size:.875rem;color:var(--mute)}
+footer .foot-privacy{display:inline-block;padding:.6rem 0}
 footer .cols img.logo-foot{width:170px;height:auto;margin:0 0 .6rem}
 @media(max-width:860px){
  footer{padding:3.4rem 6vw 2.5rem}
