@@ -32,7 +32,7 @@
     es: {
       giorno: (g, m) => `${g} de ${m}`, giornoTimbro: (g, m) => `${g} ${m}`,
       periodo: (a, b) => `del ${a} al ${b}`,
-      euro: n => `€${n}`, e: " y ",
+      euro: n => `${n} €`, e: " y ",
       notti: n => `${n} ${n === 1 ? "noche" : "noches"}`,
       minimo: s => `La estancia mínima depende del día de llegada: ${s}.`,
       breve: (a, b, N) => a === b ? `La estancia mínima es de ${N(a)}.` : `La estancia mínima es de ${N(a)}, y llega a ${b} en los periodos de más demanda.`,
