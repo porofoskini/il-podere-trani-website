@@ -60,15 +60,15 @@ window.PODERE = {
   // Prezzo finale a notte di ogni camera, per il numero di ospiti della camera.
   /* SYNC:PRICES:START */
   listino: [
-    { dal: "04-28", al: "05-02", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 95, "tripla-giardino": 85, "quadrupla": 100 } },
-    { dal: "05-03", al: "06-10", prezzi: { "doppia-singoli": 65, "matrimoniale": 65, "matrimoniale-ampia": 65, "tripla-terrazzo": 90, "tripla-giardino": 80, "quadrupla": 95 } },
-    { dal: "06-11", al: "07-01", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 95, "tripla-giardino": 85, "quadrupla": 100 } },
-    { dal: "07-02", al: "07-22", prezzi: { "doppia-singoli": 75, "matrimoniale": 75, "matrimoniale-ampia": 75, "tripla-terrazzo": 100, "tripla-giardino": 90, "quadrupla": 105 } },
-    { dal: "07-23", al: "08-05", prezzi: { "doppia-singoli": 85, "matrimoniale": 85, "matrimoniale-ampia": 85, "tripla-terrazzo": 110, "tripla-giardino": 100, "quadrupla": 115 } },
-    { dal: "08-06", al: "08-22", prezzi: { "doppia-singoli": 90, "matrimoniale": 90, "matrimoniale-ampia": 90, "tripla-terrazzo": 115, "tripla-giardino": 105, "quadrupla": 120 } },
-    { dal: "08-23", al: "09-05", prezzi: { "doppia-singoli": 85, "matrimoniale": 85, "matrimoniale-ampia": 85, "tripla-terrazzo": 110, "tripla-giardino": 100, "quadrupla": 115 } },
-    { dal: "09-06", al: "09-19", prezzi: { "doppia-singoli": 80, "matrimoniale": 80, "matrimoniale-ampia": 80, "tripla-terrazzo": 105, "tripla-giardino": 95, "quadrupla": 110 } },
-    { dal: "09-20", al: "10-31", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 95, "tripla-giardino": 85, "quadrupla": 100 } }
+    { dal: "04-28", al: "05-02", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 80, "tripla-giardino": 80, "quadrupla": 80 } },
+    { dal: "05-03", al: "06-10", prezzi: { "doppia-singoli": 65, "matrimoniale": 65, "matrimoniale-ampia": 65, "tripla-terrazzo": 75, "tripla-giardino": 75, "quadrupla": 75 } },
+    { dal: "06-11", al: "07-01", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 80, "tripla-giardino": 80, "quadrupla": 80 } },
+    { dal: "07-02", al: "07-22", prezzi: { "doppia-singoli": 75, "matrimoniale": 75, "matrimoniale-ampia": 75, "tripla-terrazzo": 85, "tripla-giardino": 85, "quadrupla": 85 } },
+    { dal: "07-23", al: "08-05", prezzi: { "doppia-singoli": 85, "matrimoniale": 85, "matrimoniale-ampia": 85, "tripla-terrazzo": 95, "tripla-giardino": 95, "quadrupla": 95 } },
+    { dal: "08-06", al: "08-22", prezzi: { "doppia-singoli": 90, "matrimoniale": 90, "matrimoniale-ampia": 90, "tripla-terrazzo": 100, "tripla-giardino": 100, "quadrupla": 100 } },
+    { dal: "08-23", al: "09-05", prezzi: { "doppia-singoli": 85, "matrimoniale": 85, "matrimoniale-ampia": 85, "tripla-terrazzo": 95, "tripla-giardino": 95, "quadrupla": 95 } },
+    { dal: "09-06", al: "09-19", prezzi: { "doppia-singoli": 80, "matrimoniale": 80, "matrimoniale-ampia": 80, "tripla-terrazzo": 90, "tripla-giardino": 90, "quadrupla": 90 } },
+    { dal: "09-20", al: "10-31", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 80, "tripla-giardino": 80, "quadrupla": 80 } }
   ],
   /* SYNC:PRICES:END */
   /* SYNC:OCCUPATE:START */
