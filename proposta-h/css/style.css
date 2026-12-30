@@ -31,7 +31,12 @@ section{padding:6rem 6vw}
 .wa-btn,.wa-float{font-family:var(--sans)!important;font-weight:600}
 .wa-btn{font-size:.9375rem}
 @media(max-width:1140px){section{padding-top:4.8rem;padding-bottom:4.8rem}}
-@media(max-width:860px){section{padding:3.4rem 6vw}}
+@media(max-width:860px){
+ section{padding:3.4rem 6vw}
+ /* dal menu si arriva sul titolo, non sullo spazio vuoto sopra; stesso stacco sotto tutti i titoli */
+ main>section:not(.ask){scroll-margin-top:-3.4rem}
+ h2{margin-bottom:1.5rem}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* barra con stemma centrale */
@@ -104,10 +109,14 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .archwrap{position:relative}
 @media(max-width:1140px){.hero{padding-bottom:3rem}}
 @media(max-width:860px){
- .hero{padding:1.2rem 6vw 3rem}
- .hero .wrap{grid-template-columns:1fr;gap:1.8rem}
+ .hero{padding:.8rem 6vw 3rem}
+ .hero .wrap{grid-template-columns:1fr;gap:1.3rem}
+ .hero h1{margin-bottom:1rem}
+ .hero .lead{font-size:1rem;line-height:1.5}
+ .hero .from-price{margin-top:.9rem}
+ .hero .acts{margin-top:1.1rem}
  .archwrap{order:-1}
- .arch{aspect-ratio:4/3.6}
+ .arch{aspect-ratio:4/2.8}
  .dots{bottom:0}
 }
 @media(max-width:600px){
@@ -164,6 +173,7 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
  .prod{grid-template-columns:1fr;border-radius:120px 0 0 0;padding:2.4rem 2rem}
 }
 @media(max-width:860px){
+ .prod{margin-top:0}
  .svc{grid-template-columns:1fr 1fr;gap:1.8rem 1.2rem}
  .prod .svc{grid-template-columns:1fr 1fr}
 }
@@ -174,13 +184,13 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
  .svc b{font-size:1.125rem;padding-top:0}
  .svc span:not(.ic){font-size:.875rem}
  .svc-main{margin-top:2.6rem}
- .prod{margin-top:2rem;border-radius:80px 0 0 0;padding:2.2rem 1.4rem}
+ .prod{border-radius:80px 0 0 0;padding:2.2rem 1.4rem}
  .prod .svc{gap:1.4rem 1rem}
 }
 
 /* camere */
 .rooms-s{background:var(--paper)}
-.rooms-s .kick{margin-bottom:2rem}
+@media(min-width:861px){.rooms-s h2{margin-bottom:2rem}}
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:stretch}
 .room{background:var(--cream);display:flex;flex-direction:column}
 .room-media{position:relative;aspect-ratio:4/3;border-radius:140px 140px 0 0;overflow:hidden}
@@ -222,8 +232,10 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .quotes-all a{color:var(--mute);display:inline-block;padding:.5rem 0}
 .stars{color:var(--terra);letter-spacing:.12em;font-size:1rem;margin-bottom:.6rem}
 @media(max-width:860px){
- .quotes{columns:auto;display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:1rem;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-6vw;padding:0 6vw .8rem 0}
- .quotes figure{scroll-snap-align:start;margin:0}
+ .quotes{columns:auto;display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -6vw 0 0;padding:0 6vw .8rem 0}
+ .quotes figure{scroll-snap-align:start;margin:0;padding:1.5rem 1.4rem}
+ .quotes blockquote{font-size:1rem}
+ .quotes-all{margin-top:.4rem}
  .quotes:not(.all) figure:nth-child(n+7){display:flex}
  .q-more{display:none}
 }
@@ -234,7 +246,7 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .gal img{width:100%;height:100%;aspect-ratio:7/5;object-fit:cover;display:block}
 .gal img:first-child{grid-column:span 2;grid-row:span 2}
 @media(max-width:860px){
- .gal{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr;margin-top:0}
 }
 
 /* Trani e dove siamo */
@@ -249,9 +261,9 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .trips-note{grid-column:1/-1;color:var(--mute);font-size:.9375rem}
 @media(max-width:860px){
  .trani .head{grid-template-columns:1fr;gap:0}
- .trani .head h2{margin-bottom:.8rem}
  .trani .head p{justify-self:start}
  .trips{grid-template-columns:1fr}
+ .trips>div+div{margin-top:1.6rem}
 }
 
 /* contatti */
@@ -263,7 +275,10 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .ccard .where-info{--where-bg:transparent;--where-bd:transparent;gap:0}
 .ccard .where-info div{padding:.9rem 0;border:0;border-top:1px solid var(--line);border-radius:0}
 .ccard .wa-btn{margin-top:1.4rem;width:100%;justify-content:center}
-@media(max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:2.2rem}}
+@media(max-width:860px){
+ .contact .wrap{grid-template-columns:1fr;gap:2.2rem}
+ .ccard h3{font-size:1.4rem;margin-bottom:1rem}
+}
 @media(max-width:600px){.ccard{padding:1.6rem}}
 
 /* footer */
