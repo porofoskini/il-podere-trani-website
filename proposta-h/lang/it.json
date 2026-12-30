@@ -1,0 +1,536 @@
+{
+  "codice": "it",
+  "nome": "Italiano",
+  "locale": "it-IT",
+  "separatoreDecimale": ",",
+  "meta": {
+    "titolo": "Il Podere · B&amp;B nella campagna di Trani, Puglia",
+    "descrizione": "Il Podere, bed &amp; breakfast di Max e Nicol tra ulivi e vigna, a 3 minuti d'auto dal centro di Trani. Sei camere con bagno privato, colazione, biciclette e parcheggio. Aperto {apertura}.",
+    "descrizioneGoogle": "B&B di Max e Nicol tra ulivi e vigna, a 3 minuti d'auto dal centro di Trani. Sei camere con bagno privato, colazione, biciclette e parcheggio gratuito."
+  },
+  "menu": {
+    "tornaSu": "Il Podere, torna all'inizio",
+    "etichetta": "Principale",
+    "recensioni": "Recensioni",
+    "camere": "Camere",
+    "foto": "Foto",
+    "chiedi": "Chiedi disponibilità",
+    "lingua": "Lingua"
+  },
+  "hero": {
+    "occhiello": "B&amp;B in campagna · Trani, Puglia",
+    "titolo": "Svegliati tra gli ulivi.<br><em>Trani è a 3&nbsp;minuti.</em>",
+    "testo": "Siamo Max e Nicol. Abbiamo sei camere, una vigna, un orto e un grande giardino. In auto sei in centro in 3 minuti, in bici in 8–10. E quando è stagione, quello che coltiviamo lo dividiamo con te.",
+    "prezzo": "Camera per due <b>da €{prezzoMinimo} a notte</b>",
+    "chiedi": "Chiedi disponibilità",
+    "conosci": "Conosci chi ti ospita ↓",
+    "carosello": "carosello",
+    "fotoStruttura": "Foto della struttura",
+    "foto": {
+      "facciata-villa": "La facciata rosa della villa tra oleandri fioriti",
+      "giardino-prato": "Il prato del giardino con il porticato e le siepi",
+      "viale-oleandri": "Il viale d'ingresso tra due file di oleandri",
+      "portico-gerani": "Il portico in pietra con panca e gerani"
+    },
+    "scegliFoto": "Scegli la foto"
+  },
+  "richiesta": {
+    "titolo": "Richiedi disponibilità",
+    "testo": "Scegli le date: il messaggio WhatsApp si scrive da solo. Ti rispondiamo di solito in giornata con disponibilità e prezzo, e non paghi nulla online. Siamo aperti {apertura}.",
+    "arrivo": "Arrivo",
+    "partenza": "Partenza",
+    "adulti": "Adulti",
+    "bambini": "Bambini",
+    "invia": "Chiedi su WhatsApp",
+    "notaDati": "Il sito non salva questi dati: li inserisce in un messaggio WhatsApp che invii tu."
+  },
+  "villa": {
+    "occhiello": "Chi ti ospita",
+    "titolo": "Max e Nicol,<br><em>non una reception.</em>",
+    "testo1": "L'ospitalità è la cosa di cui i nostri ospiti parlano di più nelle recensioni. Se cerchi un ristorante, una spiaggia o una strada da fare, chiedi a noi.",
+    "testo2": "Intorno ci sono ulivi, vigna, frutteto e orto, accanto a una villa storica. La colazione è a buffet, con cornetti e focaccia pugliese, e puoi farla in giardino. Per il resto della giornata trovi l'amaca, il barbecue, il forno a legna e le biciclette per andare in centro.",
+    "foto": {
+      "vialetto": "Il vialetto d'ingresso nel verde con l'arcobaleno",
+      "piante-grasse": "Piante grasse in vaso nel giardino",
+      "patio-bouganville": "Il patio con le sedie in ferro battuto tra le bouganville in fiore",
+      "colazione": "Vassoio della colazione sull'erba con focaccia pugliese, cornetto, frutta, cereali e caffè"
+    }
+  },
+  "recensioni": {
+    "occhiello": "Recensioni",
+    "titolo": "«Ci siamo sentiti<br><em>come a casa!»</em>",
+    "mostraAltre": "Mostra altre 4 recensioni",
+    "mostraMeno": "Mostra meno recensioni",
+    "leggiTutte": "Leggi tutte le recensioni su Airbnb ↗",
+    "elenco": [
+      {
+        "testo": "Abbiamo trascorso un soggiorno meraviglioso! La stanza era pulita e disponeva di un bagno privato, il che è stato fantastico. Il terrazzo privato proprio fuori era un luogo fantastico dove rilassarsi dopo una giornata trascorsa a esplorare. […] anche le opzioni per la colazione erano davvero ottime. Consigliatissimo!",
+        "nome": "Joanna",
+        "voto": 5,
+        "quando": "settembre 2026",
+        "tradotta": true
+      },
+      {
+        "testo": "Il proprietario è stato incredibilmente cordiale e ci ha fatto sentire accolti con grande calore dal momento in cui siamo arrivati. Il delizioso olio d'oliva e l'uva fresca dell'orto sono stati un meraviglioso bonus. Le biciclette erano a disposizione degli ospiti e andare in bicicletta nella zona sembrava di essere in un film italiano. Il proprietario ci ha anche consigliato alcuni ristoranti fantastici a Trani, il che ha reso il nostro soggiorno ancora più piacevole.",
+        "nome": "Aleksandra",
+        "voto": 5,
+        "quando": "luglio 2026",
+        "tradotta": true
+      },
+      {
+        "testo": "Io e la mia piccola famiglia abbiamo trascorso la migliore vacanza di 10 giorni a Trani! […] Max e sua moglie sono incredibilmente dolci e disponibili. Non appena chiedi qualcosa, viene risolta. Sono davvero bravi a dare consigli su dove andare e cosa vedere e fare nella zona. È anche molto bello che abbiano a disposizione delle biciclette che puoi semplicemente prendere in prestito e usare per girare la zona. Tutto è pulito, ordinato e mantenuto alla perfezione.",
+        "nome": "Rasmus",
+        "voto": 5,
+        "quando": "giugno 2026",
+        "tradotta": true
+      },
+      {
+        "testo": "Posto fantastico, camera fantastica, accoglienza molto bella da parte di Nicol e Max. Ci hanno accolto alla stazione ferroviaria, abbiamo apprezzato i vini fatti in casa, abbiamo ricevuto buoni consigli per visitare i dintorni. Consigliato a tutti!!",
+        "nome": "Pleun",
+        "voto": 5,
+        "quando": "settembre 2025",
+        "tradotta": true
+      },
+      {
+        "testo": "Siamo stati con un gruppo numeroso di amici ed è stato tutto all’altezza delle aspettative. Massimo e sua moglie sono stati super disponibili per qualsiasi necessità, sempre gentili e attenti. Il posto è una vera oasi di pace, perfetto per staccare e rilassarsi. Sicuramente torneremo, ci siamo sentiti come a casa!",
+        "nome": "Lucia",
+        "voto": 5,
+        "quando": "settembre 2025",
+        "tradotta": false
+      },
+      {
+        "testo": "Alloggio molto bello con un'atmosfera mediterranea. C'è tutto il necessario per trascorrere dei bei momenti. Come highlight ci sono vino e olio d'oliva di produzione propria, uva direttamente dalla vite e un piccolo giardino con frutta e verdura. Per la mia famiglia con 3 bambini è stato l'ideale. […] E Massimo è davvero un super padrone di casa...",
+        "nome": "Michael",
+        "voto": 5,
+        "quando": "settembre 2025",
+        "tradotta": true
+      },
+      {
+        "testo": "Max è stato un host fantastico e l'alloggio era un gioiello. Ho vissuto a Trani per diversi anni e non ho mai saputo che esistesse questa parte della città! Sembra di essere in campagna, ma in realtà si è in città! Vale sicuramente il tempo trascorso qui e ci tornerei! Lo consiglio vivamente!",
+        "nome": "Mark Anthony",
+        "voto": 5,
+        "quando": "agosto 2025",
+        "tradotta": true
+      },
+      {
+        "testo": "Il Bed & Breakfast è bellissimo, curato, con area parcheggio, […] barbecue, biliardino, biciclette a disposizione, tutto incluso nel prezzo. […] La colazione è ottima e abbondante, prevalentemente dolce all'Italiana, anche se non manca mai la focaccia pugliese per i golosi del salato. Sempre a disposizione anche i prodotti dell'orto. Ottimi l'olio, il vino, la frutta e le verdure di loro produzione! […] Ci siamo trovati molto bene!",
+        "nome": "Alessandra",
+        "voto": 5,
+        "quando": "agosto 2023",
+        "tradotta": false
+      },
+      {
+        "testo": "L'esperienza vissuta è stata assolutamente positiva. Massimiliano (figlio dell'host) ci ha accolti con entusiasmo e assieme a Nicole sono stati estremamente disponibili, coinvolgenti e mai invadenti durante tutta la durata del soggiorno. L'alloggio ti consente di sentirsi liberi come a casa e allo stesso tempo coccolati come in hotel, quello che cercavamo. […] la frutta a disposizione e la colazione con la macchina del caffè sempre accesa sono alcune tra le cose che ricorderemo come top!",
+        "nome": "Serena",
+        "voto": 5,
+        "quando": "luglio 2023",
+        "tradotta": false
+      },
+      {
+        "testo": "Il podere è immerso nel verde ed è subito fuori Trani, che in 20 minuti si raggiunge anche a piedi. La nostra camera era ampia e molto pulita. […] Buona la colazione con i cornetti freschi e la focaccia pugliese. La vera chicca è la gentilezza e disponibilità dei proprietari che mettono a disposizione degli ospiti le verdure dell'orto, la frutta e il vino che producono. Lo consigliamo e speriamo di tornarci un giorno!",
+        "nome": "Gabriele",
+        "voto": 5,
+        "quando": "agosto 2018",
+        "tradotta": false
+      }
+    ]
+  },
+  "servizi": {
+    "occhiello": "Servizi",
+    "titolo": "Colazione in giardino,<br><em>bici pronte.</em>",
+    "testo": "Quello che coltiviamo, quello che trovi in camera e quello che puoi usare liberamente.",
+    "prodottiTitolo": "Cresce qui",
+    "prodottiTesto": "Quando è stagione, lo condividiamo con chi soggiorna da noi.",
+    "prodottiEtichetta": "I nostri prodotti",
+    "vino": {
+      "nome": "Vino",
+      "testo": "Dalle nostre vigne"
+    },
+    "olio": {
+      "nome": "Olio d’oliva",
+      "testo": "Dagli ulivi intorno alla villa"
+    },
+    "frutta": {
+      "nome": "Frutta",
+      "testo": "Uva, cachi e quello che matura sugli alberi"
+    },
+    "ortaggi": {
+      "nome": "Ortaggi",
+      "testo": "Pomodori, melanzane e verdure dell’orto"
+    },
+    "colazione": {
+      "nome": "Colazione a buffet",
+      "testo": "Cornetti, focaccia pugliese, frutta, cereali e caffè, anche in giardino"
+    },
+    "parcheggio": {
+      "nome": "Parcheggio gratuito",
+      "testo": "Dentro la proprietà"
+    },
+    "wifi": {
+      "nome": "Wi-Fi gratuito",
+      "testo": "E un tavolo dove lavorare al pc, se serve"
+    },
+    "biciclette": {
+      "nome": "Biciclette",
+      "testo": "Prendile pure: in 8–10 minuti sei in centro"
+    },
+    "inCamera": {
+      "nome": "In camera",
+      "testo": "Bagno privato, TV, ventilatore a soffitto, asciugacapelli"
+    },
+    "ariaCondizionata": {
+      "nome": "Aria condizionata",
+      "testo": "Solo nella quadrupla, {aria} al giorno"
+    },
+    "barbecue": {
+      "nome": "Barbecue e forno a legna",
+      "testo": "In giardino, pronti da usare la sera"
+    },
+    "giardino": {
+      "nome": "Giardino e patio",
+      "testo": "Prato, amaca, calcio balilla e tavoli fuori"
+    },
+    "cullaBagagli": {
+      "nome": "Culla e deposito bagagli",
+      "testo": "Entrambi gratuiti, culla su richiesta"
+    }
+  },
+  "camere": {
+    "occhiello": "Camere e prezzi",
+    "titolo": "Sei camere.<br><em>Nessuna uguale all'altra.</em>",
+    "testo": "Da <b>€{prezzoMinimo} a notte</b> per 2 persone, in base al periodo; ogni persona in più costa €{lettoAggiunto} a notte. {minimoBreve} Ogni camera ha bagno privato, TV, asciugacapelli e ventilatore a soffitto.",
+    "elenco": {
+      "doppia-singoli": {
+        "nome": "Camera doppia con letti singoli",
+        "letti": "2 letti singoli",
+        "descrizione": "Per chi viaggia insieme e preferisce letti separati. In camera c'è una scrivania."
+      },
+      "matrimoniale": {
+        "nome": "Camera matrimoniale",
+        "letti": "1 letto matrimoniale",
+        "descrizione": "Il letto è contro una parete di pietra chiara; c'è anche una scrivania."
+      },
+      "matrimoniale-ampia": {
+        "nome": "Ampia camera matrimoniale",
+        "letti": "1 letto matrimoniale",
+        "descrizione": "La matrimoniale più grande, con armadio e scrivania. Su richiesta aggiungiamo un letto ({letto} a notte)."
+      },
+      "tripla-terrazzo": {
+        "nome": "Camera tripla con terrazzo",
+        "letti": "1 letto matrimoniale e 1 singolo",
+        "descrizione": "Terrazzo privato con panca e tavolino tra le piante. Prezzo per 3 persone."
+      },
+      "tripla-giardino": {
+        "nome": "Camera tripla con vista giardino",
+        "letti": "1 letto matrimoniale e 1 singolo",
+        "descrizione": "La portafinestra si apre sul giardino. Prezzo per 3 persone."
+      },
+      "quadrupla": {
+        "nome": "Camera quadrupla con vista giardino",
+        "letti": "1 letto matrimoniale e 1 letto a castello",
+        "descrizione": "La camera per le famiglie, affacciata sul giardino. È l'unica con aria condizionata ({aria} al giorno, forfait per soggiorni lunghi). Prezzo per 4 persone; un altro letto, su richiesta, costa {letto} a notte."
+      }
+    }
+  },
+  "galleria": {
+    "occhiello": "Fotografie",
+    "titolo": "Fatti un giro<br><em>al Podere.</em>",
+    "testo": "Le camere, il giardino, il portico e il forno a legna. Tocca una foto per vederla più grande.",
+    "foto": {
+      "facciata-villa": "La facciata rosa della villa tra gli oleandri",
+      "viale-oleandri": "Il viale tra gli oleandri",
+      "colazione": "Vassoio della colazione sull'erba con focaccia pugliese, cornetto, frutta, cereali e caffè",
+      "camera-tripla": "Camera tripla con letto matrimoniale, singolo e parete in pietra",
+      "giardino-prato": "Il prato del giardino e il porticato",
+      "forno-a-legna": "Il forno a legna acceso con la griglia",
+      "camera-matrimoniale": "Camera matrimoniale con soffitto in legno e ventilatore",
+      "portico-gerani": "Il portico in pietra con panca e gerani",
+      "camera-doppia-singoli": "Camera doppia con letti singoli e scrivania",
+      "matrimoniale-ampia-1": "Ampia camera matrimoniale con parete in pietra e armadio in legno",
+      "quadrupla-1": "Camera quadrupla con letto matrimoniale e letto a castello",
+      "portico-dondolo": "Il porticato con poltrona a dondolo",
+      "vialetto": "Il vialetto d'ingresso nel verde con l'arcobaleno",
+      "patio-fiori-viola": "Angolo del giardino tra i fiori viola",
+      "piante-grasse": "Piante grasse in vaso nel giardino",
+      "calcio-balilla": "Ospiti che giocano a calcio balilla in giardino",
+      "camera-portafinestra": "Camera con letto matrimoniale e portafinestra sul giardino",
+      "camera-tripla-giardino": "Camera tripla con letto matrimoniale, letto singolo e portafinestra aperta",
+      "letto-asciugamani-cigni": "Letto matrimoniale con asciugamani piegati a forma di cigno"
+    }
+  },
+  "trani": {
+    "occhiello": "Dove siamo",
+    "titolo": "Il mare la mattina,<br><em>la campagna la sera.</em>",
+    "testo": "Il centro di Trani, con il porto e la Cattedrale sul mare, è a 3 minuti in auto, 8–10 in bicicletta o circa 20 a piedi. Con l'auto arrivi a Castel del Monte in circa 45 minuti e a Matera in meno di un'ora e mezza.",
+    "vicino": {
+      "titolo": "Trani e Bari",
+      "voci": [
+        {
+          "luogo": "Centro storico e Cattedrale",
+          "tempo": "3 min in auto · 8–10 in bici"
+        },
+        {
+          "luogo": "Porto e spiaggia",
+          "tempo": "circa 20 min a piedi"
+        },
+        {
+          "luogo": "Bari e aeroporto",
+          "tempo": "circa 40 min in auto"
+        }
+      ]
+    },
+    "gite": {
+      "titolo": "Gite in giornata",
+      "voci": [
+        {
+          "luogo": "Castel del Monte",
+          "tempo": "circa 45 min"
+        },
+        {
+          "luogo": "Polignano a Mare",
+          "tempo": "circa 1 ora"
+        },
+        {
+          "luogo": "Alberobello",
+          "tempo": "circa 1 ora e 15"
+        },
+        {
+          "luogo": "Matera",
+          "tempo": "circa 1 ora e 20"
+        }
+      ]
+    },
+    "nota": "Tempi in auto indicativi. Se ti servono consigli su ristoranti, spiagge o strade da fare, chiedi pure a noi.",
+    "arrivo": [
+      {
+        "titolo": "Centro di Trani",
+        "testo": "3 minuti in auto, 8–10 in bicicletta"
+      },
+      {
+        "titolo": "Parcheggio",
+        "testo": "Gratuito, dentro la proprietà"
+      },
+      {
+        "titolo": "Check-in",
+        "testo": "Ci mettiamo d'accordo su WhatsApp o via email"
+      }
+    ]
+  },
+  "faq": {
+    "occhiello": "Domande frequenti",
+    "titolo": "Risposte chiare,<br><em>prima di partire.</em>",
+    "voci": [
+      {
+        "domanda": "Quanto costa?",
+        "risposta": "Da €{prezzoMinimo} a notte per 2 persone, in base al periodo e alla camera; ogni persona in più costa €{lettoAggiunto} a notte. {minimo} Si aggiunge la tassa di soggiorno: € 1,50 a notte per ospite dai 16 anni compiuti, per massimo 6 notti consecutive, da pagare in struttura. Esenzioni secondo il regolamento del Comune di Trani."
+      },
+      {
+        "domanda": "Come si prenota, e perché direttamente?",
+        "risposta": "Scrivici su WhatsApp con date e numero di ospiti. Parli subito con noi, non paghi nulla online ed eviti le commissioni delle piattaforme."
+      },
+      {
+        "domanda": "A che ora si arriva e si riparte?",
+        "risposta": "Ci mettiamo d'accordo su WhatsApp o via email in base a come viaggi, senza orari rigidi."
+      },
+      {
+        "domanda": "C'è l'aria condizionata?",
+        "risposta": "Solo nella camera quadrupla con vista giardino, con un supplemento di {aria} al giorno (se resti più giorni concordiamo un forfait). Le altre camere hanno il ventilatore a soffitto."
+      },
+      {
+        "domanda": "Si può raggiungere il centro senza auto?",
+        "risposta": "Sì: ti prestiamo le biciclette e in 8–10 minuti sei nel centro di Trani."
+      },
+      {
+        "domanda": "Si sente la strada?",
+        "risposta": "Un po': siamo in campagna, ma vicini alla città. Se hai il sonno leggero, parlane con noi prima di prenotare."
+      },
+      {
+        "domanda": "Viaggi con bambini?",
+        "risposta": "Su richiesta prepariamo la culla, gratis. Fuori c'è un grande prato per giocare e la quadrupla ha un letto matrimoniale e un letto a castello."
+      },
+      {
+        "domanda": "Si possono portare animali?",
+        "risposta": "Scrivici prima di prenotare: vediamo insieme se è possibile per le date che ti interessano."
+      }
+    ]
+  },
+  "contatti": {
+    "occhiello": "Contatti",
+    "titolo": "Scrivici.<br><em>Ti rispondiamo noi.</em>",
+    "testo": "Se hai già le date, usa il modulo. Se non sai quale camera scegliere, scrivici chi viaggia con te e ti aiutiamo.",
+    "chiedi": "Chiedi disponibilità",
+    "schedaTitolo": "Scrivici o chiamaci",
+    "seguici": "Seguici",
+    "instagram": "Il Podere su Instagram",
+    "facebook": "Il Podere su Facebook"
+  },
+  "footer": {
+    "privacy": "Privacy e cookie",
+    "logo": "Disegno della facciata della villa",
+    "testo": "Bed &amp; Breakfast di famiglia nella campagna di Trani (BT), Puglia.",
+    "esplora": "Esplora",
+    "recensioni": "Recensioni",
+    "servizi": "Servizi",
+    "camere": "Camere e prezzi",
+    "foto": "Fotografie",
+    "trani": "Trani e dintorni",
+    "faq": "Domande frequenti",
+    "contatti": "Contatti",
+    "lingue": "Lingue",
+    "tassa": "Tassa di soggiorno: € 1,50 a notte per ospite dai 16 anni compiuti, per massimo 6 notti consecutive, da pagare in struttura. Esenzioni secondo il regolamento del Comune di Trani.",
+    "nota": "La richiesta apre WhatsApp: non avviene alcuna prenotazione automatica."
+  },
+  "interfaccia": {
+    "scriviciWa": "Scrivici su WhatsApp",
+    "chiediWa": "Chiedi su WhatsApp",
+    "barraWa": "Scrivici",
+    "barraWaLabel": "Scrivici su WhatsApp",
+    "barraPrezzo": "<b>da €{prezzo}</b>a notte",
+    "messaggioWhatsapp": "Buongiorno, vorrei informazioni su disponibilità e prezzi a Il Podere.",
+    "msgCamera": "Buongiorno, vorrei informazioni sulla {camera} a Il Podere (date: ...).",
+    "msgForm": "Buongiorno, vorrei sapere se c'è disponibilità a Il Podere dal {dal} al {al} per {ospiti}, e il prezzo. Grazie.",
+    "msgCameraDate": "Buongiorno, vorrei sapere se la {camera} a Il Podere è disponibile dal {dal} al {al}, e il prezzo. Grazie.",
+    "adulti": {
+      "one": "{n} adulto",
+      "other": "{n} adulti"
+    },
+    "bambini": {
+      "one": "{n} bambino",
+      "other": "{n} bambini"
+    },
+    "adultiEBambini": "{adulti} e {bambini}",
+    "chiusoMsg": "Siamo aperti {apertura}: scegli date in questo periodo.",
+    "minNottiMsg": "In questo periodo il soggiorno minimo è di {notti}.",
+    "vediCal": "Vedi calendario e prezzi",
+    "nascondiCal": "Nascondi calendario",
+    "mesePrec": "Mese precedente",
+    "meseSucc": "Mese successivo",
+    "occupato": "Occupato",
+    "chiuso": "Chiuso",
+    "legenda": "<span class=\"dot free\"></span>Disponibile <span class=\"dot busy\"></span>Occupato o chiuso (×) · prezzo a notte · aperti {apertura}",
+    "giorniSettimana": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Gio",
+      "Ven",
+      "Sab",
+      "Dom"
+    ],
+    "ospiti": "ospiti",
+    "da": "da",
+    "aNotte": "a notte, per camera",
+    "su": "su",
+    "recensioni": "recensioni",
+    "tradotta": "tradotta da Airbnb",
+    "foto": "Foto",
+    "fotoPrec": "Foto precedente",
+    "fotoSucc": "Foto successiva",
+    "galMore": "Mostra altre 11 foto",
+    "galLess": "Mostra meno foto",
+    "apriMenu": "Apri il menu",
+    "chiudiMenu": "Chiudi il menu",
+    "chiudi": "Chiudi",
+    "telefono": "WhatsApp / telefono",
+    "email": "Email",
+    "indirizzo": "Indirizzo",
+    "indirizzoCompleto": "Via Lama delle Campane, 8 · 76125 Trani (BT)",
+    "mappa": "Mappa",
+    "mappaMostra": "Mostra la mappa",
+    "mappaNota": "La mappa è di Google. Se la apri, Google riceve il tuo indirizzo IP e può usare cookie.",
+    "mappaPrivacy": "Informativa di Google",
+    "comeArrivare": "Come arrivare →"
+  },
+  "listino": {
+    "mesi": [
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre"
+    ],
+    "mesiNelleDate": [
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre"
+    ],
+    "giorno": "{giorno} {mese}",
+    "giornoTimbro": "{giorno} {mese}",
+    "periodo": "dal {dal} al {al}",
+    "euro": "€ {n}",
+    "congiunzione": " e ",
+    "notti": {
+      "one": "{n} notte",
+      "other": "{n} notti"
+    },
+    "minimo": "Il soggiorno minimo dipende dal giorno di arrivo: {elenco}.",
+    "minimoBreve": "Si resta almeno {notti}, fino a {max} nei periodi più richiesti.",
+    "minimoBreveUnico": "Si resta almeno {notti}.",
+    "mediaVoti": "Airbnb: media dei nostri {n} annunci.",
+    "votiAggiornati": "Voti aggiornati a {mese} {anno}"
+  },
+  "privacy": {
+    "metaTitolo": "Privacy e cookie · Il Podere",
+    "metaDescrizione": "Come Il Podere usa i dati di chi visita il sito o chiede informazioni.",
+    "tornaLogo": "Il Podere, torna al sito",
+    "avviso": "Pagina provvisoria: i dati del titolare sono in aggiornamento.",
+    "titolo": "Privacy e cookie",
+    "intro": "In breve: questo sito non usa cookie, statistiche o pubblicità. Usiamo i dati che ci mandi solo per risponderti e gestire la tua richiesta.",
+    "titolare": {
+      "titolo": "Chi è responsabile dei dati",
+      "gestore": "Il gestore del B&amp;B Il Podere, con sede in Via Lama delle Campane 8, 76125 Trani (BT). Il nome completo del titolare sarà indicato qui a breve; intanto puoi chiedercelo ai contatti qui sotto.",
+      "contatti": "Per ogni richiesta sui tuoi dati: {linkEmail} o {linkTelefono}."
+    },
+    "messaggi": {
+      "titolo": "Quando ci scrivi o ci chiami",
+      "dati": "Riceviamo i dati che scegli di darci: nome, numero o email, date, numero di ospiti e quello che scrivi nel messaggio. Senza i dati essenziali non possiamo risponderti.",
+      "modulo": "Il modulo del sito non salva e non ci invia nulla: prepara un messaggio e apre WhatsApp. Lo riceviamo solo se lo invii tu.",
+      "uso": "Li usiamo per risponderti e per preparare un eventuale soggiorno (misure precontrattuali richieste da te, art. 6.1.b del GDPR).",
+      "conservazione": "Conserviamo messaggi e richieste per 6 mesi dall’ultimo contatto, salvo i dati che la legge ci obbliga a tenere più a lungo.",
+      "soggiorno": "Se soggiorni da noi servono anche i dati richiesti dalla legge, per esempio per la registrazione degli ospiti e la tassa di soggiorno: te lo spieghiamo all’arrivo."
+    },
+    "servizi": {
+      "titolo": "Servizi esterni",
+      "github": "<b>GitHub</b> ospita il sito e registra l’indirizzo IP dei visitatori per motivi di sicurezza. Ci serve per tenere il sito online e protetto (legittimo interesse, art. 6.1.f). <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">Informativa di GitHub</a>",
+      "whatsapp": "<b>WhatsApp</b> (WhatsApp Ireland, gruppo Meta) tratta i dati dei messaggi secondo le proprie regole. Se preferisci, scrivici via email o chiamaci. <a href=\"https://www.whatsapp.com/legal/privacy-policy-eea\" target=\"_blank\" rel=\"noopener\">Informativa di WhatsApp</a>",
+      "gmail": "<b>Gmail</b> di Google gestisce la nostra casella email. <a href=\"https://policies.google.com/privacy?hl=it\" target=\"_blank\" rel=\"noopener\">Informativa di Google</a>",
+      "maps": "<b>Google Maps</b> si carica solo se premi “Mostra la mappa”, cioè con il tuo consenso (art. 6.1.a). Google riceve allora il tuo indirizzo IP e può usare cookie. Se ricarichi la pagina la mappa si richiude; i cookie già salvati si cancellano dalle impostazioni del browser.",
+      "link": "I link a Instagram, Facebook, Airbnb, Booking.com e alle indicazioni stradali aprono siti esterni, che hanno le loro regole."
+    },
+    "fuoriUe": {
+      "titolo": "Dati fuori dall’Unione europea",
+      "testo": "GitHub, Google e WhatsApp possono trattare dati anche negli Stati Uniti. Dichiarano di aderire al Data Privacy Framework UE-USA o di usare le clausole contrattuali approvate dalla Commissione europea."
+    },
+    "cookie": {
+      "titolo": "Cookie",
+      "testo": "Il sito non salva cookie né altri dati sul tuo dispositivo e non ti profila. Per questo non trovi un banner. L’unica eccezione possibile sono i cookie di Google, se apri la mappa."
+    },
+    "recensioni": {
+      "titolo": "Recensioni",
+      "testo": "Alcune recensioni riportano il nome e il mese già pubblicati dagli ospiti su Airbnb. Le mostriamo per far conoscere l’esperienza di chi è stato qui (legittimo interesse, art. 6.1.f). Se una è tua e vuoi toglierla, scrivici."
+    },
+    "diritti": {
+      "titolo": "I tuoi diritti",
+      "elenco": "Puoi chiederci di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l’uso, di opporti o di ritirare il consenso. Ti rispondiamo entro un mese. Non prendiamo decisioni automatizzate.",
+      "reclamo": "Puoi anche presentare un reclamo al <a href=\"https://www.garanteprivacy.it\" target=\"_blank\" rel=\"noopener\">Garante per la protezione dei dati personali</a> o all’autorità del Paese dell’UE in cui vivi."
+    },
+    "aggiornamento": "Ultimo aggiornamento: 30/12/2026",
+    "torna": "← Torna al sito"
+  }
+}

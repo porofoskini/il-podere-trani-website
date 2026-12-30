@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="{{codice}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Provvisoria: togliere noindex e avviso .draft quando ci sono i dati del titolare -->
+<meta name="robots" content="noindex">
+<title>{{privacy.metaTitolo}}</title>
+<meta name="description" content="{{privacy.metaDescrizione}}">
+<link rel="canonical" href="{{url}}">
+{{blocchi.hreflang}}
+<link rel="stylesheet" href="{{radice}}shared/fonts/fonts.css">
+<link rel="stylesheet" href="{{base}}css/privacy.css">
+</head>
+<body>
+<header><a class="logo" href="../"><img src="{{radice}}shared/img/logo-verde.png" alt="" width="360" height="285"><b>Il Podere</b><span class="sr">{{privacy.tornaLogo}}</span></a>
+<nav aria-label="{{menu.lingua}}">{{blocchi.lingue}}</nav></header>
+<main>
+<p class="draft">{{privacy.avviso}}</p>
+<h1>{{privacy.titolo}}</h1>
+<p class="intro">{{privacy.intro}}</p>
+<section><h2>{{privacy.titolare.titolo}}</h2>
+<p>{{privacy.titolare.gestore}}</p>
+<p>{{privacy.titolare.contatti}}</p>
+</section>
+<section><h2>{{privacy.messaggi.titolo}}</h2>
+<p>{{privacy.messaggi.dati}}</p>
+<p>{{privacy.messaggi.modulo}}</p>
+<p>{{privacy.messaggi.uso}}</p>
+<p>{{privacy.messaggi.conservazione}}</p>
+<p>{{privacy.messaggi.soggiorno}}</p>
+</section>
+<section><h2>{{privacy.servizi.titolo}}</h2>
+<p>{{privacy.servizi.github}}</p>
+<p>{{privacy.servizi.whatsapp}}</p>
+<p>{{privacy.servizi.gmail}}</p>
+<p>{{privacy.servizi.maps}}</p>
+<p>{{privacy.servizi.link}}</p>
+</section>
+<section><h2>{{privacy.fuoriUe.titolo}}</h2>
+<p>{{privacy.fuoriUe.testo}}</p>
+</section>
+<section><h2>{{privacy.cookie.titolo}}</h2>
+<p>{{privacy.cookie.testo}}</p>
+</section>
+<section><h2>{{privacy.recensioni.titolo}}</h2>
+<p>{{privacy.recensioni.testo}}</p>
+</section>
+<section><h2>{{privacy.diritti.titolo}}</h2>
+<p>{{privacy.diritti.elenco}}</p>
+<p>{{privacy.diritti.reclamo}}</p>
+</section>
+<p class="upd">{{privacy.aggiornamento}}</p>
+<p><a class="back" href="../">{{privacy.torna}}</a></p>
+</main>
+<footer>© Il Podere · Trani · CIN {{cin}}</footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* Stile della proposta H, comune a IT/EN/ES/CS. Ogni sezione ha in fondo le sue regole responsive.
-   Dopo una modifica: node tools/prerender.js sulle quattro pagine (aggiorna ?v=). */
+   Il numero di versione ?v= lo aggiunge tools/build.js. */
 
 /* variabili e base */
 :root{--cream:#f7f1e6;--paper:#fffdf8;--sand:#ece2d0;--green:#1d3b33;--green-d:#13281f;--terra:#9c4226;--terra-l:#e3a27f;--ink:#2b2721;--mute:#5d564c;--line:#2b27211f;
@@ -234,9 +234,6 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 
 /* recensioni */
 .ospiti{background:var(--cream)}
-.osp-score strong{font:400 clamp(3.5rem,8vw,5.5rem)/1 var(--serif)!important;font-variant-numeric:lining-nums}
-.osp-temi h3{font-size:1.2rem}
-.osp-cat b,.osp-temi b{font-variant-numeric:tabular-nums}
 .quotes{columns:3 18rem;column-gap:1.6rem;margin-top:2.6rem}
 .quotes:not(.all) figure:nth-child(n+7){display:none}
 .q-more{text-align:center;margin:.6rem auto 0}

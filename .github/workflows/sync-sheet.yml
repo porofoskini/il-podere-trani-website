@@ -10,7 +10,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write
 
 jobs:
   sync:
@@ -30,8 +30,8 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: node tools/sync-from-sheet.js
 
-      - name: Rigenera HTML statico (prerender)
-        run: node tools/prerender.js proposta-h/index.html proposta-h/en/index.html proposta-h/es/index.html proposta-h/cs/index.html
+      - name: Controlla che il sito si generi con i nuovi dati
+        run: node tools/build.js
 
       - name: Commit e push se ci sono modifiche
         id: commit
@@ -42,15 +42,15 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add shared/data.js proposta-h/index.html proposta-h/en/index.html proposta-h/es/index.html proposta-h/cs/index.html
+          git add shared/data.js
           git commit -m "Aggiorna listino da Google Sheet"
           git push
           echo "pubblica=true" >> "$GITHUB_OUTPUT"
 
-      # I commit fatti con GITHUB_TOKEN non avviano la build di GitHub Pages:
-      # va richiesta esplicitamente.
-      - name: Pubblica il sito (build di GitHub Pages)
+      # I commit fatti con GITHUB_TOKEN non avviano il workflow di pubblicazione:
+      # va lanciato esplicitamente.
+      - name: Pubblica il sito
         if: steps.commit.outputs.pubblica == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        run: gh workflow run pubblica.yml --ref main

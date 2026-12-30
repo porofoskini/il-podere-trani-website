@@ -7,3 +7,6 @@ info.txt
 # Chiave del Service Account Google (segreta) e guida locale al sync del listino
 sito-web-podere-trani-*.json
 GUIDA-SYNC-LISTINO.md
+
+# Sito generato da tools/build.js
+_site/

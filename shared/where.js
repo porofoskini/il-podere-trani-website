@@ -2,7 +2,7 @@
    La mappa di Google si carica solo quando il visitatore preme il pulsante. */
 (function () {
   const D = window.PODERE;
-  const T = Object.assign({ mappa: "Mappa", indirizzo: "Indirizzo", comeArrivare: "Come arrivare →", telefono: "WhatsApp / telefono", email: "Email", lang: "it", mappaMostra: "Mostra la mappa", mappaNota: "La mappa è di Google. Se la apri, Google riceve il tuo indirizzo IP e può usare cookie.", mappaPrivacy: "Informativa di Google", privacy: "Privacy e cookie" }, window.PODERE_T || {});
+  const T = window.PODERE_T;
   const q = encodeURIComponent(D.mappaQuery);
   const box = document.getElementById("dove-box");
   if (box) {

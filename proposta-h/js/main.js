@@ -1,6 +1,6 @@
 /*
  * Comportamenti della proposta H, comuni a IT/EN/ES/CS.
- * Dati: shared/data.js e shared/listino.js. Testi: js/lang/<lingua>.js (window.PODERE_T).
+ * Dati: shared/data.js. Testi: lang/<lingua>.json, preparati da shared/lingua.js (window.PODERE_T).
  * Va caricato per ultimo, dopo gli script di shared/.
  */
 (function () {
@@ -133,12 +133,8 @@
     }));
   }
 
-  /* Prezzo minimo e letto aggiunto nei testi. */
+  /* Prezzo più basso del listino. */
   const minPrice = Math.min(...D.camere.flatMap(c => [c.prezzi.base, ...c.prezzi.stagioni.map(x => x.prezzo)]));
-  function fillPrices() {
-    document.querySelectorAll('[data-minprice]').forEach(e => { e.textContent = minPrice; });
-    document.querySelectorAll('[data-extrabed]').forEach(e => { e.textContent = D.lettoAggiunto; });
-  }
 
   /* Barra fissa su mobile: prezzo minimo e WhatsApp; sparisce sui contatti. */
   function initMobileBar() {
@@ -166,12 +162,12 @@
     };
   }
 
-  /* Recensioni da data.js: prime 6, poi tutte. */
+  /* Recensioni da lang/<lingua>.json: prime 6, poi tutte. */
   function initReviews() {
     const quotes = $('quotes'), btn = $('q-btn');
     const airbnb = D.voti.find(v => v.piattaforma === 'Airbnb');
     $('quotes-link').href = airbnb.url.replace(/\/?$/, '/reviews');
-    quotes.innerHTML = (D.ospiti.citazioni || []).map(c =>
+    quotes.innerHTML = D.recensioni.map(c =>
       `<figure><div class="stars" role="img" aria-label="${c.voto}/5">${'★'.repeat(c.voto)}</div><blockquote>${c.testo}</blockquote><figcaption><b>${c.nome}</b><span>Airbnb · ${c.quando}${c.tradotta ? ' · ' + T.tradotta : ''}</span></figcaption></figure>`).join('');
     btn.onclick = () => {
       const open = !quotes.classList.contains('all');
@@ -187,7 +183,6 @@
   initRoomLinks();
   initMobileBar();
   initGallery();
-  fillPrices();
   initReviews();
   $('cin').textContent = 'CIN ' + D.cin;
 })();

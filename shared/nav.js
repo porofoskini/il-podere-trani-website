@@ -1,6 +1,6 @@
 /* Hamburger mobile, header pieno dopo l'hero, lightbox foto, nasconde WhatsApp fisso sui contatti. */
 (function () {
-  const T = Object.assign({ apriMenu: "Apri il menu", chiudiMenu: "Chiudi il menu", chiudi: "Chiudi", fotoPrec: "Foto precedente", fotoSucc: "Foto successiva" }, window.PODERE_T || {});
+  const T = window.PODERE_T;
   const header = document.querySelector("header");
   const nav = header && header.querySelector("nav");
   if (nav) {
