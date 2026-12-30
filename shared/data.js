@@ -8,7 +8,7 @@ window.PODERE = {
   email: "ilpoderetrani@gmail.com",
   indirizzo: "Via Lama delle Campane, 8 · 76125 Trani (BT)",
   telefono: "+39 339 437 0387",
-  cin: "IT110009B400076757", // Codice Identificativo Nazionale (fonte: sito Railway, da confermare)
+  cin: "IT110009B400076757", // Codice Identificativo Nazionale (confermato il 30/12/2026)
   mappaQuery: "Via Lama delle Campane 8, 76125 Trani",
   arrivo: [
     { titolo: "Centro di Trani", testo: "3 minuti in auto, 8–10 in bicicletta" },
@@ -36,7 +36,7 @@ window.PODERE = {
     instagram: "https://www.instagram.com/ilpodere_trani/",
     facebook: "https://www.facebook.com/ilPodereTrani"
   },
-  tassaSoggiorno: "€ 1,50 a notte per ospite oltre i 16 anni, da pagare in struttura",
+  tassaSoggiorno: "€ 1,50 a notte per ospite dai 16 anni compiuti, per massimo 6 notti consecutive, da pagare in struttura. Esenzioni secondo il regolamento del Comune di Trani.",
   fotoBase: "../shared/img/",
 
   // WhatsApp: solo cifre con prefisso internazionale, es. "393401234567".
