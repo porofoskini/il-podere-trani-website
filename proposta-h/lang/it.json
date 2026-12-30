@@ -22,7 +22,6 @@
     "titolo": "Relax in campagna,<br><em>accoglienza di casa.</em>",
     "testo": "Siamo Massi e Nicol, due host con anni di esperienza nel settore. Il B&amp;B è immerso nel verde di ulivi e frutteti e dista 5 minuti in auto dal centro e dalla spiaggia, oppure 15 minuti in bicicletta: le bici sono gratuitamente a vostra disposizione. Lasciatevi coccolare dalla nostra ospitalità, fatta di vino, olio, frutta di stagione e tanti sorrisi.",
     "prezzo": "Camera per due <b>da €{prezzoMinimo} a notte</b>",
-    "timbro": "Persona o lettino in più <b>{letto}</b> a notte",
     "chiedi": "Chiedi disponibilità",
     "carosello": "carosello",
     "fotoStruttura": "Foto della struttura",
@@ -418,6 +417,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "dal {dal} al {al}",
     "euro": "€ {n}",
+    "lettino": "Persona o lettino in più <b>{letto}</b> a notte",
     "congiunzione": " e ",
     "notti": {
       "one": "{n} notte",

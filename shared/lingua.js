@@ -42,6 +42,7 @@
     return {
       apertura: periodo(D.apertura),
       letto: euro(D.lettoAggiunto),
+      lettino: fmt(l.lettino, { letto: euro(D.lettoAggiunto) }),
       aria: euro(D.ariaCondizionata),
       minimo: fmt(l.minimo, { elenco }),
       minimoBreve: fmt(min === max ? l.minimoBreveUnico : l.minimoBreve, { notti: notti(min), max, maxNotti: notti(max) }),

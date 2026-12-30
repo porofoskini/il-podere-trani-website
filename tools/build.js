@@ -102,7 +102,7 @@ function blocchi({ D, T, L }) {
   const q = encodeURIComponent(D.mappaQuery);
   return {
     camere: D.camere.map(c =>
-      `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p class="room-from">${T.da} <strong>€${min(c)}</strong> ${T.aNotte}</p></div></article>`).join(""),
+      `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div>${c.lettino ? `<p class="stamp">${L.lettino}</p>` : ""}<div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p class="room-from">${T.da} <strong>€${min(c)}</strong> ${T.aNotte}</p></div></article>`).join(""),
     voti: D.voti.map(v =>
       `<a class="rating" href="${v.url}" target="_blank" rel="noopener"><span class="rating-seal">${v.voto}</span><span><b>${v.piattaforma}</b><span class="rating-sub">${T.su} ${v.su} · ${v.recensioni} ${T.recensioni}</span></span></a>`).join("") +
       `<span class="ratings-note">${L.notaVoti}</span>`,

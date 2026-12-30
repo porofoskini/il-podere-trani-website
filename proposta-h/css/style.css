@@ -106,8 +106,6 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;background:transparent}
 .dots button[aria-current="true"]::before{background:#fff}
-.stamp{text-wrap:balance;position:absolute;top:1.2rem;right:-1.2rem;z-index:5;width:132px;height:132px;padding:.9rem;border-radius:50%;background:var(--sand);display:flex;flex-direction:column;justify-content:center;text-align:center;font:italic 400 1rem/1.15 var(--serif);color:var(--green);transform:rotate(8deg);box-shadow:0 8px 20px #0002}
-.stamp b{font:500 1.6rem/1.15 var(--serif);white-space:nowrap}
 .archwrap{position:relative}
 @media(max-width:1140px){.hero{padding-bottom:3rem}}
 @media(max-width:860px){
@@ -120,8 +118,6 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
  .archwrap{order:-1}
  .arch{aspect-ratio:4/2.8}
  .dots{bottom:0}
- .stamp{top:-.2rem;right:-.6rem;width:104px;height:104px;padding:.8rem;font-size:.8125rem}
- .stamp b{font-size:1.25rem}
 }
 @media(max-width:600px){
  .hero .ratings{display:grid;grid-template-columns:1fr 1fr;gap:1rem .8rem}
@@ -196,7 +192,9 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .rooms-s{background:var(--paper)}
 @media(min-width:861px){.rooms-s h2{margin-bottom:2rem}}
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:stretch}
-.room{background:var(--cream);display:flex;flex-direction:column}
+.room{position:relative;background:var(--cream);display:flex;flex-direction:column}
+.stamp{position:absolute;top:-.7rem;right:-.5rem;z-index:3;width:104px;height:104px;padding:.8rem;border-radius:50%;background:var(--sand);display:flex;flex-direction:column;justify-content:center;text-align:center;text-wrap:balance;font:italic 400 .8125rem/1.15 var(--serif);color:var(--green);transform:rotate(8deg);box-shadow:0 8px 20px #0002;pointer-events:none}
+.stamp b{font:500 1.25rem/1.15 var(--serif);white-space:nowrap}
 .room-media{position:relative;aspect-ratio:4/3;border-radius:140px 140px 0 0;overflow:hidden}
 .room-img{width:100%;height:100%;object-fit:cover;display:block}
 .room-body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;align-items:flex-start;flex:1}
@@ -334,4 +332,9 @@ footer .foot-privacy{display:inline-block;padding:.6rem 0}
 @media(max-width:600px){
  .svc li{justify-items:center;text-align:center}
  .hero .rating{flex-direction:column;gap:.4rem;text-align:center}
+}
+/* telefoni stretti: timbro più piccolo e più in alto, per non coprire la freccia delle foto */
+@media(max-width:375px){
+ .stamp{top:-1.2rem;width:92px;height:92px;padding:.5rem;font-size:.75rem}
+ .stamp b{font-size:1.1rem}
 }

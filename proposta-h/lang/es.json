@@ -22,7 +22,6 @@
     "titolo": "La calma del campo,<br><em>la acogida de casa.</em>",
     "testo": "Somos Massi y Nicol, dos anfitriones con años de experiencia en el sector. El B&amp;B está rodeado de olivos y árboles frutales, a 5 minutos en coche del centro y de la playa, o a 15 minutos en bicicleta: las bicis están a vuestra disposición de forma gratuita. Dejaos mimar por nuestra hospitalidad, hecha de vino, aceite, fruta de temporada y muchas sonrisas.",
     "prezzo": "Habitación para dos <b>desde €{prezzoMinimo} por noche</b>",
-    "timbro": "Persona o cama extra <b>{letto}</b> por noche",
     "chiedi": "Consultar disponibilidad",
     "carosello": "carrusel",
     "fotoStruttura": "Fotos de la propiedad",
@@ -418,6 +417,7 @@
     "giorno": "{giorno} de {mese}",
     "periodo": "del {dal} al {al}",
     "euro": "{n} €",
+    "lettino": "Persona o cama extra <b>{letto}</b> por noche",
     "congiunzione": " y ",
     "notti": {
       "one": "{n} noche",
