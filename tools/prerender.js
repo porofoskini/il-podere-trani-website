@@ -5,11 +5,11 @@
  * leggono anche anteprime dei link, motori di ricerca e strumenti senza JavaScript.
  * Al caricamento gli script li riscrivono comunque da data.js.
  *
- * Uso, dopo ogni modifica a shared/data.js:
- *   node tools/prerender.js proposta-h/index.html proposta-h/en/index.html
+ * Uso, dopo ogni modifica a shared/data.js o a CSS e JS delle pagine:
+ *   node tools/prerender.js proposta-h/index.html proposta-h/{en,es,cs}/index.html
  *
- * Se la pagina ha <script id="podere-override"> (foto delle camere, traduzioni
- * window.PODERE_T, dati in un'altra lingua), viene applicato prima di generare.
+ * Il file js/lang/<lingua>.js caricato dalla pagina (foto delle camere, traduzioni
+ * window.PODERE_T, dati in un'altra lingua) viene applicato prima di generare.
  */
 "use strict";
 const fs = require("fs");
@@ -19,17 +19,15 @@ const crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..");
 
-function load(page) {
+function load(page, dir) {
   const ctx = { window: {} };
   ctx.window.window = ctx.window;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(root, "shared/data.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(path.join(root, "shared/listino.js"), "utf8"), ctx);
-  const m = page.match(/<script id="podere-override">([\s\S]*?)<\/script>/);
-  if (m) {
-    vm.runInContext("var PODERE = window.PODERE;", ctx);
-    vm.runInContext(m[1], ctx);
-  }
+  const m = page.match(/<script src="([^"?]*js\/lang\/\w+\.js)/);
+  if (!m) throw new Error("manca lo script js/lang/<lingua>.js");
+  vm.runInContext(fs.readFileSync(path.join(dir, m[1]), "utf8"), ctx);
   const T0 = ctx.window.PODERE_T || {};
   return { D: ctx.window.PODERE, T0, L: ctx.window.podereTesti(T0.lang || "it") };
 }
@@ -52,7 +50,7 @@ function setInner(s, open, html) {
 
 function render(file) {
   let s = fs.readFileSync(file, "utf8");
-  const { D, T0, L } = load(s);
+  const { D, T0, L } = load(s, path.dirname(file));
   const T = Object.assign({
     da: "da", aNotte: "a notte", ospiti: "ospiti", vediCal: "Vedi calendario e prezzi",
     su: "su", recensioni: "recensioni",
@@ -79,9 +77,9 @@ function render(file) {
   s = s.replace(/(<meta name="description" content="[^"]*?(?:Aperto|Open|Abierto|Otevřeno) )[^"]*(">)/, (_, a, b) => `${a}${L.apertura}.${b}`);
   const tutti = D.camere.flatMap(c => c.prezzi.stagioni.map(x => x.prezzo));
   s = s.replace(/"priceRange": "[^"]*"/, `"priceRange": "€${Math.min(...tutti)}–€${Math.max(...tutti)}"`);
-  /* versione = impronta del file, così il browser non tiene in cache i prezzi vecchi */
-  s = s.replace(/(shared\/((?:data|listino|calendar|widgets)\.js)\?v=)\w+/g, (_, a, f) =>
-    a + crypto.createHash("sha256").update(fs.readFileSync(path.join(root, "shared", f))).digest("hex").slice(0, 8));
+  /* versione = impronta del file, così il browser non tiene in cache prezzi, stile o script vecchi */
+  s = s.replace(/((?:src|href)="([^":?]+\.(?:js|css))\?v=)\w+/g, (_, a, f) =>
+    a + crypto.createHash("sha256").update(fs.readFileSync(path.join(path.dirname(file), f))).digest("hex").slice(0, 8));
 
   s = setInner(s, '<div class="rooms" id="rooms">', D.camere.map(c =>
     `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p>${c.descrizione}</p><p class="room-from">${T.da} <strong>€${min(c.prezzi)}</strong> ${T.aNotte}</p></div></article>`).join(""));
