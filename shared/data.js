@@ -60,7 +60,7 @@ window.PODERE = {
   // Prezzo finale a notte di ogni camera, per il numero di ospiti della camera.
   /* SYNC:PRICES:START */
   listino: [
-    { dal: "04-28", al: "05-02", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 95, "tripla-giardino": 85, "quadrupla": 100 } },
+    { dal: "04-28", al: "05-02", prezzi: { "doppia-singoli": 50, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 95, "tripla-giardino": 85, "quadrupla": 100 } },
     { dal: "05-03", al: "06-10", prezzi: { "doppia-singoli": 65, "matrimoniale": 65, "matrimoniale-ampia": 65, "tripla-terrazzo": 90, "tripla-giardino": 80, "quadrupla": 95 } },
     { dal: "06-11", al: "07-01", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 95, "tripla-giardino": 85, "quadrupla": 100 } },
     { dal: "07-02", al: "07-22", prezzi: { "doppia-singoli": 75, "matrimoniale": 75, "matrimoniale-ampia": 75, "tripla-terrazzo": 100, "tripla-giardino": 90, "quadrupla": 105 } },
