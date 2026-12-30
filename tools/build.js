@@ -9,7 +9,7 @@
  * Anteprima: python3 -m http.server -d _site   poi  http://localhost:8000/proposta-h/
  *
  * Nei template: {{sezione.chiave}} = testo del JSON; {{#elenco}} … {{/elenco}} = blocco ripetuto,
- * con {{.campo}} per ogni voce. Nei JSON: {prezzoMinimo}, {apertura}, {aria} ecc. = valori del listino.
+ * con {{.campo}} per ogni voce. Nei JSON: {apertura}, {aria} ecc. = valori del listino.
  * La generazione si ferma se una lingua ha chiavi mancanti o in più, o se una chiave non esiste.
  *
  * Nuova lingua: aggiungerla a LINGUE, creare lang/<lingua>.json e bandiere/<lingua>.svg, aggiornare sitemap.xml.
@@ -102,7 +102,7 @@ function blocchi({ D, T, L }) {
   const q = encodeURIComponent(D.mappaQuery);
   return {
     camere: D.camere.map(c =>
-      `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div>${c.lettino ? `<p class="stamp">${L.lettino}</p>` : ""}<div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p class="room-from">${T.da} <strong>€${min(c)}</strong> ${T.aNotte}</p></div></article>`).join(""),
+      `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p class="room-from">${T.da} <strong>€${min(c)}</strong>${c.lettino ? "*" : ""} ${T.aNotte}${c.lettino ? `<small class="room-note">* ${L.lettino}</small>` : ""}</p></div></article>`).join(""),
     voti: D.voti.map(v =>
       `<a class="rating" href="${v.url}" target="_blank" rel="noopener"><span class="rating-seal">${v.voto}</span><span><b>${v.piattaforma}</b><span class="rating-sub">${T.su} ${v.su} · ${v.recensioni} ${T.recensioni}</span></span></a>`).join("") +
       `<span class="ratings-note">${L.notaVoti}</span>`,
@@ -156,7 +156,7 @@ function build(out = path.join(root, "_site")) {
     const c = carica(l, script), { D, L } = c;
     const prezzi = D.camere.flatMap(x => x.prezzi.stagioni.map(s => s.prezzo));
     const valori = {
-      ...L, prezzoMinimo: Math.min(...prezzi), lettoAggiunto: D.lettoAggiunto,
+      ...L, lettoAggiunto: D.lettoAggiunto,
       titolare: D.titolare, piva: D.piva,
       linkEmail: `<a href="mailto:${D.email}">${D.email}</a>`,
       linkTelefono: `<a href="tel:${D.telefono.replace(/\s/g, "")}">${D.telefono}</a>`

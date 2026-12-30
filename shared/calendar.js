@@ -98,11 +98,10 @@
           <button type="button" class="rm-nav rm-next" aria-label="${T.fotoSucc}">›</button>
           <span class="rm-count" aria-live="polite">1 / ${imgs.length}</span>` : ""}
         </div>
-        ${c.lettino ? `<p class="stamp">${window.podereTesti.lettino}</p>` : ""}
         <div class="room-body">
           <h3>${c.nome}</h3>
           <p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p>
-          <p class="room-from">${T.da} <strong>€${minPrezzo(c.prezzi)}</strong> ${T.aNotte}</p>
+          <p class="room-from">${T.da} <strong>€${minPrezzo(c.prezzi)}</strong>${c.lettino ? "*" : ""} ${T.aNotte}${c.lettino ? `<small class="room-note">* ${window.podereTesti.lettino}</small>` : ""}</p>
           <button type="button" class="room-toggle" aria-expanded="false">${T.vediCal}</button>
           <div class="room-cal" hidden></div>
         </div>

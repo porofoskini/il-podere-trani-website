@@ -21,7 +21,6 @@
     "occhiello": "Countryside B&amp;B · Trani, Puglia",
     "titolo": "Countryside calm,<br><em>a warm welcome.</em>",
     "testo": "We're Massi and Nicol, two hosts with years of experience in hospitality. Our B&amp;B is surrounded by olive groves and orchards, 5 minutes by car from the centre and the beach, or 15 minutes by bike: bicycles are free for you to use. Let us pamper you with our hospitality, made of wine, olive oil, seasonal fruit and plenty of smiles.",
-    "prezzo": "Room for two <b>from €{prezzoMinimo} per night</b>",
     "chiedi": "Check availability",
     "carosello": "carousel",
     "fotoStruttura": "Photos of the property",
@@ -417,7 +416,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "{dal} to {al}",
     "euro": "€{n}",
-    "lettino": "Extra guest or bed <b>{letto}</b> per night",
+    "lettino": "each extra guest {letto}/night",
     "congiunzione": " and ",
     "notti": {
       "one": "{n} night",

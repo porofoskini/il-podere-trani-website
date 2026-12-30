@@ -91,8 +91,6 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .hero h1{margin:.1rem 0 1.3rem}
 .hero p.lead{max-width:32rem;color:#3b362f}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:1.8rem}
-.from-price{margin-top:1.2rem;font-size:1.0625rem}
-.from-price b{color:var(--green)}
 .hero .ratings{margin-top:2rem}
 .rating-seal{font:500 1.2rem/1 var(--serif)!important;font-variant-numeric:lining-nums tabular-nums}
 .rating b{font-weight:600}
@@ -113,7 +111,6 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
  .hero .wrap{grid-template-columns:1fr;gap:1.3rem}
  .hero h1{margin-bottom:1rem}
  .hero .lead{font-size:1rem;line-height:1.5}
- .hero .from-price{margin-top:.9rem}
  .hero .acts{margin-top:1.1rem}
  .archwrap{order:-1}
  .arch{aspect-ratio:4/2.8}
@@ -193,8 +190,6 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 @media(min-width:861px){.rooms-s h2{margin-bottom:2rem}}
 .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:stretch}
 .room{position:relative;background:var(--cream);display:flex;flex-direction:column}
-.stamp{position:absolute;top:-.7rem;right:-.5rem;z-index:3;width:104px;height:104px;padding:.8rem;border-radius:50%;background:var(--sand);display:flex;flex-direction:column;justify-content:center;text-align:center;text-wrap:balance;font:italic 400 .8125rem/1.15 var(--serif);color:var(--green);transform:rotate(8deg);box-shadow:0 8px 20px #0002;pointer-events:none}
-.stamp b{font:500 1.25rem/1.15 var(--serif);white-space:nowrap}
 .room-media{position:relative;aspect-ratio:4/3;border-radius:140px 140px 0 0;overflow:hidden}
 .room-img{width:100%;height:100%;object-fit:cover;display:block}
 .room-body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;align-items:flex-start;flex:1}
@@ -203,6 +198,9 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 .room-body p{font-size:.9375rem;color:#3b362f}
 .room-from{margin:auto 0 1rem;padding-top:1rem;color:var(--mute)}
 .room-from strong{font:500 2.3rem/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.room-note{display:block;margin-top:.35rem;font-size:.8125rem;line-height:1.4}
+/* schede affiancate: la riga della nota resta anche dove manca, così i prezzi sono allineati */
+@media(min-width:601px){.room-from:not(:has(.room-note))::after{content:"";display:block;height:calc(.35rem + .8125rem*1.4)}}
 .room-wa{order:-1;margin:0 0 .6rem!important;width:100%;justify-content:center}
 .room-toggle{order:0;width:100%;font:600 .9375rem var(--sans);background:none;color:var(--ink);border:1px solid #2b272166;padding:.8rem 1.2rem;border-radius:99px;cursor:pointer}
 .room-toggle:hover{background:var(--ink);color:var(--cream)}
@@ -321,7 +319,7 @@ footer .foot-privacy{display:inline-block;padding:.6rem 0}
 /* telefono e tablet: titoli, testi brevi e schede delle camere centrati; elenchi, modulo e recensioni restano a sinistra */
 @media(max-width:860px){
  .hero .wrap>div:first-child,.askcard h2,.askcard h2 + p,.kick,h2,.trani .head,.trips h3,.trips-note,.contact .wrap>div:first-child,.ccard h3{text-align:center}
- .hero p.lead,.hero .from-price,.trani .head p,.contact p,.trips-note{margin-left:auto;margin-right:auto;text-wrap:pretty}
+ .hero p.lead,.trani .head p,.contact p,.trips-note{margin-left:auto;margin-right:auto;text-wrap:pretty}
  .hero .acts,.hero .ratings{justify-content:center}
  .hero .rating{text-align:left}
  .dots{left:50%;transform:translateX(-50%)}
@@ -332,9 +330,4 @@ footer .foot-privacy{display:inline-block;padding:.6rem 0}
 @media(max-width:600px){
  .svc li{justify-items:center;text-align:center}
  .hero .rating{flex-direction:column;gap:.4rem;text-align:center}
-}
-/* telefoni stretti: timbro più piccolo e più in alto, per non coprire la freccia delle foto */
-@media(max-width:375px){
- .stamp{top:-1.2rem;width:92px;height:92px;padding:.5rem;font-size:.75rem}
- .stamp b{font-size:1.1rem}
 }
