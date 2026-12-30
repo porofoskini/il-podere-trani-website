@@ -354,7 +354,7 @@
     "meseSucc": "Další měsíc",
     "occupato": "Obsazeno",
     "chiuso": "Zavřeno",
-    "legenda": "<span class=\"dot free\"></span>Volno <span class=\"dot busy\"></span>Obsazeno nebo zavřeno (×) · cena za noc · otevřeno {apertura}",
+    "legenda": "<span class=\"dot free\"></span>Volno <span class=\"dot busy\"></span>Obsazeno nebo zavřeno (×) · cena za noc pro 2 osoby · otevřeno {apertura}",
     "giorniSettimana": [
       "Po",
       "Út",
@@ -366,7 +366,7 @@
     ],
     "ospiti": "hosté",
     "da": "od",
-    "aNotte": "za noc, za pokoj",
+    "aNotte": "za noc pro 2 osoby",
     "su": "z",
     "recensioni": "recenzí",
     "tradotta": "přeloženo",
@@ -418,7 +418,7 @@
     "giorno": "{giorno}. {mese}",
     "periodo": "od {dal} do {al}",
     "euro": "{n} €",
-    "lettino": "Jedna nebo více přistýlek na vyžádání: {letto} za noc za každou",
+    "lettino": "Každá další osoba nebo přistýlka: {letto} za noc",
     "congiunzione": " a ",
     "notti": {
       "one": "{n} noc",

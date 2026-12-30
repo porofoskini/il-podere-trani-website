@@ -59,7 +59,7 @@ window.PODERE = {
   lettoAggiunto: 15,
   ariaCondizionata: 10,
   /* SYNC:SUPPLEMENTI:END */
-  // Prezzo finale a notte di ogni camera, per il numero di ospiti della camera.
+  // Prezzo a notte di ogni camera, sempre per 2 persone: ogni persona o letto in più costa lettoAggiunto.
   /* SYNC:PRICES:START */
   listino: [
     { dal: "04-28", al: "05-02", prezzi: { "doppia-singoli": 70, "matrimoniale": 70, "matrimoniale-ampia": 70, "tripla-terrazzo": 80, "tripla-giardino": 80, "quadrupla": 80 } },

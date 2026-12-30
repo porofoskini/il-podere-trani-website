@@ -352,7 +352,7 @@
     "meseSucc": "Mes siguiente",
     "occupato": "Ocupado",
     "chiuso": "Cerrado",
-    "legenda": "<span class=\"dot free\"></span>Disponible <span class=\"dot busy\"></span>Ocupado o cerrado (×) · precio por noche · abierto {apertura}",
+    "legenda": "<span class=\"dot free\"></span>Disponible <span class=\"dot busy\"></span>Ocupado o cerrado (×) · precio por noche para 2 personas · abierto {apertura}",
     "giorniSettimana": [
       "Lun",
       "Mar",
@@ -364,7 +364,7 @@
     ],
     "ospiti": "huéspedes",
     "da": "desde",
-    "aNotte": "por noche, por habitación",
+    "aNotte": "por noche, para 2 personas",
     "su": "de",
     "recensioni": "reseñas",
     "tradotta": "traducida",
@@ -416,7 +416,7 @@
     "giorno": "{giorno} de {mese}",
     "periodo": "del {dal} al {al}",
     "euro": "{n} €",
-    "lettino": "Una o más camas supletorias bajo petición: {letto} por noche cada una",
+    "lettino": "Cada persona o cama supletoria adicional: {letto} por noche",
     "congiunzione": " y ",
     "notti": {
       "one": "{n} noche",

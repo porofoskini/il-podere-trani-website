@@ -352,7 +352,7 @@
     "meseSucc": "Mese successivo",
     "occupato": "Occupato",
     "chiuso": "Chiuso",
-    "legenda": "<span class=\"dot free\"></span>Disponibile <span class=\"dot busy\"></span>Occupato o chiuso (×) · prezzo a notte · aperti {apertura}",
+    "legenda": "<span class=\"dot free\"></span>Disponibile <span class=\"dot busy\"></span>Occupato o chiuso (×) · prezzo a notte per 2 persone · aperti {apertura}",
     "giorniSettimana": [
       "Lun",
       "Mar",
@@ -364,7 +364,7 @@
     ],
     "ospiti": "ospiti",
     "da": "da",
-    "aNotte": "a notte, per camera",
+    "aNotte": "a notte, per 2 persone",
     "su": "su",
     "recensioni": "recensioni",
     "tradotta": "tradotta da Airbnb",
@@ -416,7 +416,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "dal {dal} al {al}",
     "euro": "€ {n}",
-    "lettino": "Uno o più lettini su richiesta: {letto} a notte ciascuno",
+    "lettino": "Ogni persona o lettino in più: {letto} a notte",
     "congiunzione": " e ",
     "notti": {
       "one": "{n} notte",

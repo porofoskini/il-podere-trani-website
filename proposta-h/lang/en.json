@@ -352,7 +352,7 @@
     "meseSucc": "Next month",
     "occupato": "Booked",
     "chiuso": "Closed",
-    "legenda": "<span class=\"dot free\"></span>Available <span class=\"dot busy\"></span>Booked or closed (×) · price per night · open {apertura}",
+    "legenda": "<span class=\"dot free\"></span>Available <span class=\"dot busy\"></span>Booked or closed (×) · price per night for 2 guests · open {apertura}",
     "giorniSettimana": [
       "Mon",
       "Tue",
@@ -364,7 +364,7 @@
     ],
     "ospiti": "guests",
     "da": "from",
-    "aNotte": "per night, per room",
+    "aNotte": "per night, for 2 guests",
     "su": "out of",
     "recensioni": "reviews",
     "tradotta": "translated",
@@ -416,7 +416,7 @@
     "giorno": "{giorno} {mese}",
     "periodo": "{dal} to {al}",
     "euro": "€{n}",
-    "lettino": "One or more extra beds on request: {letto} each per night",
+    "lettino": "Each extra guest or extra bed: {letto} per night",
     "congiunzione": " and ",
     "notti": {
       "one": "{n} night",
