@@ -252,14 +252,14 @@ header a.logo .logo-img{width:74px;height:auto;margin:0}
 /* Trani e dove siamo */
 .where-info b{font-family:var(--sans)}
 .trips{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem;margin:0 0 1rem}
-.trips h3{font-size:1.4rem;margin-bottom:.6rem}
+.trips h2{font-size:clamp(1.9rem,1.5rem + 1.6vw,2.6rem);margin-bottom:.8rem}
 .trips ul{list-style:none;padding:0}
 .trips li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.75rem 0}
 .trips li span{color:var(--mute);text-align:right;font-size:.9375rem}
 .trips-note{grid-column:1/-1;color:var(--mute);font-size:.9375rem}
 @media(max-width:860px){
  .trips{grid-template-columns:1fr}
- .trips>div+div{margin-top:1.6rem}
+ .trips>div+div{margin-top:2rem}
 }
 
 /* contatti */
@@ -314,7 +314,7 @@ footer .foot-privacy{display:inline-block;padding:.6rem 0}
 
 /* telefono e tablet: titoli, testi brevi e schede delle camere centrati; elenchi, modulo e recensioni restano a sinistra */
 @media(max-width:860px){
- .hero .wrap>div:first-child,.askcard h2,.askcard h2 + p,.kick,h2,.trips h3,.trips-note,.contact .wrap>div:first-child,.ccard h3{text-align:center}
+ .hero .wrap>div:first-child,.askcard h2,.askcard h2 + p,.kick,h2,.trips-note,.contact .wrap>div:first-child,.ccard h3{text-align:center}
  .hero p.lead,.contact p,.trips-note{margin-left:auto;margin-right:auto;text-wrap:pretty}
  .hero .acts,.hero .ratings{justify-content:center}
  .hero .rating{text-align:left}
