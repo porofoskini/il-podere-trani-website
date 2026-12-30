@@ -8,6 +8,6 @@ window.PODERE_T={
   chiusoMsg:'Siamo aperti '+window.podereTesti('it').apertura+': scegli date in questo periodo.',
   minNottiMsg:n=>`In questo periodo il soggiorno minimo è di ${n} notti.`,
   galMore:'Mostra altre 11 foto', galLess:'Mostra meno foto', tradotta:'tradotta da Airbnb',
-  mappaMostra:"Mostra la mappa", mappaNota:"La mappa è di Google. Se la apri, Google riceve il tuo indirizzo IP e può usare cookie.", mappaPrivacy:"Informativa di Google",
+  mappaMostra:"Mostra la mappa", mappaNota:"La mappa è di Google. Se la apri, Google riceve il tuo indirizzo IP e può usare cookie.", mappaPrivacy:"Informativa di Google", privacy:"Privacy e cookie",
   barraPrezzo:p=>`<b>da €<span data-minprice>${p}</span></b>a notte`, barraWa:'Scrivici', barraWaLabel:'Scrivici su WhatsApp'
 };

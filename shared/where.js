@@ -2,12 +2,12 @@
    La mappa di Google si carica solo quando il visitatore preme il pulsante. */
 (function () {
   const D = window.PODERE;
-  const T = Object.assign({ mappa: "Mappa", indirizzo: "Indirizzo", comeArrivare: "Come arrivare →", telefono: "WhatsApp / telefono", email: "Email", lang: "it", mappaMostra: "Mostra la mappa", mappaNota: "La mappa è di Google. Se la apri, Google riceve il tuo indirizzo IP e può usare cookie.", mappaPrivacy: "Informativa di Google" }, window.PODERE_T || {});
+  const T = Object.assign({ mappa: "Mappa", indirizzo: "Indirizzo", comeArrivare: "Come arrivare →", telefono: "WhatsApp / telefono", email: "Email", lang: "it", mappaMostra: "Mostra la mappa", mappaNota: "La mappa è di Google. Se la apri, Google riceve il tuo indirizzo IP e può usare cookie.", mappaPrivacy: "Informativa di Google", privacy: "Privacy e cookie" }, window.PODERE_T || {});
   const q = encodeURIComponent(D.mappaQuery);
   const box = document.getElementById("dove-box");
   if (box) {
     box.innerHTML = `
-      <div class="where-map where-ask"><p>${T.mappaNota} <a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a></p>
+      <div class="where-map where-ask"><p>${T.mappaNota} <span class="where-links"><a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a> <a href="privacy/">${T.privacy}</a></span></p>
         <button type="button" class="where-show">${T.mappaMostra}</button></div>
       <div class="where-info">
         <div><b>${T.indirizzo}</b>${D.indirizzo}<br>

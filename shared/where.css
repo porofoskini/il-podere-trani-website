@@ -3,6 +3,8 @@
 .where-map{width:100%;min-height:380px;height:100%;border:0;border-radius:var(--where-r,6px);background:#0001}
 .where-ask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem 1.5rem;text-align:center}
 .where-ask p{max-width:24rem;font-size:.9375rem;line-height:1.5}
+.where-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;margin-top:.4rem}
+.where-ask a{padding:.3rem 0;color:inherit}
 .where-show{min-height:48px;padding:.8rem 1.6rem;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .where-show:hover{background:#0001}
 .where-info{display:grid;gap:1rem;align-content:start}

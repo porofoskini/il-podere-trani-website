@@ -103,7 +103,7 @@ function render(file) {
     `<div><b>${T.telefono}</b><a href="tel:${D.telefono.replace(/\s/g, "")}">${D.telefono}</a></div><div><b>${T.email}</b><a href="mailto:${D.email}">${D.email}</a></div><div><b>${T.indirizzo}</b>${D.indirizzo}</div>`);
 
   s = setInner(s, '<div class="where" id="dove-box">',
-    `<div class="where-map where-ask"><p>${T.mappaNota} <a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a></p><button type="button" class="where-show">${T.mappaMostra}</button></div>` +
+    `<div class="where-map where-ask"><p>${T.mappaNota} <span class="where-links"><a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a> <a href="privacy/">${T.privacy}</a></span></p><button type="button" class="where-show">${T.mappaMostra}</button></div>` +
     `<div class="where-info"><div><b>${T.indirizzo}</b>${D.indirizzo}<br><a class="where-route" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${T.comeArrivare}</a></div>${D.arrivo.map(a => `<div><b>${a.titolo}</b>${a.testo}</div>`).join("")}</div>`);
 
   fs.writeFileSync(file, s);

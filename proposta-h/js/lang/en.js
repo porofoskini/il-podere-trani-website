@@ -23,7 +23,7 @@ window.PODERE_T={
   chiusoMsg:'We\'re open from '+TX.apertura+': please choose dates in that period.',
   minNottiMsg:n=>`Minimum stay in this period is ${n} nights.`,
   galMore:'Show 11 more photos', galLess:'Show fewer photos', tradotta:'translated',
-  mappaMostra:"Show the map", mappaNota:"The map is provided by Google. If you open it, Google receives your IP address and may use cookies.", mappaPrivacy:"Google's privacy policy",
+  mappaMostra:"Show the map", mappaNota:"The map is provided by Google. If you open it, Google receives your IP address and may use cookies.", mappaPrivacy:"Google's privacy policy", privacy:"Privacy and cookies",
   barraPrezzo:p=>`<b>from €<span data-minprice>${p}</span></b>per night`, barraWa:'Message us', barraWaLabel:'Message us on WhatsApp'
 };
 P.messaggioWhatsapp="Hello, I'd like to know about availability and prices at Il Podere.";
