@@ -4,9 +4,9 @@
   "locale": "en-GB",
   "separatoreDecimale": ".",
   "meta": {
-    "titolo": "Il Podere · Countryside B&amp;B in Trani, Puglia, Italy",
-    "descrizione": "Il Podere, Max and Nicol's bed &amp; breakfast among olive trees and vines, 3 minutes by car from the centre of Trani. Six en-suite rooms, breakfast, bicycles and free parking. Open {apertura}.",
-    "descrizioneGoogle": "Max and Nicol's B&B among olive trees and vines, 3 minutes by car from the centre of Trani. Six en-suite rooms, breakfast, bicycles and free parking."
+    "titolo": "Il Podere · Bed &amp; Breakfast",
+    "descrizione": "Il Podere, Massi and Nicol's bed &amp; breakfast among olive trees and vines, 5 minutes by car from the centre of Trani. Six en-suite rooms, breakfast, bicycles and free parking. Open {apertura}.",
+    "descrizioneGoogle": "Massi and Nicol's B&B among olive trees and vines, 5 minutes by car from the centre of Trani. Six en-suite rooms, breakfast, bicycles and free parking."
   },
   "menu": {
     "tornaSu": "Il Podere, back to top",
@@ -19,11 +19,10 @@
   },
   "hero": {
     "occhiello": "Countryside B&amp;B · Trani, Puglia",
-    "titolo": "Wake up among olive trees.<br><em>Trani in 3&nbsp;minutes.</em>",
-    "testo": "We're Max and Nicol. We have six rooms, a vineyard, a vegetable garden and plenty of lawn. The centre is 3 minutes by car, 8–10 by bike. And when it's in season, we share what we grow with you.",
+    "titolo": "We're Massi<br><em>and Nicol.</em>",
+    "testo": "Two hosts with years of experience in hospitality. Our B&amp;B is surrounded by olive groves and orchards, 5 minutes by car from the centre and the beach, or 15 minutes by bike: bicycles are free for you to use. Let us pamper you with our hospitality, made of wine, olive oil, seasonal fruit and plenty of smiles.",
     "prezzo": "Room for two <b>from €{prezzoMinimo} per night</b>",
     "chiedi": "Check availability",
-    "conosci": "Meet your hosts ↓",
     "carosello": "carousel",
     "fotoStruttura": "Photos of the property",
     "foto": {
@@ -43,18 +42,6 @@
     "bambini": "Children",
     "invia": "Ask on WhatsApp",
     "notaDati": "The site does not save these details: it puts them in a WhatsApp message that you send yourself."
-  },
-  "villa": {
-    "occhiello": "Your hosts",
-    "titolo": "Max and Nicol,<br><em>not a front desk.</em>",
-    "testo1": "Hospitality is what our guests talk about most in their reviews. If you're after a restaurant, a beach or a good road to take, ask us.",
-    "testo2": "Around you are olive trees, vines, an orchard and a vegetable garden, next to a historic villa. Breakfast is a buffet with croissants and Apulian focaccia, and you can have it in the garden. For the rest of the day there's a hammock, a barbecue, a wood-fired oven and bicycles for riding into town.",
-    "foto": {
-      "vialetto": "The entrance path among greenery with a rainbow",
-      "piante-grasse": "Potted succulents in the garden",
-      "patio-bouganville": "The patio with wrought-iron chairs among flowering bougainvillea",
-      "colazione": "Breakfast tray on the lawn with Apulian focaccia, croissant, fruit, cereal and coffee"
-    }
   },
   "recensioni": {
     "occhiello": "Reviews",
@@ -137,10 +124,8 @@
   },
   "servizi": {
     "occhiello": "Amenities",
-    "titolo": "Breakfast in the garden,<br><em>bikes ready to go.</em>",
-    "testo": "What we grow, what's in your room and what you're free to use.",
-    "prodottiTitolo": "Grown here",
-    "prodottiTesto": "When it’s in season, we share it with everyone staying with us.",
+    "prodottiTitolo": "All home-grown",
+    "prodottiTesto": "We share our seasonal fruit with you",
     "prodottiEtichetta": "Our own produce",
     "vino": {
       "nome": "Wine",
@@ -172,7 +157,7 @@
     },
     "biciclette": {
       "nome": "Bicycles",
-      "testo": "Take one anytime: 8–10 minutes to the centre"
+      "testo": "Take one anytime: 15 minutes to the centre"
     },
     "inCamera": {
       "nome": "In your room",
@@ -193,12 +178,14 @@
     "cullaBagagli": {
       "nome": "Cot &amp; luggage storage",
       "testo": "Both free; cot on request"
+    },
+    "checkin": {
+      "nome": "Flexible check-in",
+      "testo": "We agree on a time with you on WhatsApp or by email"
     }
   },
   "camere": {
     "occhiello": "Rooms and prices",
-    "titolo": "Six rooms.<br><em>No two alike.</em>",
-    "testo": "From <b>€{prezzoMinimo} per night</b> for 2 guests, depending on the season; each extra guest is €{lettoAggiunto} per night. {minimoBreve} Every room has a private bathroom, TV, hairdryer and ceiling fan.",
     "elenco": {
       "doppia-singoli": {
         "nome": "Twin room",
@@ -235,7 +222,6 @@
   "galleria": {
     "occhiello": "Photos",
     "titolo": "Take a look<br><em>around.</em>",
-    "testo": "The rooms, the garden, the stone porch and the wood-fired oven. Tap any photo to enlarge it.",
     "foto": {
       "facciata-villa": "The villa's pink façade among the oleanders",
       "viale-oleandri": "The avenue of oleanders",
@@ -243,9 +229,7 @@
       "camera-tripla": "Triple room with double and single bed and a stone wall",
       "giardino-prato": "The garden lawn and the porch",
       "forno-a-legna": "The wood-fired oven alight, with the grill",
-      "camera-matrimoniale": "Double room with a wooden ceiling and fan",
       "portico-gerani": "The stone porch with a bench and geraniums",
-      "camera-doppia-singoli": "Twin room with single beds and desk",
       "matrimoniale-ampia-1": "Large double room with stone wall and wooden wardrobe",
       "quadrupla-1": "Quadruple room with double bed and bunk bed",
       "portico-dondolo": "The porch with a swing seat",
@@ -255,23 +239,37 @@
       "calcio-balilla": "Guests playing table football in the garden",
       "camera-portafinestra": "Room with a double bed and French window onto the garden",
       "camera-tripla-giardino": "Triple room with a double bed, a single bed and the French window open",
-      "letto-asciugamani-cigni": "Double bed with towels folded into swans"
+      "letto-asciugamani-cigni": "Double bed with towels folded into swans",
+      "patio-bouganville": "The patio with wrought-iron chairs among flowering bougainvillea",
+      "tripla-terrazzo-3": "The patio with a small table and bench among the plants"
     }
   },
   "trani": {
     "occhiello": "Where we are",
     "titolo": "The sea by morning,<br><em>the countryside by night.</em>",
-    "testo": "The centre of Trani, with its harbour and seafront Cathedral, is 3 minutes by car, 8–10 by bike or about 20 on foot. By car you can reach Castel del Monte in about 45 minutes and Matera in under an hour and a half.",
+    "testo": "The centre of Trani, with its harbour and seafront Cathedral, is 5 minutes by car or 15 by bike. By car you can reach Castel del Monte in about 45 minutes and Matera in under an hour and a half.",
     "vicino": {
-      "titolo": "Trani and Bari",
+      "titolo": "Trani and around",
       "voci": [
         {
           "luogo": "Old town and Cathedral",
-          "tempo": "3 min by car · 8–10 by bike"
+          "tempo": "5 min by car · 15 by bike"
         },
         {
           "luogo": "Harbour and beach",
-          "tempo": "about 20 min on foot"
+          "tempo": "5 min by car · 15 by bike"
+        },
+        {
+          "luogo": "Swabian Castle and Villa Comunale gardens",
+          "tempo": "in town, by the sea"
+        },
+        {
+          "luogo": "Bisceglie",
+          "tempo": "about 15 min by car"
+        },
+        {
+          "luogo": "Barletta",
+          "tempo": "about 20 min by car"
         },
         {
           "luogo": "Bari and the airport",
@@ -282,6 +280,14 @@
     "gite": {
       "titolo": "Day trips",
       "voci": [
+        {
+          "luogo": "Ruvo di Puglia",
+          "tempo": "about 30 min"
+        },
+        {
+          "luogo": "Canosa di Puglia",
+          "tempo": "about 35 min"
+        },
         {
           "luogo": "Castel del Monte",
           "tempo": "about 45 min"
@@ -300,64 +306,12 @@
         }
       ]
     },
-    "nota": "Approximate driving times. If you need tips on restaurants, beaches or routes, just ask us.",
-    "arrivo": [
-      {
-        "titolo": "Trani centre",
-        "testo": "3 minutes by car, 8–10 by bike"
-      },
-      {
-        "titolo": "Parking",
-        "testo": "Free, inside the property"
-      },
-      {
-        "titolo": "Check-in",
-        "testo": "Agreed with us on WhatsApp or by email"
-      }
-    ]
-  },
-  "faq": {
-    "occhiello": "Frequently asked questions",
-    "titolo": "Straight answers,<br><em>before you set off.</em>",
-    "voci": [
-      {
-        "domanda": "How much does it cost?",
-        "risposta": "From €{prezzoMinimo} per night for 2 guests, depending on the season and room; each extra guest is €{lettoAggiunto} per night. {minimo} The tourist tax is extra: €1.50 per night for each guest aged 16 or over, for up to 6 consecutive nights, paid at the property. Exemptions follow the Municipality of Trani's regulations."
-      },
-      {
-        "domanda": "How do I book, and why book direct?",
-        "risposta": "Message us on WhatsApp with your dates and number of guests. You talk directly to us, pay nothing online and avoid platform service fees."
-      },
-      {
-        "domanda": "What are check-in and check-out times?",
-        "risposta": "We agree on check-in and check-out times with you on WhatsApp or by email, depending on how you are travelling—no rigid schedule."
-      },
-      {
-        "domanda": "Is there air conditioning?",
-        "risposta": "Only the quadruple room with garden view has air conditioning, for {aria} per day (for longer stays we agree on a flat rate). The other rooms have ceiling fans."
-      },
-      {
-        "domanda": "Can I reach the centre without a car?",
-        "risposta": "Yes: we lend you bicycles, and Trani centre is an 8–10 minute ride away."
-      },
-      {
-        "domanda": "Can you hear the road?",
-        "risposta": "A little: we're in the countryside, but close to town. If you're a light sleeper, talk to us before booking."
-      },
-      {
-        "domanda": "Travelling with children?",
-        "risposta": "We can set up a cot on request, free of charge. There's a large lawn to play on, and the quadruple room has a double bed and a bunk bed."
-      },
-      {
-        "domanda": "Are pets allowed?",
-        "risposta": "Write to us before booking and we'll see together if it's possible for your dates."
-      }
-    ]
+    "nota": "Approximate driving times. If you need tips on restaurants, beaches or routes, just ask us."
   },
   "contatti": {
     "occhiello": "Contact",
     "titolo": "Write to us.<br><em>We'll answer in person.</em>",
-    "testo": "If you already have dates, use the form. If you're not sure which room to choose, tell us who's travelling and we'll help.",
+    "testo": "If you have any questions, get in touch. If you already have dates, use the form. If you're not sure which room to choose, tell us who's travelling and we'll help.",
     "chiedi": "Check availability",
     "schedaTitolo": "Message or call us",
     "seguici": "Follow us",
@@ -367,15 +321,6 @@
   "footer": {
     "privacy": "Privacy and cookies",
     "logo": "Drawing of the villa's façade",
-    "testo": "Family-run Bed &amp; Breakfast in the countryside of Trani (BT), Puglia, Italy.",
-    "esplora": "Explore",
-    "recensioni": "Reviews",
-    "servizi": "Amenities",
-    "camere": "Rooms and prices",
-    "foto": "Photos",
-    "trani": "Trani and around",
-    "faq": "FAQ",
-    "contatti": "Contact",
     "lingue": "Languages",
     "tassa": "Tourist tax: €1.50 per night per guest aged 16 or over, for up to 6 consecutive nights, paid at the property. Exemptions follow the Municipality of Trani's regulations.",
     "nota": "Requests open WhatsApp: nothing is booked automatically."
@@ -471,7 +416,6 @@
       "December"
     ],
     "giorno": "{giorno} {mese}",
-    "giornoTimbro": "{giorno} {mese}",
     "periodo": "{dal} to {al}",
     "euro": "€{n}",
     "congiunzione": " and ",
@@ -489,12 +433,11 @@
     "metaTitolo": "Privacy and cookies · Il Podere",
     "metaDescrizione": "How Il Podere uses the data of people who visit the site or get in touch.",
     "tornaLogo": "Il Podere, back to the site",
-    "avviso": "Provisional page: the owner’s details are being updated.",
     "titolo": "Privacy and cookies",
     "intro": "In short: this site uses no cookies, analytics or advertising. We use the details you send us only to reply and handle your request.",
     "titolare": {
       "titolo": "Who is responsible for your data",
-      "gestore": "The operator of the B&amp;B Il Podere, based at Via Lama delle Campane 8, 76125 Trani (BT), Italy. The owner’s full name will be added here soon; in the meantime you can ask us using the contacts below.",
+      "gestore": "The data controller is <b>{titolare}</b>, Italian VAT number (P. IVA) {piva}, Via Lama delle Campane 8, 76125 Trani (BT), Italy.",
       "contatti": "For any request about your data: {linkEmail} or {linkTelefono}."
     },
     "messaggi": {

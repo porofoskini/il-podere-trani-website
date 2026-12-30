@@ -22,8 +22,7 @@
   const elisioni = s => italiano ? s.replace(/\b(d?al) (?=(?:8|11)\b)/g, "$1l'").replace(/ a (?=a)/g, " ad ") : s;
 
   const giornoDi = d => +d.slice(3), meseDi = d => l.mesiNelleDate[+d.slice(0, 2) - 1];
-  const data = (d, modello) => fmt(modello, { giorno: italiano && giornoDi(d) === 1 ? "1°" : giornoDi(d), mese: meseDi(d) });
-  const giorno = d => data(d, l.giorno);
+  const giorno = d => fmt(l.giorno, { giorno: italiano && giornoDi(d) === 1 ? "1°" : giornoDi(d), mese: meseDi(d) });
   const periodo = p => p.dal === p.al ? giorno(p.dal) : elisioni(fmt(l.periodo, { dal: giorno(p.dal), al: giorno(p.al) }));
   const euro = n => fmt(l.euro, { n });
   const notti = n => plurale(l.notti, n);
@@ -46,7 +45,6 @@
       aria: euro(D.ariaCondizionata),
       minimo: fmt(l.minimo, { elenco }),
       minimoBreve: fmt(min === max ? l.minimoBreveUnico : l.minimoBreve, { notti: notti(min), max, maxNotti: notti(max) }),
-      timbro: [D.apertura.dal, D.apertura.al].map(d => data(d, l.giornoTimbro)).join("<br>–<br>"),
       notaVoti: (annunci > 1 ? fmt(l.mediaVoti, { n: annunci }) + " " : "") +
         elisioni(fmt(l.votiAggiornati, { mese: l.mesi[+mese - 1], anno }))
     };
@@ -76,7 +74,6 @@
   D.fotoBase = J.radice + "shared/img/";
   D.messaggioWhatsapp = t.messaggioWhatsapp;
   D.indirizzo = t.indirizzoCompleto;
-  D.arrivo = J.trani.arrivo;
   D.recensioni = J.recensioni.elenco;
   D.voti.forEach(v => { v.voto = v.voto.replace(",", J.separatoreDecimale); });
   D.camere.forEach(c => {

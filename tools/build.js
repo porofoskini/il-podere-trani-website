@@ -101,7 +101,6 @@ function blocchi({ D, T, L }) {
   const min = c => Math.min(...c.prezzi.stagioni.map(s => s.prezzo));
   const q = encodeURIComponent(D.mappaQuery);
   return {
-    timbro: L.timbro,
     camere: D.camere.map(c =>
       `<article class="room" id="room-${c.id}"><div class="room-media"><img class="room-img" src="${D.fotoBase}${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="room-body"><h3>${c.nome}</h3><p class="room-meta">${c.ospiti} ${T.ospiti} · ${c.letti}</p><p>${c.descrizione}</p><p class="room-from">${T.da} <strong>€${min(c)}</strong> ${T.aNotte}</p></div></article>`).join(""),
     voti: D.voti.map(v =>
@@ -110,8 +109,7 @@ function blocchi({ D, T, L }) {
     recensioni: D.recensioni.map(c =>
       `<figure><div class="stars" role="img" aria-label="${c.voto}/5">${"★".repeat(c.voto)}</div><blockquote>${c.testo}</blockquote><figcaption><b>${c.nome}</b><span>Airbnb · ${c.quando}${c.tradotta ? " · " + T.tradotta : ""}</span></figcaption></figure>`).join(""),
     contatti: `<div><b>${T.telefono}</b><a href="tel:${D.telefono.replace(/\s/g, "")}">${D.telefono}</a></div><div><b>${T.email}</b><a href="mailto:${D.email}">${D.email}</a></div><div><b>${T.indirizzo}</b>${D.indirizzo}</div>`,
-    dove: `<div class="where-map where-ask"><p>${T.mappaNota} <span class="where-links"><a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a> <a href="privacy/">${T.privacy}</a></span></p><button type="button" class="where-show">${T.mappaMostra}</button></div>` +
-      `<div class="where-info"><div><b>${T.indirizzo}</b>${D.indirizzo}<br><a class="where-route" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${T.comeArrivare}</a></div>${D.arrivo.map(a => `<div><b>${a.titolo}</b>${a.testo}</div>`).join("")}</div>`
+    dove: `<div class="where-map where-ask"><p>${T.mappaNota} <span class="where-links"><a href="https://policies.google.com/privacy?hl=${T.lang}" target="_blank" rel="noopener">${T.mappaPrivacy}</a> <a href="privacy/">${T.privacy}</a></span></p><button type="button" class="where-show">${T.mappaMostra}</button><a class="where-route" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${T.comeArrivare}</a></div>`
   };
 }
 
@@ -150,7 +148,7 @@ function build(out = path.join(root, "_site")) {
     const perScript = {
       codice: l, locale: J.locale, separatoreDecimale: J.separatoreDecimale, radice: verso(dir, ""),
       interfaccia: J.interfaccia, listino: J.listino, footer: { privacy: J.footer.privacy },
-      camere: { elenco: J.camere.elenco }, trani: { arrivo: J.trani.arrivo }, recensioni: { elenco: J.recensioni.elenco }
+      camere: { elenco: J.camere.elenco }, recensioni: { elenco: J.recensioni.elenco }
     };
     const script = `/* Generato da tools/build.js: modificare proposta-h/lang/${l}.json */\nwindow.PODERE_LINGUA = ${JSON.stringify(perScript)};\n`;
     scrivi(`${CARTELLA}js/lang/${l}.js`, script);
@@ -159,13 +157,14 @@ function build(out = path.join(root, "_site")) {
     const prezzi = D.camere.flatMap(x => x.prezzi.stagioni.map(s => s.prezzo));
     const valori = {
       ...L, prezzoMinimo: Math.min(...prezzi), lettoAggiunto: D.lettoAggiunto,
+      titolare: D.titolare, piva: D.piva,
       linkEmail: `<a href="mailto:${D.email}">${D.email}</a>`,
       linkTelefono: `<a href="tel:${D.telefono.replace(/\s/g, "")}">${D.telefono}</a>`
     };
     for (const privacy of [false, true]) {
       const pagina = percorso(l, privacy);
       const dati = {
-        ...J, url: SITO + pagina, radice: verso(pagina, ""), base: pagina === CARTELLA ? "" : verso(pagina, CARTELLA), cin: D.cin,
+        ...J, url: SITO + pagina, radice: verso(pagina, ""), base: pagina === CARTELLA ? "" : verso(pagina, CARTELLA), cin: D.cin, piva: D.piva,
         fasciaPrezzi: `€${Math.min(...prezzi)}–€${Math.max(...prezzi)}`,
         blocchi: { ...blocchi(c), ...blocchiLingue(J, lingue, privacy) }
       };

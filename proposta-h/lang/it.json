@@ -4,9 +4,9 @@
   "locale": "it-IT",
   "separatoreDecimale": ",",
   "meta": {
-    "titolo": "Il Podere · B&amp;B nella campagna di Trani, Puglia",
-    "descrizione": "Il Podere, bed &amp; breakfast di Max e Nicol tra ulivi e vigna, a 3 minuti d'auto dal centro di Trani. Sei camere con bagno privato, colazione, biciclette e parcheggio. Aperto {apertura}.",
-    "descrizioneGoogle": "B&B di Max e Nicol tra ulivi e vigna, a 3 minuti d'auto dal centro di Trani. Sei camere con bagno privato, colazione, biciclette e parcheggio gratuito."
+    "titolo": "Il Podere · Bed &amp; Breakfast",
+    "descrizione": "Il Podere, bed &amp; breakfast di Massi e Nicol tra ulivi e vigna, a 5 minuti d'auto dal centro di Trani. Sei camere con bagno privato, colazione, biciclette e parcheggio. Aperto {apertura}.",
+    "descrizioneGoogle": "B&B di Massi e Nicol tra ulivi e vigna, a 5 minuti d'auto dal centro di Trani. Sei camere con bagno privato, colazione, biciclette e parcheggio gratuito."
   },
   "menu": {
     "tornaSu": "Il Podere, torna all'inizio",
@@ -19,11 +19,10 @@
   },
   "hero": {
     "occhiello": "B&amp;B in campagna · Trani, Puglia",
-    "titolo": "Svegliati tra gli ulivi.<br><em>Trani è a 3&nbsp;minuti.</em>",
-    "testo": "Siamo Max e Nicol. Abbiamo sei camere, una vigna, un orto e un grande giardino. In auto sei in centro in 3 minuti, in bici in 8–10. E quando è stagione, quello che coltiviamo lo dividiamo con te.",
+    "titolo": "Siamo Massi<br><em>e Nicol.</em>",
+    "testo": "Due host con anni di esperienza nel settore. Il B&amp;B è immerso nel verde di ulivi e frutteti e dista 5 minuti in auto dal centro e dalla spiaggia, oppure 15 minuti in bicicletta: le bici sono gratuitamente a vostra disposizione. Lasciatevi coccolare dalla nostra ospitalità, fatta di vino, olio, frutta di stagione e tanti sorrisi.",
     "prezzo": "Camera per due <b>da €{prezzoMinimo} a notte</b>",
     "chiedi": "Chiedi disponibilità",
-    "conosci": "Conosci chi ti ospita ↓",
     "carosello": "carosello",
     "fotoStruttura": "Foto della struttura",
     "foto": {
@@ -43,18 +42,6 @@
     "bambini": "Bambini",
     "invia": "Chiedi su WhatsApp",
     "notaDati": "Il sito non salva questi dati: li inserisce in un messaggio WhatsApp che invii tu."
-  },
-  "villa": {
-    "occhiello": "Chi ti ospita",
-    "titolo": "Max e Nicol,<br><em>non una reception.</em>",
-    "testo1": "L'ospitalità è la cosa di cui i nostri ospiti parlano di più nelle recensioni. Se cerchi un ristorante, una spiaggia o una strada da fare, chiedi a noi.",
-    "testo2": "Intorno ci sono ulivi, vigna, frutteto e orto, accanto a una villa storica. La colazione è a buffet, con cornetti e focaccia pugliese, e puoi farla in giardino. Per il resto della giornata trovi l'amaca, il barbecue, il forno a legna e le biciclette per andare in centro.",
-    "foto": {
-      "vialetto": "Il vialetto d'ingresso nel verde con l'arcobaleno",
-      "piante-grasse": "Piante grasse in vaso nel giardino",
-      "patio-bouganville": "Il patio con le sedie in ferro battuto tra le bouganville in fiore",
-      "colazione": "Vassoio della colazione sull'erba con focaccia pugliese, cornetto, frutta, cereali e caffè"
-    }
   },
   "recensioni": {
     "occhiello": "Recensioni",
@@ -137,10 +124,8 @@
   },
   "servizi": {
     "occhiello": "Servizi",
-    "titolo": "Colazione in giardino,<br><em>bici pronte.</em>",
-    "testo": "Quello che coltiviamo, quello che trovi in camera e quello che puoi usare liberamente.",
-    "prodottiTitolo": "Cresce qui",
-    "prodottiTesto": "Quando è stagione, lo condividiamo con chi soggiorna da noi.",
+    "prodottiTitolo": "Tutto a km 0",
+    "prodottiTesto": "Condividiamo la frutta di stagione",
     "prodottiEtichetta": "I nostri prodotti",
     "vino": {
       "nome": "Vino",
@@ -172,7 +157,7 @@
     },
     "biciclette": {
       "nome": "Biciclette",
-      "testo": "Prendile pure: in 8–10 minuti sei in centro"
+      "testo": "Prendile pure: in 15 minuti sei in centro"
     },
     "inCamera": {
       "nome": "In camera",
@@ -193,12 +178,14 @@
     "cullaBagagli": {
       "nome": "Culla e deposito bagagli",
       "testo": "Entrambi gratuiti, culla su richiesta"
+    },
+    "checkin": {
+      "nome": "Check-in flessibile",
+      "testo": "Ci accordiamo sull'orario su WhatsApp o via email"
     }
   },
   "camere": {
     "occhiello": "Camere e prezzi",
-    "titolo": "Sei camere.<br><em>Nessuna uguale all'altra.</em>",
-    "testo": "Da <b>€{prezzoMinimo} a notte</b> per 2 persone, in base al periodo; ogni persona in più costa €{lettoAggiunto} a notte. {minimoBreve} Ogni camera ha bagno privato, TV, asciugacapelli e ventilatore a soffitto.",
     "elenco": {
       "doppia-singoli": {
         "nome": "Camera doppia con letti singoli",
@@ -235,7 +222,6 @@
   "galleria": {
     "occhiello": "Fotografie",
     "titolo": "Fatti un giro<br><em>al Podere.</em>",
-    "testo": "Le camere, il giardino, il portico e il forno a legna. Tocca una foto per vederla più grande.",
     "foto": {
       "facciata-villa": "La facciata rosa della villa tra gli oleandri",
       "viale-oleandri": "Il viale tra gli oleandri",
@@ -243,9 +229,7 @@
       "camera-tripla": "Camera tripla con letto matrimoniale, singolo e parete in pietra",
       "giardino-prato": "Il prato del giardino e il porticato",
       "forno-a-legna": "Il forno a legna acceso con la griglia",
-      "camera-matrimoniale": "Camera matrimoniale con soffitto in legno e ventilatore",
       "portico-gerani": "Il portico in pietra con panca e gerani",
-      "camera-doppia-singoli": "Camera doppia con letti singoli e scrivania",
       "matrimoniale-ampia-1": "Ampia camera matrimoniale con parete in pietra e armadio in legno",
       "quadrupla-1": "Camera quadrupla con letto matrimoniale e letto a castello",
       "portico-dondolo": "Il porticato con poltrona a dondolo",
@@ -255,23 +239,37 @@
       "calcio-balilla": "Ospiti che giocano a calcio balilla in giardino",
       "camera-portafinestra": "Camera con letto matrimoniale e portafinestra sul giardino",
       "camera-tripla-giardino": "Camera tripla con letto matrimoniale, letto singolo e portafinestra aperta",
-      "letto-asciugamani-cigni": "Letto matrimoniale con asciugamani piegati a forma di cigno"
+      "letto-asciugamani-cigni": "Letto matrimoniale con asciugamani piegati a forma di cigno",
+      "patio-bouganville": "Il patio con le sedie in ferro battuto tra le bouganville in fiore",
+      "tripla-terrazzo-3": "Il patio con tavolino e panca tra le piante"
     }
   },
   "trani": {
     "occhiello": "Dove siamo",
     "titolo": "Il mare la mattina,<br><em>la campagna la sera.</em>",
-    "testo": "Il centro di Trani, con il porto e la Cattedrale sul mare, è a 3 minuti in auto, 8–10 in bicicletta o circa 20 a piedi. Con l'auto arrivi a Castel del Monte in circa 45 minuti e a Matera in meno di un'ora e mezza.",
+    "testo": "Il centro di Trani, con il porto e la Cattedrale sul mare, è a 5 minuti in auto o 15 in bicicletta. Con l'auto arrivi a Castel del Monte in circa 45 minuti e a Matera in meno di un'ora e mezza.",
     "vicino": {
-      "titolo": "Trani e Bari",
+      "titolo": "Trani e dintorni",
       "voci": [
         {
           "luogo": "Centro storico e Cattedrale",
-          "tempo": "3 min in auto · 8–10 in bici"
+          "tempo": "5 min in auto · 15 in bici"
         },
         {
           "luogo": "Porto e spiaggia",
-          "tempo": "circa 20 min a piedi"
+          "tempo": "5 min in auto · 15 in bici"
+        },
+        {
+          "luogo": "Castello Svevo e Villa Comunale",
+          "tempo": "in centro, sul mare"
+        },
+        {
+          "luogo": "Bisceglie",
+          "tempo": "circa 15 min in auto"
+        },
+        {
+          "luogo": "Barletta",
+          "tempo": "circa 20 min in auto"
         },
         {
           "luogo": "Bari e aeroporto",
@@ -282,6 +280,14 @@
     "gite": {
       "titolo": "Gite in giornata",
       "voci": [
+        {
+          "luogo": "Ruvo di Puglia",
+          "tempo": "circa 30 min"
+        },
+        {
+          "luogo": "Canosa di Puglia",
+          "tempo": "circa 35 min"
+        },
         {
           "luogo": "Castel del Monte",
           "tempo": "circa 45 min"
@@ -300,64 +306,12 @@
         }
       ]
     },
-    "nota": "Tempi in auto indicativi. Se ti servono consigli su ristoranti, spiagge o strade da fare, chiedi pure a noi.",
-    "arrivo": [
-      {
-        "titolo": "Centro di Trani",
-        "testo": "3 minuti in auto, 8–10 in bicicletta"
-      },
-      {
-        "titolo": "Parcheggio",
-        "testo": "Gratuito, dentro la proprietà"
-      },
-      {
-        "titolo": "Check-in",
-        "testo": "Ci mettiamo d'accordo su WhatsApp o via email"
-      }
-    ]
-  },
-  "faq": {
-    "occhiello": "Domande frequenti",
-    "titolo": "Risposte chiare,<br><em>prima di partire.</em>",
-    "voci": [
-      {
-        "domanda": "Quanto costa?",
-        "risposta": "Da €{prezzoMinimo} a notte per 2 persone, in base al periodo e alla camera; ogni persona in più costa €{lettoAggiunto} a notte. {minimo} Si aggiunge la tassa di soggiorno: € 1,50 a notte per ospite dai 16 anni compiuti, per massimo 6 notti consecutive, da pagare in struttura. Esenzioni secondo il regolamento del Comune di Trani."
-      },
-      {
-        "domanda": "Come si prenota, e perché direttamente?",
-        "risposta": "Scrivici su WhatsApp con date e numero di ospiti. Parli subito con noi, non paghi nulla online ed eviti le commissioni delle piattaforme."
-      },
-      {
-        "domanda": "A che ora si arriva e si riparte?",
-        "risposta": "Ci mettiamo d'accordo su WhatsApp o via email in base a come viaggi, senza orari rigidi."
-      },
-      {
-        "domanda": "C'è l'aria condizionata?",
-        "risposta": "Solo nella camera quadrupla con vista giardino, con un supplemento di {aria} al giorno (se resti più giorni concordiamo un forfait). Le altre camere hanno il ventilatore a soffitto."
-      },
-      {
-        "domanda": "Si può raggiungere il centro senza auto?",
-        "risposta": "Sì: ti prestiamo le biciclette e in 8–10 minuti sei nel centro di Trani."
-      },
-      {
-        "domanda": "Si sente la strada?",
-        "risposta": "Un po': siamo in campagna, ma vicini alla città. Se hai il sonno leggero, parlane con noi prima di prenotare."
-      },
-      {
-        "domanda": "Viaggi con bambini?",
-        "risposta": "Su richiesta prepariamo la culla, gratis. Fuori c'è un grande prato per giocare e la quadrupla ha un letto matrimoniale e un letto a castello."
-      },
-      {
-        "domanda": "Si possono portare animali?",
-        "risposta": "Scrivici prima di prenotare: vediamo insieme se è possibile per le date che ti interessano."
-      }
-    ]
+    "nota": "Tempi in auto indicativi. Se ti servono consigli su ristoranti, spiagge o strade da fare, chiedi pure a noi."
   },
   "contatti": {
     "occhiello": "Contatti",
     "titolo": "Scrivici.<br><em>Ti rispondiamo noi.</em>",
-    "testo": "Se hai già le date, usa il modulo. Se non sai quale camera scegliere, scrivici chi viaggia con te e ti aiutiamo.",
+    "testo": "Se hai domande, contattaci. Se hai già le date, usa il modulo. Se non sai quale camera scegliere, scrivici chi viaggia con te e ti aiutiamo.",
     "chiedi": "Chiedi disponibilità",
     "schedaTitolo": "Scrivici o chiamaci",
     "seguici": "Seguici",
@@ -367,15 +321,6 @@
   "footer": {
     "privacy": "Privacy e cookie",
     "logo": "Disegno della facciata della villa",
-    "testo": "Bed &amp; Breakfast di famiglia nella campagna di Trani (BT), Puglia.",
-    "esplora": "Esplora",
-    "recensioni": "Recensioni",
-    "servizi": "Servizi",
-    "camere": "Camere e prezzi",
-    "foto": "Fotografie",
-    "trani": "Trani e dintorni",
-    "faq": "Domande frequenti",
-    "contatti": "Contatti",
     "lingue": "Lingue",
     "tassa": "Tassa di soggiorno: € 1,50 a notte per ospite dai 16 anni compiuti, per massimo 6 notti consecutive, da pagare in struttura. Esenzioni secondo il regolamento del Comune di Trani.",
     "nota": "La richiesta apre WhatsApp: non avviene alcuna prenotazione automatica."
@@ -471,7 +416,6 @@
       "dicembre"
     ],
     "giorno": "{giorno} {mese}",
-    "giornoTimbro": "{giorno} {mese}",
     "periodo": "dal {dal} al {al}",
     "euro": "€ {n}",
     "congiunzione": " e ",
@@ -489,12 +433,11 @@
     "metaTitolo": "Privacy e cookie · Il Podere",
     "metaDescrizione": "Come Il Podere usa i dati di chi visita il sito o chiede informazioni.",
     "tornaLogo": "Il Podere, torna al sito",
-    "avviso": "Pagina provvisoria: i dati del titolare sono in aggiornamento.",
     "titolo": "Privacy e cookie",
     "intro": "In breve: questo sito non usa cookie, statistiche o pubblicità. Usiamo i dati che ci mandi solo per risponderti e gestire la tua richiesta.",
     "titolare": {
       "titolo": "Chi è responsabile dei dati",
-      "gestore": "Il gestore del B&amp;B Il Podere, con sede in Via Lama delle Campane 8, 76125 Trani (BT). Il nome completo del titolare sarà indicato qui a breve; intanto puoi chiedercelo ai contatti qui sotto.",
+      "gestore": "Il titolare del trattamento è <b>{titolare}</b>, partita IVA {piva}, Via Lama delle Campane 8, 76125 Trani (BT).",
       "contatti": "Per ogni richiesta sui tuoi dati: {linkEmail} o {linkTelefono}."
     },
     "messaggi": {

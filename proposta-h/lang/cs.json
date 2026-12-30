@@ -4,9 +4,9 @@
   "locale": "cs-CZ",
   "separatoreDecimale": ",",
   "meta": {
-    "titolo": "Il Podere · B&amp;B na venkově v Trani, Apulie, Itálie",
-    "descrizione": "Il Podere, bed &amp; breakfast Maxe a Nicol mezi olivovníky a vinicí, 3 minuty autem od centra Trani. Šest pokojů s vlastní koupelnou, snídaně, jízdní kola a parkování. Otevřeno {apertura}.",
-    "descrizioneGoogle": "B&B Maxe a Nicol mezi olivovníky a vinicí, 3 minuty autem od centra Trani. Šest pokojů s vlastní koupelnou, snídaně, jízdní kola a parkování zdarma."
+    "titolo": "Il Podere · Bed &amp; Breakfast",
+    "descrizione": "Il Podere, bed &amp; breakfast Massiho a Nicol mezi olivovníky a vinicí, 5 minut autem od centra Trani. Šest pokojů s vlastní koupelnou, snídaně, jízdní kola a parkování. Otevřeno {apertura}.",
+    "descrizioneGoogle": "B&B Massiho a Nicol mezi olivovníky a vinicí, 5 minut autem od centra Trani. Šest pokojů s vlastní koupelnou, snídaně, jízdní kola a parkování zdarma."
   },
   "menu": {
     "tornaSu": "Il Podere, zpět nahoru",
@@ -19,11 +19,10 @@
   },
   "hero": {
     "occhiello": "B&amp;B na venkově · Trani, Apulie",
-    "titolo": "Probuďte se mezi olivovníky.<br><em>Do Trani 3&nbsp;minuty.</em>",
-    "testo": "Jsme Max a Nicol. Máme šest pokojů, vinici, zeleninovou zahrádku a velkou zahradu. Autem jste v centru za 3 minuty, na kole za 8–10. A když je sezóna, podělíme se s vámi o to, co vypěstujeme.",
+    "titolo": "Jsme Massi<br><em>a Nicol.</em>",
+    "testo": "Dva hostitelé s letitými zkušenostmi v oboru. Naše B&amp;B je obklopené zelení olivovníků a ovocných sadů, 5 minut autem od centra a od pláže nebo 15 minut na kole: kola máte zdarma k dispozici. Nechte se hýčkat naší pohostinností plnou vína, olivového oleje, sezónního ovoce a úsměvů.",
     "prezzo": "Pokoj pro dva <b>od {prezzoMinimo} € za noc</b>",
     "chiedi": "Zjistit dostupnost",
-    "conosci": "Poznejte své hostitele ↓",
     "carosello": "karusel",
     "fotoStruttura": "Fotografie ubytování",
     "foto": {
@@ -43,18 +42,6 @@
     "bambini": "Děti",
     "invia": "Zeptat se přes WhatsApp",
     "notaDati": "Web tyto údaje neukládá: vloží je do zprávy ve WhatsAppu, kterou odešlete sami."
-  },
-  "villa": {
-    "occhiello": "Vaši hostitelé",
-    "titolo": "Max a Nicol,<br><em>žádná recepce.</em>",
-    "testo1": "O pohostinnosti píšou naši hosté v recenzích nejčastěji. Pokud hledáte restauraci, pláž nebo hezkou trasu, zeptejte se nás.",
-    "testo2": "Kolem jsou olivovníky, vinice, ovocný sad a zeleninová zahrádka, hned vedle historické vily. Snídaně je formou bufetu, s croissanty a apulskou focacciou, a můžete si ji dát na zahradě. Přes den máte k dispozici houpací síť, gril, pec na dřevo a jízdní kola na cestu do centra.",
-    "foto": {
-      "vialetto": "Vstupní cesta v zeleni s duhou",
-      "piante-grasse": "Sukulenty v květináči na zahradě",
-      "patio-bouganville": "Patio s kovanými židlemi mezi kvetoucími bugenviliemi",
-      "colazione": "Podnos se snídaní na trávníku s apulskou focaccií, croissantem, ovocem, cereáliemi a kávou"
-    }
   },
   "recensioni": {
     "occhiello": "Recenze",
@@ -137,10 +124,8 @@
   },
   "servizi": {
     "occhiello": "Služby",
-    "titolo": "Snídaně na zahradě,<br><em>kola připravená.</em>",
-    "testo": "Co pěstujeme, co najdete na pokoji a co můžete volně používat.",
-    "prodottiTitolo": "Roste u nás",
-    "prodottiTesto": "Když to zraje, rádi se o úrodu podělíme s našimi hosty.",
+    "prodottiTitolo": "Vše z vlastní úrody",
+    "prodottiTesto": "O sezónní ovoce se s vámi rádi podělíme",
     "prodottiEtichetta": "Naše produkty",
     "vino": {
       "nome": "Víno",
@@ -172,7 +157,7 @@
     },
     "biciclette": {
       "nome": "Jízdní kola",
-      "testo": "Kdykoli k půjčení: v centru jste za 8–10 minut"
+      "testo": "Kdykoli k půjčení: v centru jste za 15 minut"
     },
     "inCamera": {
       "nome": "Na pokoji",
@@ -193,12 +178,14 @@
     "cullaBagagli": {
       "nome": "Postýlka a úschova zavazadel",
       "testo": "Obojí zdarma; dětská postýlka na vyžádání"
+    },
+    "checkin": {
+      "nome": "Flexibilní check-in",
+      "testo": "Na čase se domluvíme přes WhatsApp nebo e-mail"
     }
   },
   "camere": {
     "occhiello": "Pokoje a ceny",
-    "titolo": "Šest pokojů.<br><em>Každý jiný.</em>",
-    "testo": "Od <b>{prezzoMinimo} € za noc</b> pro 2 osoby podle období; každá další osoba stojí {lettoAggiunto} € za noc. {minimoBreve} Každý pokoj má vlastní koupelnu, TV, fén a stropní ventilátor.",
     "elenco": {
       "doppia-singoli": {
         "nome": "Dvoulůžkový pokoj se samostatnými lůžky",
@@ -235,7 +222,6 @@
   "galleria": {
     "occhiello": "Fotografie",
     "titolo": "Projděte se<br><em>po Il Podere.</em>",
-    "testo": "Pokoje, zahrada, kamenné podloubí a pec na dřevo. Klepnutím fotografii zvětšíte.",
     "foto": {
       "facciata-villa": "Růžové průčelí vily mezi oleandry",
       "viale-oleandri": "Alej oleandrů",
@@ -243,9 +229,7 @@
       "camera-tripla": "Třílůžkový pokoj s manželskou a jednolůžkovou postelí a kamennou stěnou",
       "giardino-prato": "Trávník zahrady a podloubí",
       "forno-a-legna": "Hořící pec na dřevo s grilem",
-      "camera-matrimoniale": "Pokoj s manželskou postelí, dřevěným stropem a ventilátorem",
       "portico-gerani": "Kamenné podloubí s lavičkou a muškáty",
-      "camera-doppia-singoli": "Dvoulůžkový pokoj se samostatnými lůžky a psacím stolem",
       "matrimoniale-ampia-1": "Prostorný pokoj s manželskou postelí, kamennou stěnou a dřevěnou skříní",
       "quadrupla-1": "Čtyřlůžkový pokoj s manželskou a patrovou postelí",
       "portico-dondolo": "Podloubí s houpacím křeslem",
@@ -255,23 +239,37 @@
       "calcio-balilla": "Hosté hrají stolní fotbal na zahradě",
       "camera-portafinestra": "Pokoj s manželskou postelí a francouzským oknem do zahrady",
       "camera-tripla-giardino": "Třílůžkový pokoj s manželskou postelí, jednolůžkovou postelí a otevřeným francouzským oknem",
-      "letto-asciugamani-cigni": "Manželská postel s ručníky složenými do tvaru labutí"
+      "letto-asciugamani-cigni": "Manželská postel s ručníky složenými do tvaru labutí",
+      "patio-bouganville": "Patio s kovanými židlemi mezi kvetoucími bugenviliemi",
+      "tripla-terrazzo-3": "Patio se stolkem a lavičkou mezi rostlinami"
     }
   },
   "trani": {
     "occhiello": "Kde jsme",
     "titolo": "Ráno moře,<br><em>večer venkov.</em>",
-    "testo": "Centrum Trani s přístavem a katedrálou u moře je 3 minuty autem, 8–10 minut na kole nebo asi 20 minut pěšky. Autem dojedete na Castel del Monte asi za 45 minut a do Matery za necelou hodinu a půl.",
+    "testo": "Centrum Trani s přístavem a katedrálou u moře je 5 minut autem nebo 15 minut na kole. Autem dojedete na Castel del Monte asi za 45 minut a do Matery za necelou hodinu a půl.",
     "vicino": {
-      "titolo": "Trani a Bari",
+      "titolo": "Trani a okolí",
       "voci": [
         {
           "luogo": "Historické centrum a katedrála",
-          "tempo": "3 min autem · 8–10 na kole"
+          "tempo": "5 min autem · 15 na kole"
         },
         {
           "luogo": "Přístav a pláž",
-          "tempo": "asi 20 min pěšky"
+          "tempo": "5 min autem · 15 na kole"
+        },
+        {
+          "luogo": "Štaufský hrad a park Villa Comunale",
+          "tempo": "v centru, u moře"
+        },
+        {
+          "luogo": "Bisceglie",
+          "tempo": "asi 15 min autem"
+        },
+        {
+          "luogo": "Barletta",
+          "tempo": "asi 20 min autem"
         },
         {
           "luogo": "Bari a letiště",
@@ -282,6 +280,14 @@
     "gite": {
       "titolo": "Celodenní výlety",
       "voci": [
+        {
+          "luogo": "Ruvo di Puglia",
+          "tempo": "asi 30 min"
+        },
+        {
+          "luogo": "Canosa di Puglia",
+          "tempo": "asi 35 min"
+        },
         {
           "luogo": "Castel del Monte",
           "tempo": "asi 45 min"
@@ -300,64 +306,12 @@
         }
       ]
     },
-    "nota": "Orientační časy jízdy autem. Pokud budete chtít tipy na restaurace, pláže nebo trasy, klidně se nás zeptejte.",
-    "arrivo": [
-      {
-        "titolo": "Centrum Trani",
-        "testo": "3 minuty autem, 8–10 minut na kole"
-      },
-      {
-        "titolo": "Parkování",
-        "testo": "Zdarma, přímo v areálu"
-      },
-      {
-        "titolo": "Check-in",
-        "testo": "Domluvíme se spolu přes WhatsApp nebo e-mail"
-      }
-    ]
-  },
-  "faq": {
-    "occhiello": "Časté dotazy",
-    "titolo": "Jasné odpovědi,<br><em>než vyrazíte.</em>",
-    "voci": [
-      {
-        "domanda": "Kolik to stojí?",
-        "risposta": "Od {prezzoMinimo} € za noc pro 2 osoby podle období a pokoje; každá další osoba stojí {lettoAggiunto} € za noc. {minimo} Připočítává se turistický poplatek: 1,50 € za noc za hosta od dovršených 16 let, nejvýše za 6 po sobě jdoucích nocí, platí se na místě. Výjimky stanoví předpisy města Trani."
-      },
-      {
-        "domanda": "Jak rezervovat a proč přímo u nás?",
-        "risposta": "Napište nám přes WhatsApp termín a počet hostů. Mluvíte rovnou s námi, nic neplatíte online a vyhnete se poplatkům rezervačních portálů."
-      },
-      {
-        "domanda": "V kolik je příjezd a odjezd?",
-        "risposta": "Na čase příjezdu a odjezdu se s vámi domluvíme přes WhatsApp nebo e-mail podle vaší cesty, bez pevných hodin."
-      },
-      {
-        "domanda": "Je k dispozici klimatizace?",
-        "risposta": "Klimatizaci má pouze čtyřlůžkový pokoj s výhledem do zahrady, za příplatek {aria} za den (u delších pobytů se domluvíme na paušálu). Ostatní pokoje mají stropní ventilátor."
-      },
-      {
-        "domanda": "Dostanu se do centra bez auta?",
-        "risposta": "Ano: půjčíme vám jízdní kola a v centru Trani jste za 8–10 minut."
-      },
-      {
-        "domanda": "Je slyšet silnice?",
-        "risposta": "Trochu ano: jsme na venkově, ale blízko města. Pokud máte lehké spaní, napište nám o tom před rezervací."
-      },
-      {
-        "domanda": "Cestujete s dětmi?",
-        "risposta": "Na vyžádání zdarma připravíme dětskou postýlku. Venku je velký trávník na hraní a čtyřlůžkový pokoj má manželskou postel a palandu."
-      },
-      {
-        "domanda": "Můžu přijet se zvířetem?",
-        "risposta": "Napište nám prosím před rezervací a společně se podíváme, jestli to ve vašem termínu půjde."
-      }
-    ]
+    "nota": "Orientační časy jízdy autem. Pokud budete chtít tipy na restaurace, pláže nebo trasy, klidně se nás zeptejte."
   },
   "contatti": {
     "occhiello": "Kontakt",
     "titolo": "Napište nám.<br><em>Odpovíme vám osobně.</em>",
-    "testo": "Pokud už máte termín, použijte formulář. Pokud nevíte, který pokoj vybrat, napište nám, kdo s vámi cestuje, a poradíme vám.",
+    "testo": "Máte-li dotazy, ozvěte se nám. Pokud už máte termín, použijte formulář. Pokud nevíte, který pokoj vybrat, napište nám, kdo s vámi cestuje, a poradíme vám.",
     "chiedi": "Zjistit dostupnost",
     "schedaTitolo": "Napište nám nebo zavolejte",
     "seguici": "Sledujte nás",
@@ -367,15 +321,6 @@
   "footer": {
     "privacy": "Soukromí a cookies",
     "logo": "Kresba průčelí vily",
-    "testo": "Rodinný Bed &amp; Breakfast na venkově v Trani (BT), Apulie, Itálie.",
-    "esplora": "Prozkoumat",
-    "recensioni": "Recenze",
-    "servizi": "Služby",
-    "camere": "Pokoje a ceny",
-    "foto": "Fotografie",
-    "trani": "Trani a okolí",
-    "faq": "Časté dotazy",
-    "contatti": "Kontakt",
     "lingue": "Jazyky",
     "tassa": "Turistický poplatek: 1,50 € za noc za hosta od dovršených 16 let, nejvýše za 6 po sobě jdoucích nocí, platí se na místě. Výjimky stanoví předpisy města Trani.",
     "nota": "Poptávka se otevře ve WhatsAppu: nic se nerezervuje automaticky."
@@ -473,7 +418,6 @@
       "prosince"
     ],
     "giorno": "{giorno}. {mese}",
-    "giornoTimbro": "{giorno}. {mese}",
     "periodo": "od {dal} do {al}",
     "euro": "{n} €",
     "congiunzione": " a ",
@@ -492,12 +436,11 @@
     "metaTitolo": "Soukromí a cookies · Il Podere",
     "metaDescrizione": "Jak Il Podere používá údaje návštěvníků webu a lidí, kteří nás kontaktují.",
     "tornaLogo": "Il Podere, zpět na web",
-    "avviso": "Předběžná verze: údaje o provozovateli doplňujeme.",
     "titolo": "Soukromí a cookies",
     "intro": "Stručně: tento web nepoužívá cookies, statistiky ani reklamu. Údaje, které nám pošlete, používáme jen k odpovědi a vyřízení vaší žádosti.",
     "titolare": {
       "titolo": "Kdo za údaje odpovídá",
-      "gestore": "Provozovatel B&amp;B Il Podere, se sídlem Via Lama delle Campane 8, 76125 Trani (BT), Itálie. Celé jméno provozovatele zde brzy doplníme; zatím se na ně můžete zeptat na níže uvedených kontaktech.",
+      "gestore": "Správcem údajů je <b>{titolare}</b>, italské DIČ (P. IVA) {piva}, Via Lama delle Campane 8, 76125 Trani (BT), Itálie.",
       "contatti": "S jakoukoli žádostí ohledně svých údajů se obraťte na {linkEmail} nebo {linkTelefono}."
     },
     "messaggi": {

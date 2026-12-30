@@ -1,7 +1,7 @@
 /* Sezione Dove siamo + contatti. Colori ereditati dal tema. */
-.where{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:stretch;margin-top:2rem}
-.where-map{width:100%;min-height:380px;height:100%;border:0;border-radius:var(--where-r,6px);background:#0001}
-.where-ask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem 1.5rem;text-align:center}
+.where{margin-top:2rem}
+.where-map{width:100%;display:block;height:380px;border:0;border-radius:var(--where-r,6px);background:#0001}
+.where-ask{display:flex;height:auto;min-height:380px;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem 1.5rem;text-align:center}
 .where-ask p{max-width:24rem;font-size:.9375rem;line-height:1.5}
 .where-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;margin-top:.4rem}
 .where-ask a{padding:.3rem 0;color:inherit}
@@ -12,5 +12,5 @@
 .where-info b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-weight:600;margin-bottom:.2rem}
 .where-info a{color:inherit}
 .where-info .wa-btn{margin-top:.3rem}
-.where-route{display:inline-block;margin-top:.4rem;font-weight:600}
-@media(max-width:800px){.where{grid-template-columns:1fr}.where-map{min-height:300px}}
+.where-route{font-weight:600}
+@media(max-width:800px){.where-map{height:300px}.where-ask{height:auto;min-height:300px}}

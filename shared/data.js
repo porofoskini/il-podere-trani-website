@@ -9,6 +9,8 @@ window.PODERE = {
   email: "ilpoderetrani@gmail.com",
   telefono: "+39 339 437 0387",
   cin: "IT110009B400076757", // Codice Identificativo Nazionale (confermato il 30/12/2026)
+  titolare: "Il Podere di Nicol Siroka",
+  piva: "08808750726",
   mappaQuery: "Via Lama delle Campane 8, 76125 Trani",
   // Periodo di apertura (MM-GG): fuori da queste date calendari e moduli sono bloccati.
   /* SYNC:APERTURA:START */
