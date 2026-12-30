@@ -1,0 +1,22 @@
+/* Pagina "Privacy e cookie", comune alle quattro lingue. */
+:root{--cream:#f7f1e6;--paper:#fffdf8;--green:#1d3b33;--terra:#9c4226;--ink:#2b2721;--mute:#5d564c;--line:#2b27211f;--serif:Newsreader,Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.65 var(--sans);background:var(--cream);color:var(--ink)}
+a{color:var(--terra);text-underline-offset:.2em}
+b{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 2rem;padding:.7rem 6vw;background:var(--paper);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--green)}
+.logo img{width:58px;height:auto}
+.logo b{font:500 1.4rem/1 var(--serif)}
+header nav{font-size:.9375rem;color:var(--mute)}
+header nav a{display:inline-block;padding:.6rem 0;color:var(--ink)}
+main{max-width:44rem;margin:auto;padding:3rem 6vw 4rem}
+h1{font:400 clamp(2.2rem,1.6rem + 2.4vw,3.25rem)/1.1 var(--serif);margin-bottom:1rem;text-wrap:balance}
+h2{font:500 1.5rem/1.25 var(--serif);color:var(--green);margin:2.4rem 0 .7rem}
+section p+p{margin-top:.8rem}
+.intro{font-size:1.1875rem;line-height:1.55}
+.upd{margin-top:2.6rem;color:var(--mute);font-size:.9375rem}
+.back{display:inline-block;margin-top:1rem;padding:.6rem 0;font-weight:600}
+.draft{margin-bottom:1.6rem;padding:.7rem 1rem;border:1px dashed var(--terra);font-weight:600}
+footer{padding:1.6rem 6vw;border-top:1px solid var(--line);font-size:.875rem;color:var(--mute);text-align:center}
